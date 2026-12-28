@@ -1,8 +1,14 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Feedback-Hub – Diskussionen & Austausch
+    url: https://github.com/schwalberaser/band-und-bummel/discussions
+    about: Erfahrungen, Fragen, Umfragen und Ideen mit der Community teilen.
   - name: Band & Bummel live spielen
     url: https://band-und-bummel.pages.dev/
     about: Website öffnen, Route wählen und losbummeln.
+  - name: Updates & Android-APK
+    url: https://github.com/schwalberaser/band-und-bummel/releases
+    about: Änderungen ansehen und die aktuelle APK herunterladen.
   - name: Sicherheitslücke vertraulich melden
     url: https://github.com/schwalberaser/band-und-bummel/security/advisories/new
     about: Bitte keine Sicherheitslücken öffentlich als Issue posten – hier vertraulich melden.

@@ -33,7 +33,7 @@ Erster öffentlicher Projektstand mit Website, Online-Konto-Backend und Android-
 
 ### Projekt & Community
 
-- GitHub-Repository als Info- und Feedback-Hub mit Issue-Vorlagen (Fehler, Feedback, Idee, Datenhinweis), Pull-Request-Vorlage, Security-Hinweisen und CI-Prüfung.
+- GitHub-Repository als Info- und Feedback-Hub mit Issue-Vorlagen (Fehler, Feedback, Idee, Datenhinweis), GitHub Discussions (Feedback-Hub mit Kategorien für Allgemeines, Ideen, Fragen, Umfragen, Show and tell und Ankündigungen), Pull-Request-Vorlage, Security-Hinweisen und CI-Prüfung.
 - Android-APK steht über GitHub-Releases zum Download bereit.
 
 ### Bekannte Einschränkungen

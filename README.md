@@ -8,7 +8,8 @@
 | **Live spielen** | https://band-und-bummel.pages.dev |
 | **GitHub-Repository** | https://github.com/schwalberaser/band-und-bummel |
 | **Projektseite (GitHub Pages)** | https://schwalberaser.github.io/band-und-bummel/ |
-| **Feedback, Fehler & Ideen** | [Issues → Neue Meldung](../../issues/new/choose) |
+| **Feedback-Hub & Community** | [Diskussionen](../../discussions) |
+| **Fehler, Ideen & Datenhinweise** | [Issues → Neue Meldung](../../issues/new/choose) |
 | **Updates & Android-APK** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **Sicherheitslücke melden** | [SECURITY.md](SECURITY.md) |

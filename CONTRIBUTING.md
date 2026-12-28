@@ -4,17 +4,30 @@ Danke für dein Interesse an **Band & Bummel – Tradition, Route & Comment**! D
 
 ## Feedback-Hub: Wo gehört was hin?
 
+### GitHub Discussions – der Feedback-Hub für Austausch
+
+Im Reiter **„Discussions“** (https://github.com/schwalberaser/band-und-bummel/discussions) gibt es den offenen Feedback-Hub:
+
+- **General** – allgemeines Feedback, Spielgefühl, Erfahrungen und Kritik
+- **Ideas** – Ideen und Wünsche für neue Inhalte, gerne auch mehrere zusammen diskutieren
+- **Q&A** – Fragen & Hilfe bei Bedienung, Konto oder Spielablauf
+- **Polls** – Umfragen zu kommenden Themen und Prioritäten
+- **Show and tell** – Bummelbuch-Einträge, Highscores und eigene Inhalte zeigen
+- **Announcements** – Ankündigungen und Updates der Maintainer
+
+### GitHub Issues – für konkrete, nachvollziehbare Meldungen
+
 Bitte wähle im Reiter **„Issues“ → „New issue“** die passende Vorlage:
 
 | Anliegen | Vorlage | Label |
 |---|---|---|
 | Etwas funktioniert nicht wie erwartet | **Fehlerbericht** | `bug` |
-| Lob, Kritik, Spielgefühl, Bedienung | **Feedback & Erfahrung** | `feedback` |
-| Neue Idee, Feature-Wunsch, weitere Stadt | **Idee oder Verbesserungsvorschlag** | `enhancement` |
+| Strukturiertes Feedback mit festen Fragen | **Feedback & Erfahrung** | `feedback` |
+| Konkreter Feature-Wunsch oder neue Stadt | **Idee oder Verbesserungsvorschlag** | `enhancement` |
 | Falsche/fehlende Angaben zu Häusern, Städten, Quellen oder Glossar | **Datenhinweis / Korrektur** | `data` |
 
-- **Sicherheitslücken** bitte **nicht** öffentlich als Issue melden, sondern vertraulich über [SECURITY.md](SECURITY.md).
-- **Allgemeine Infos, Updates und APK-Downloads** findest du im [README](README.md), in den [Releases](../../releases) und im [CHANGELOG](CHANGELOG.md).
+- **Sicherheitslücken** bitte **nicht** öffentlich als Issue oder Diskussion melden, sondern vertraulich über [SECURITY.md](SECURITY.md).
+- **Allgemeine Infos, Updates und APK-Downloads** findest du im [README](README.md), in den [Releases](../../releases), im [CHANGELOG](CHANGELOG.md) und auf der [Projektseite](https://schwalberaser.github.io/band-und-bummel/).
 - **Live spielen:** https://band-und-bummel.pages.dev
 
 ### Bitte beachten
