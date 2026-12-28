@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.9 – Dezember 2026
+
+- **README bereinigt:** Interne Entwicklungs-Anleitung zu neuen Städten aus dem öffentlichen Architektur-Abschnitt entfernt und durch eine knappe, allgemein verständliche Beschreibung ersetzt.
+
 ## 1.0.8 – Dezember 2026
 
 - **Formulierung korrigiert:** Statt „Es werden keine echten Namen, Adressen, Farben oder Wappen erfunden.“ heißt es nun in README und Startmenü-Hinweis: Namen, Adressen, Farben und Wappen realer Verbindungen werden nicht erfunden, sondern nur mit belastbarer öffentlicher Quelle übernommen.

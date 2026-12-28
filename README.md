@@ -25,7 +25,7 @@
 | Stadt-Konfiguration | `data/cities/index.json` + `data/cities/<id>.json` → `CityConfig` | Geometrie/Metadaten der Stadt selbst (Bounds, Center, neutraler Kultur-/Stadtraum-Hinweis, Kartenasset). Enthält **keine** Hausdaten. |
 | Spiel-Overlay | `data/gameplay_state.example.json` → `HouseGameplayOverlay[]` | Rein spielerische Zustände (Ruf, Besuche, Events). Referenziert Häuser nur über `houseId`, verändert nie die Rohdaten. |
 
-Diese drei Ebenen werden nirgends im Code gemischt. Für eine neue Stadt legst du ein `CityConfig`-Objekt unter `data/cities/<id>.json` an, trägst es in `data/cities/index.json` ein und ergänzt bei Bedarf eigenes `houses_verified.<stadt>.json` – die Engine (`src/geo.ts`, `src/gameLoop.ts`) ist stadtunabhängig.
+Diese drei Ebenen bleiben strikt getrennt und werden nirgends im Code vermischt. Die Engine ist stadtunabhängig und funktioniert für jede konfigurierte Stadt gleich.
 
 ## Wichtiger Hinweis zu den Beispieldaten
 
