@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.3 – Dezember 2026
+
+- **GoFundMe-Verknüpfung:** Die Kampagne „Band & Bummel – Kartenbasiertes Strategiespiel“ (https://gofund.me/627f57ccf) ist jetzt auf der Website im Startmenü, in der Fußzeile und im Rechtsdialog sowie auf der GitHub-Pages-Projektseite, im README, in der Issue-Vorlagen-Auswahl und auf den Offline-Seiten der Android-/iOS-App verlinkt. Spenden sind freiwillig und schalten keine Funktionen frei.
+
 ## 1.0.2 – Dezember 2026
 
 - **Apple-Geräte / PWA:** Die Website ist jetzt als installierbare Progressive Web App eingerichtet (iOS-Meta-Tags, `manifest.webmanifest`, Service Worker `sw.js` mit App-Shell-Cache und Offline-Fallback). Auf iPhone/iPad in Safari über „Teilen“ → „Zum Home-Bildschirm“ installierbar – ohne App Store.

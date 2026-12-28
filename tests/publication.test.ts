@@ -146,3 +146,18 @@ test("Apple-Geräte: PWA-Manifest, Service Worker und iOS-Projekt sind vorhanden
     );
   }
 });
+
+test("GoFundMe-Kampagne ist auf Website, Projektseite und in den Apps verlinkt", () => {
+  const gofundme = /https:\/\/gofund\.me\/627f57ccf/;
+  for (const file of [
+    "public/index.html",
+    "index.html",
+    "android/assets/offline.html",
+    "ios/BandUndBummel/offline.html",
+    "README.md",
+    ".github/ISSUE_TEMPLATE/config.yml",
+  ]) {
+    const content = fs.readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+    assert.match(content, gofundme, `GoFundMe-Link fehlt in ${file}`);
+  }
+});

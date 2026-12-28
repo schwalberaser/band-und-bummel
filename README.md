@@ -9,6 +9,7 @@
 | **Projektseite (GitHub Pages)** | https://schwalberaser.github.io/band-und-bummel/ |
 | **Feedback-Hub & Community** | [Diskussionen](../../discussions) |
 | **Haus oder Bund vorschlagen** | [Vorschlagsformular auf der Website](https://band-und-bummel.pages.dev/) · [GitHub-Vorlage](../../issues/new?template=vorschlag_haus_bund.yml) |
+| **Projekt unterstützen** | [GoFundMe: Band & Bummel – Kartenbasiertes Strategiespiel](https://gofund.me/627f57ccf) |
 | **Fehler, Ideen & Datenhinweise** | [Issues → Neue Meldung](../../issues/new/choose) |
 | **Updates, Android-APK & iOS** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) · [iOS/Apple-Anleitung](ios/README.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |

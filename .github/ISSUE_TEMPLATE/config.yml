@@ -9,6 +9,9 @@ contact_links:
   - name: Band & Bummel live spielen
     url: https://band-und-bummel.pages.dev/
     about: Website öffnen, Route wählen und losbummeln.
+  - name: Projekt unterstützen (GoFundMe)
+    url: https://gofund.me/627f57ccf
+    about: Freiwillige Unterstützung für Domain, iOS-Bereitstellung, Hosting und Pflege von Band & Bummel.
   - name: Updates & Android-APK
     url: https://github.com/schwalberaser/band-und-bummel/releases
     about: Änderungen ansehen und die aktuelle APK herunterladen.

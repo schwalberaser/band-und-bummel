@@ -308,6 +308,12 @@ code {
   font-weight: 600;
 }
 
+.footer-link-support,
+.start-support-link {
+  color: #f0cfa0;
+  font-weight: 700;
+}
+
 .suggest-form {
   display: flex;
   flex-direction: column;
