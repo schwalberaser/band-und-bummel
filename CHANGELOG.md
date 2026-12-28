@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.7 – Dezember 2026
+
+- **Logo als Zurück-Link zur Startseite:** Ein Klick auf das Logo bzw. den Titel „Band & Bummel“ oben links öffnet wieder das Startmenü – der laufende Spielstand bleibt dabei erhalten.
+
 ## 1.0.6 – Dezember 2026
 
 - **Unterstützen nur noch über den goldenen Herz-Button:** Die Textlinks „Projekt unterstützen“ in Startmenü, Fußzeile und Rechtsdialog wurden entfernt. Das goldene Herz-Overlay ist jetzt auch auf der Startseite sichtbar (über dem Startmenü) und bleibt im Spiel unten rechts. Die GitHub-Pages-Projektseite zeigt den Unterstützen-Button ebenfalls im goldenen Stil mit Herz-Icon.

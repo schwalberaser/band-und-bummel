@@ -3223,6 +3223,10 @@ function initStartMenu() {
 
   enterBtn?.addEventListener("click", enterMap);
   openBtn?.addEventListener("click", openStartMenu);
+  document.getElementById("brand-home")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    openStartMenu();
+  });
 
   // Beim Laden bleibt die Karte hinter dem Startmenü gesperrt, bis „Karte öffnen“ geklickt wird.
   appShell.setAttribute("inert", "");

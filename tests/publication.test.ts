@@ -133,6 +133,9 @@ test("Apple-Geräte: PWA-Manifest, Service Worker und iOS-Projekt sind vorhanden
   assert.doesNotMatch(sw, /cached \|\| network/);
   assert.match(html, /\/styles\.css\?v=\d+/);
   assert.match(html, /\/app\.js\?v=\d+/);
+  // Logo im Header führt zurück zur Startseite.
+  assert.match(html, /<a[^>]*id="brand-home"[^>]*href="\/"/s);
+  assert.match(app, /getElementById\("brand-home"\)[\s\S]*?openStartMenu\(\)/);
   const manifest = JSON.parse(readPublic("manifest.webmanifest"));
   assert.equal(manifest.display, "standalone");
   for (const rel of [
