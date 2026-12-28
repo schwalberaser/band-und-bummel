@@ -1,0 +1,12 @@
+{
+  "id": "freiburg",
+  "name": "Freiburg im Breisgau",
+  "context": "Universitätsstadt am Fuß des Schwarzwalds mit historischer Altstadt, Münster und lebendiger Studierendenszene.",
+  "bounds": {
+    "northEast": { "lat": 48.033, "lng": 7.894 },
+    "southWest": { "lat": 47.965, "lng": 7.79 }
+  },
+  "center": { "lat": 47.999, "lng": 7.8421 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/freiburg/base.svg"
+}

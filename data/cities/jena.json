@@ -1,0 +1,12 @@
+{
+  "id": "jena",
+  "name": "Jena",
+  "context": "Universitätsstadt an der Saale, bekannt für optische Industrie, Hügellandschaft und studentische Szene.",
+  "bounds": {
+    "northEast": { "lat": 50.959, "lng": 11.633 },
+    "southWest": { "lat": 50.895, "lng": 11.545 }
+  },
+  "center": { "lat": 50.9271, "lng": 11.5892 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/jena/base.svg"
+}

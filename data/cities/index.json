@@ -1,0 +1,68 @@
+{
+  "defaultCityId": "goettingen",
+  "cities": [
+    {
+      "id": "goettingen",
+      "name": "Göttingen",
+      "config": "cities/goettingen.json",
+      "verifiedHouses": "houses_verified.example.json",
+      "candidates": "houses_candidates_goettingen.json"
+    },
+    {
+      "id": "tuebingen",
+      "name": "Tübingen",
+      "config": "cities/tuebingen.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_tuebingen.json"
+    },
+    {
+      "id": "heidelberg",
+      "name": "Heidelberg",
+      "config": "cities/heidelberg.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_heidelberg.json"
+    },
+    {
+      "id": "marburg",
+      "name": "Marburg",
+      "config": "cities/marburg.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_marburg.json"
+    },
+    {
+      "id": "bonn",
+      "name": "Bonn",
+      "config": "cities/bonn.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_bonn.json"
+    },
+    {
+      "id": "jena",
+      "name": "Jena",
+      "config": "cities/jena.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_jena.json"
+    },
+    {
+      "id": "erlangen",
+      "name": "Erlangen",
+      "config": "cities/erlangen.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_erlangen.json"
+    },
+    {
+      "id": "freiburg",
+      "name": "Freiburg im Breisgau",
+      "config": "cities/freiburg.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_freiburg.json"
+    },
+    {
+      "id": "wuerzburg",
+      "name": "Würzburg",
+      "config": "cities/wuerzburg.json",
+      "verifiedHouses": null,
+      "candidates": "houses_candidates_wuerzburg.json"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "JEN_WEB_BURSCHENSCHAFT_ARMINIA_AUF_DEM_BURGKELLER_JENA",
+    "cityId": "jena",
+    "name": null,
+    "lat": 50.9285917,
+    "lng": 11.5968588,
+    "association": "Burschenschaft Arminia auf dem Burgkeller Jena",
+    "guestPolicy": null,
+    "sourceType": "web_research_cross_verified",
+    "sourceRef": "Allgemeine Deutsche Burschenschaft, Mitgliederseite \"Burschenschaft Arminia auf dem Burgkeller Jena\" (https://allgemeine-burschenschaft.de/burschenschaft-arminia-auf-dem-burgkeller-jena): Adresse Karl-Liebknecht-Straße 1, 07749 Jena; geokodiert über OpenStreetMap/Nominatim (ODbL); abgerufen 2026-12-20.",
+    "verified": false
+  },
+  {
+    "id": "JEN_WEB_CORPS_SAXONIA_JENA",
+    "cityId": "jena",
+    "name": null,
+    "lat": 50.925508,
+    "lng": 11.58842,
+    "association": "Corps Saxonia Jena",
+    "guestPolicy": null,
+    "sourceType": "web_research_cross_verified",
+    "sourceRef": "Wikipedia-Artikel \"Corps Saxonia Jena\" (https://de.wikipedia.org/wiki/Corps_Saxonia_Jena): Verbindungshaus Knebelstraße 2, Koordinaten 50.925508, 11.588420; Adresse gegengeprüft über OpenStreetMap/Nominatim (ODbL, Knebelstraße 2, Jena); abgerufen 2026-12-20.",
+    "verified": false
+  },
+  {
+    "id": "JEN_WEB_CORPS_THURINGIA_JENA",
+    "cityId": "jena",
+    "name": null,
+    "lat": 50.9324463,
+    "lng": 11.5761536,
+    "association": "Corps Thuringia Jena",
+    "guestPolicy": null,
+    "sourceType": "web_research_cross_verified",
+    "sourceRef": "OpenStreetMap (ODbL): \"Corps Thuringa Jena\", Humboldtstraße 9 (amenity=fraternity), https://www.openstreetmap.org/node/8010275688; abgerufen 2026-12-20. Abgleich mit Wikipedia-Liste \"Liste der Studentenverbindungen in Jena\": Eintrag \"Corps Thuringia\", https://de.wikipedia.org/wiki/Liste_der_Studentenverbindungen_in_Jena; abgerufen 2026-12-20.",
+    "verified": false
+  },
+  {
+    "id": "JEN_WEB_LANDSMANNSCHAFT_RHENANIA_JENA",
+    "cityId": "jena",
+    "name": null,
+    "lat": 50.9326779,
+    "lng": 11.5906267,
+    "association": "Landsmannschaft Rhenania Jena",
+    "guestPolicy": null,
+    "sourceType": "web_research_cross_verified",
+    "sourceRef": "OpenStreetMap (ODbL): \"Landsmannschaft Rhenania Jena e.V.\", Saalbahnhofstraße 19, https://www.openstreetmap.org/way/308691077; abgerufen 2026-12-20. Abgleich mit Wikipedia-Liste \"Liste der Studentenverbindungen in Jena\": Eintrag \"Landsmannschaft Rhenania\", https://de.wikipedia.org/wiki/Liste_der_Studentenverbindungen_in_Jena; abgerufen 2026-12-20.",
+    "verified": false
+  },
+  {
+    "id": "JEN_WEB_SAENGERSCHAFT_ZU_ST_PAULI_IN_JENA",
+    "cityId": "jena",
+    "name": null,
+    "lat": 50.9297859,
+    "lng": 11.5864765,
+    "association": "Sängerschaft zu St. Pauli in Jena",
+    "guestPolicy": null,
+    "sourceType": "web_research_cross_verified",
+    "sourceRef": "Wikipedia-Artikel \"Sängerschaft zu St. Pauli in Jena\" (https://de.wikipedia.org/wiki/S%C3%A4ngerschaft_zu_St._Pauli_in_Jena): eigenes Haus Jenergasse 14 (seit 1994); Adresse geokodiert über OpenStreetMap/Nominatim (ODbL, Jenergasse 14, Jena); abgerufen 2026-12-20.",
+    "verified": false
+  }
+]

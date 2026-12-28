@@ -1,0 +1,12 @@
+{
+  "id": "marburg",
+  "name": "Marburg",
+  "context": "Universitätsstadt an der Lahn mit mittelalterlicher Altstadt und traditionsreichem Campusleben.",
+  "bounds": {
+    "northEast": { "lat": 50.829, "lng": 8.806 },
+    "southWest": { "lat": 50.775, "lng": 8.73 }
+  },
+  "center": { "lat": 50.8022, "lng": 8.7678 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/marburg/base.svg"
+}

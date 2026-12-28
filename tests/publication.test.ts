@@ -1,0 +1,88 @@
+// tests/publication.test.ts
+//
+// Prüft die technischen Voraussetzungen für eine Veröffentlichung:
+// - Meta-Angaben, Favicon, Manifest und robots.txt sind vorhanden
+// - Leaflet wird lokal aus public/vendor/ geladen (kein CDN)
+// - Sicherheits-Header (CSP etc.) sind für statische Hosts hinterlegt
+// - der Veröffentlichungs-Build ist als npm-Skript eingerichtet
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const readPublic = (rel: string) =>
+  fs.readFileSync(new URL(`../../public/${rel}`, import.meta.url), "utf8");
+
+test("index.html: Meta-Angaben, Favicon, Manifest und robots.txt", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /<html lang="de">/);
+  assert.match(html, /name="viewport"/);
+  assert.match(html, /name="description"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  assert.match(html, /rel="icon"[^>]*favicon-32\.png/);
+  assert.match(html, /rel="apple-touch-icon"[^>]*apple-touch-icon\.png/);
+  assert.match(html, /rel="manifest"[^>]*manifest\.webmanifest/);
+  assert.match(html, /class="start-menu-logo"[^>]*src="\/logo\.png"/);
+  assert.match(html, /class="brand-mark"[^>]*src="\/logo\.png"/);
+
+  const manifest = JSON.parse(readPublic("manifest.webmanifest"));
+  assert.equal(manifest.lang, "de");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
+  for (const icon of manifest.icons) {
+    assert.match(icon.src, /^\/icon-.*\.png$/);
+    assert.ok(
+      fs.existsSync(new URL(`../../public${icon.src}`, import.meta.url)),
+      `Icon fehlt: ${icon.src}`
+    );
+  }
+  for (const file of [
+    "logo.png",
+    "favicon-32.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+    "icon-maskable-512.png",
+    "tvc-zirkel.png",
+  ]) {
+    assert.ok(fs.existsSync(new URL(`../../public/${file}`, import.meta.url)), `${file} fehlt`);
+  }
+  assert.match(html, /src="\/tvc-zirkel\.png"/);
+  assert.match(html, /alt="Zirkel der T\.V\.C\. zu Bremen"/);
+  assert.ok(fs.existsSync(new URL("../../public/robots.txt", import.meta.url)));
+});
+
+test("Startmenü: optionale Bundeszugehörigkeit ist vorhanden", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /id="start-player-bund"/);
+  assert.match(html, /Bundeszugehörigkeit \(optional\)/);
+  assert.match(html, /id="top-bund-pill"/);
+  const app = readPublic("app.js");
+  assert.match(app, /BUND_MAX_LENGTH/);
+  assert.match(app, /bund: getBund\(\)/);
+});
+
+test("Leaflet wird lokal eingebunden, nicht über ein externes CDN", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /\/vendor\/leaflet\/leaflet\.css/);
+  assert.match(html, /\/vendor\/leaflet\/leaflet\.js/);
+  assert.doesNotMatch(html, /unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com/i);
+  assert.ok(fs.existsSync(new URL("../../public/vendor/leaflet/leaflet.js", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../../public/vendor/leaflet/leaflet.css", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../../public/vendor/leaflet/LICENSE", import.meta.url)));
+});
+
+test("Sicherheits-Header und Veröffentlichungs-Skripte sind konfiguriert", () => {
+  const headers = readPublic("_headers");
+  assert.match(headers, /Content-Security-Policy:/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /X-Frame-Options: DENY/);
+  assert.match(headers, /Referrer-Policy:/);
+
+  const pkg = JSON.parse(
+    fs.readFileSync(new URL("../../package.json", import.meta.url), "utf8")
+  );
+  assert.ok(pkg.scripts["build:site"], "build:site-Skript fehlt");
+  assert.ok(pkg.scripts["preview:site"], "preview:site-Skript fehlt");
+  assert.ok(pkg.scripts["check:publish"], "check:publish-Skript fehlt");
+});

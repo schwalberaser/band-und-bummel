@@ -1,0 +1,210 @@
+[
+  {
+    "id": "adh",
+    "term": "adH",
+    "category": "Haus & Bummel",
+    "shortDefinition": "Abkürzung für „auf dem Hause“; bezeichnet den Aufenthalt im Verbindungshaus, etwa „heute Abend adH“ oder „Convent adH“.",
+    "etiquetteTip": "Wer adH zu Gast ist, meldet sich vorher an, richtet sich nach den Hinweisen der Gastgeber und beachtet die Hausordnung."
+  },
+  {
+    "id": "bursche",
+    "term": "Bursche",
+    "category": "Anrede & Status",
+    "shortDefinition": "Vollberechtigtes aktives Mitglied einer Verbindung nach der Fuxenzeit; im Convent stimmberechtigt und in der Regel bierehrlich.",
+    "etiquetteTip": "Als Bursche trägt man Mitverantwortung für Gäste, Hausordnung und einen geordneten Ablauf; Füchse wenden sich bei Anliegen an den Fuchsmajor.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "fux",
+    "term": "Fux",
+    "category": "Anrede & Status",
+    "shortDefinition": "Neues Mitglied in der Probezeit (auch „Fuchs“), das den Comment erst kennenlernt und noch nicht alle Rechte eines Burschen hat.",
+    "etiquetteTip": "Im Zweifel lieber höflich nachfragen, als Regeln zu erraten; Fuxen lernen durch Beobachtung, fragen ihren Fuchsmajor und führen ihr Fuxenbesteck mit.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "alter-herr",
+    "term": "Alter Herr",
+    "category": "Anrede & Status",
+    "shortDefinition": "Ehemaliges aktives Mitglied, das nach dem Studium in den Altherrenverband wechselt und der Verbindung verbunden bleibt.",
+    "etiquetteTip": "Alte Herren sind Gäste und Ratgeber; ihnen begegnet man mit besonderem Respekt und bezieht sie bei festlichen Anlässen ein."
+  },
+  {
+    "id": "chargierte",
+    "term": "Chargierte",
+    "category": "Ämter & Organisation",
+    "shortDefinition": "Gewählte Amtsträger einer Verbindung, etwa Präside, Schriftwart, Kassenwart oder Fuchsmajor; sie vertreten die Aktivitas nach außen.",
+    "etiquetteTip": "Bei Fragen zu Ablauf oder Hausordnung zuerst die Chargierten ansprechen; ihren Anweisungen auf der Kneipe ist Folge zu leisten."
+  },
+  {
+    "id": "comment",
+    "term": "Comment",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Gesamtheit der überlieferten Regeln und Umgangsformen, besonders für Kneipe, Trinkrunden und das gesellige Miteinander; lokal verschieden.",
+    "etiquetteTip": "Der Comment ist verbindlich, aber von Ort zu Ort verschieden; Gäste fragen nach den lokalen Gepflogenheiten und halten sich an die Hinweise der Gastgeber.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "kneipe",
+    "term": "Kneipe",
+    "category": "Veranstaltungen",
+    "shortDefinition": "Regelmäßiger geselliger Abend der Verbindung im Haus, gegliedert in offiziellen Teil, inoffiziellen Teil und Fidulitäten; meint oft auch den Kneipraum.",
+    "etiquetteTip": "Bei der Kneipe wartet man als Gast Einladungen und Platzanweisungen ab; während Reden und Zeremonien gilt Ruhe (Silentium).",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "kommers",
+    "term": "Kommers",
+    "category": "Veranstaltungen",
+    "shortDefinition": "Feierliche, formelle Zusammenkunft mehrerer Verbindungen mit Reden, Liedern und gemeinsamem Trinken; oft Höhepunkt eines Stiftungsfests.",
+    "etiquetteTip": "Zum Kommers erscheint man pünktlich und förmlich; laute Zwischenrufe und eigenmächtiges Umhergehen sind unpassend."
+  },
+  {
+    "id": "couleurbummel",
+    "term": "Couleurbummel",
+    "category": "Haus & Bummel",
+    "shortDefinition": "Abendlicher Rundgang, bei dem mehrere Verbindungshäuser besucht werden, häufig im Rahmen von Couleur-Veranstaltungen.",
+    "etiquetteTip": "Route und Anmeldung vorher klären; nicht unangemeldet von Haus zu Haus ziehen und auf fremden Häusern die lokale Ordnung achten."
+  },
+  {
+    "id": "bummelbuch",
+    "term": "Bummelbuch",
+    "category": "Haus & Bummel",
+    "shortDefinition": "Begleitendes Buch oder Heft, in dem Stationen, Besuche und Eindrücke eines Couleurbummels festgehalten werden.",
+    "etiquetteTip": "Einträge kurz, lesbar und wertschätzend halten; keine vertraulichen Details notieren."
+  },
+  {
+    "id": "bierjunge",
+    "term": "Bierjunge",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Traditionelle, formalisierte Aufforderung zu einem Trinkduell (Bierstreit) nach dem Comment; auf „Bierjunge“ folgt etwa „Hängt!“, im akademischen Bierjungen leitet ein Unparteiischer oder Biergericht.",
+    "etiquetteTip": "Als Gast nicht leichtfertig aussprechen; ein Bierjunge gehört in den Kreis der Aktivitas und wird vom Gegenüber angenommen oder abgelehnt.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "schmollis",
+    "term": "Schmollis",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Feierlicher Zutrunk zum Bruderschaftstrinken; der Zuruf „Ein Schmollis, ihr Brüder!“ wird mit „Fiducit!“ beantwortet.",
+    "etiquetteTip": "Ein Schmollis wird angeboten, nicht aufgezwungen; die Gegenseite muss zustimmen können und darf ablehnen.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "farben-tragen",
+    "term": "Farben tragen",
+    "category": "Couleur & Insignien",
+    "shortDefinition": "Das Tragen der Couleur der eigenen Verbindung, insbesondere Band und Mütze; Fremde tragen keine fremden Farben.",
+    "etiquetteTip": "Farben niemals ohne Berechtigung anlegen; als Gast respektiert man die Couleur der Gastgeber und trägt auf fremden Häusern die eigene Couleur."
+  },
+  {
+    "id": "convent",
+    "term": "Convent",
+    "category": "Ämter & Organisation",
+    "shortDefinition": "Versammlung der stimmberechtigten Mitglieder zur Beratung und Beschlussfassung über Angelegenheiten der Verbindung, etwa als B.C. oder A.C.",
+    "etiquetteTip": "Im Convent wird sachlich diskutiert und abgestimmt; Gäste haben dort kein Stimmrecht."
+  },
+  {
+    "id": "aktivitas",
+    "term": "Aktivitas",
+    "category": "Anrede & Status",
+    "shortDefinition": "Gesamtheit der aktiven Mitglieder einer Verbindung, also Burschen und Füchse, im Gegensatz zu den Alten Herren.",
+    "etiquetteTip": "Die Aktivitas organisiert den Hausbetrieb; Anliegen werden an die Chargierten herangetragen."
+  },
+  {
+    "id": "couleur",
+    "term": "Couleur",
+    "category": "Couleur & Insignien",
+    "shortDefinition": "Die Farben und Insignien einer Verbindung, etwa Band, Mütze und Zirkel; zugleich Kennzeichen ihrer Identität. Zu den Couleurgegenständen zählen Bänder (Bier-, Wein-, Sektband), Zipfel, Kopfcouleur (Mütze, Stürmer, Tönnchen, Barett), Stickereien und Zubehör wie Bandknöpfe.",
+    "etiquetteTip": "Couleur ist kein Kostüm und wird nicht nachgeahmt; sie genießt besonderen Respekt und wird bei Tisch und beim Trinken sorgsam behandelt.",
+    "sourceIds": [
+      "couleurfetisch-shop"
+    ]
+  },
+  {
+    "id": "salamander",
+    "term": "Salamander",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Feierliche Ehrenbezeugung nach einem Trinkspruch, bei der die Anwesenden auf Kommando die Gläser kräftig auf dem Tisch reiben; beendet mit „Salamander ex!“.",
+    "etiquetteTip": "Nur mitmachen, wenn das Präsidium das Ritual ansagt; Gläser dabei nicht beschädigen und die Kommandos abwarten.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "biercomment",
+    "term": "Biercomment",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Spezielle Etikette beim Bier, etwa Reihenfolge, Trinktempo, Anstoßen und der Umgang mit Runden; historisch im „Allgemeinen deutschen Bier-Comment“ gesammelt.",
+    "etiquetteTip": "Beim Biercomment gilt: lieber langsam und aufmerksam als schnell und unbedacht; lokale Comments können im Detail abweichen.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "stafette",
+    "term": "Stafette",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Auch Stafettentrinken: Mannschaftsform des Bierjungen, bei der zwei Gruppen reihum ihre Gläser leeren; das letzte Glied ruft „durch“.",
+    "etiquetteTip": "Als Gast nur mitmachen, wenn die Runde es ausdrücklich anbietet; niemand sollte zum Mittrinken gedrängt werden."
+  },
+  {
+    "id": "pressen",
+    "term": "Pressen",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Umgangssprachlich für „Presssaufen“: möglichst schnelles, exzessives Trinken großer Mengen; gilt als riskante Praxis und wird auch innerhalb des Verbindungslebens kritisiert.",
+    "etiquetteTip": "Kein Comment verpflichtet Gäste zum Pressen; ablehnen oder nur zuschauen ist völlig in Ordnung."
+  },
+  {
+    "id": "goettinger-runde",
+    "term": "Göttinger Runde",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Lokale Göttinger Trinkrunde, bei der drei Farbenbrüder gegeneinander antreten.",
+    "etiquetteTip": "Als Gast nicht ungefragt eingreifen oder anheizen; fair anfeuern und auf die Grenzen aller Beteiligten achten."
+  },
+  {
+    "id": "farbenbruder",
+    "term": "Farbenbruder",
+    "category": "Anrede & Status",
+    "shortDefinition": "Mitglied einer anderen farbentragenden Verbindung (im Unterschied zum Bundesbruder der eigenen Verbindung); in der Göttinger Runde treten drei Farbenbrüder gegeneinander an.",
+    "etiquetteTip": "Farbenbrüder verschiedener Verbindungen begegnen sich respektvoll; aus einer Runde wird niemand zum Weitertrinken gezwungen."
+  },
+  {
+    "id": "bierehre",
+    "term": "Bierehre",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Auch Bierehrlichkeit: der Status eines vollberechtigten Mitglieds der Kneiptafel, der sich dem jeweiligen Biercomment unterwirft; kann laut Comment durch Bier-Verschiß verloren gehen.",
+    "etiquetteTip": "Bierehre ist keine Erlaubnis zum Übermaß; als Gast respektiert man die Regeln des Hauses und darf jederzeit ablehnen.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  },
+  {
+    "id": "bierherrlichkeit",
+    "term": "Bierherrlichkeit",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Allgemeiner, oft scherzhaft-poetischer Ausdruck für die festliche Bierstimmung bei Kneipe, Kommers oder Bummel; kein einheitlich definierter Comment-Begriff.",
+    "etiquetteTip": "Die feierliche Stimmung genießen, aber Maß halten und auf die Grenzen der anderen achten."
+  },
+  {
+    "id": "bierspitz",
+    "term": "Bierspitz",
+    "category": "Brauchtum & Comment",
+    "shortDefinition": "Kneip-, Bier- oder Vulgoname (auch „Spitz“), mit dem ein Mitglied auf der Kneipe angeredet wird; historisch belegt in den Kneipnamen-Regeln des Bier-Comments.",
+    "etiquetteTip": "Auf der Kneipe wird mit dem Bierspitz angesprochen; die falsche Anrede mit Familien- oder Vornamen kann laut Comment als „Spitzverhunzung“ gerügt werden.",
+    "sourceIds": [
+      "gerlach-biercomment"
+    ]
+  }
+]

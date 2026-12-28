@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Band & Bummel live spielen
+    url: https://band-und-bummel.pages.dev/
+    about: Website öffnen, Route wählen und losbummeln.
+  - name: Sicherheitslücke vertraulich melden
+    url: https://github.com/schwalberaser/band-und-bummel/security/advisories/new
+    about: Bitte keine Sicherheitslücken öffentlich als Issue posten – hier vertraulich melden.

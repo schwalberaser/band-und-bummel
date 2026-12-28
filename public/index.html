@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Band &amp; Bummel – Tradition, Route &amp; Comment</title>
+    <meta
+      name="description"
+      content="Band &amp; Bummel – Tradition, Route &amp; Comment: Plane deinen Couleurbummel durch neun Universitätsstädte, entscheide an jeder Station über Etikette und halte deine Erlebnisse im Bummelbuch fest. Kostenloses Browser-Spiel ohne Anmeldung."
+    />
+    <meta name="theme-color" content="#0f1620" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band &amp; Bummel" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Band &amp; Bummel – Tradition, Route &amp; Comment" />
+    <meta
+      property="og:description"
+      content="Couleurbummel als Browser-Spiel: Route planen, Etikette-Entscheidungen treffen, Bierspitz in der Highscore-Liste verewigen."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Band &amp; Bummel – Tradition, Route &amp; Comment" />
+    <meta
+      name="twitter:description"
+      content="Couleurbummel als Browser-Spiel: Route planen, Etikette-Entscheidungen treffen, Bierspitz in der Highscore-Liste verewigen."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="start-menu" class="start-menu" role="dialog" aria-modal="true" aria-labelledby="start-menu-title">
+      <div class="start-menu-card">
+        <div class="start-menu-art" id="start-menu-art">
+          <img
+            class="start-menu-logo"
+            src="/logo.png"
+            alt="Logo von Band &amp; Bummel"
+            width="512"
+            height="512"
+          />
+        </div>
+        <p class="start-menu-kicker">Universitätsstädte · Couleurbummel</p>
+        <h1 id="start-menu-title">Band &amp; Bummel</h1>
+        <p class="start-menu-subtitle">Tradition, Route &amp; Comment</p>
+        <p class="start-menu-text">
+          Plane deinen Abend in <strong id="start-menu-city-name">Göttingen</strong> durch beliebig viele
+          Häuser, entscheide an jeder Station über Etikette, Ruf und Stimmung und halte deine Erlebnisse im
+          Bummelbuch fest.
+        </p>
+        <div class="start-menu-options">
+          <label class="start-option start-option-city">
+            <span>Stadt</span>
+            <select id="start-city-select" class="slot-select"></select>
+          </label>
+          <label class="start-option">
+            <span>Datenbestand</span>
+            <select id="start-mode-select" class="slot-select">
+              <option value="candidates" selected>33 Vorschau-Häuser</option>
+              <option value="verified_example">3 lokale Hausdaten (Göttingen)</option>
+            </select>
+          </label>
+          <label class="start-option">
+            <span>Beginn (Uhrzeit)</span>
+            <input
+              id="start-time-select"
+              class="slot-select time-input"
+              type="time"
+              value="19:30"
+              step="60"
+            />
+          </label>
+        </div>
+        <fieldset class="start-player start-account" id="start-account">
+          <legend>Anmelden / Spielerkonto (optional)</legend>
+          <div id="start-account-guest-view" class="account-form">
+            <p class="start-player-hint" id="start-account-hint">
+              Melde dich mit deinem Bierspitz und Passwort an oder erstelle ein Konto. Ohne Konto
+              spielst du als Gast lokal.
+            </p>
+            <div class="start-account-row">
+              <label class="start-option start-player-field">
+                <span>Bierspitz (Kontoname)</span>
+                <input
+                  id="start-account-bierspitz"
+                  class="search-input"
+                  type="text"
+                  maxlength="32"
+                  placeholder="Dein Bierspitz"
+                  autocomplete="username"
+                  spellcheck="false"
+                />
+              </label>
+              <label class="start-option start-player-field">
+                <span>Passwort</span>
+                <input
+                  id="start-account-password"
+                  class="search-input"
+                  type="password"
+                  maxlength="128"
+                  placeholder="Passwort (mind. 8 Zeichen)"
+                  autocomplete="current-password"
+                />
+              </label>
+            </div>
+            <div class="start-account-row">
+              <button type="button" class="btn-primary start-account-btn" id="start-btn-account-login">
+                Anmelden
+              </button>
+              <button type="button" class="btn-secondary start-account-btn" id="start-btn-account-register">
+                Konto erstellen
+              </button>
+            </div>
+            <p class="start-player-hint">
+              Für die Kontoerstellung wird die optionale Bundeszugehörigkeit aus „Spieler erstellen“
+              übernommen.
+            </p>
+            <p class="start-account-message hidden" id="start-account-message" role="status" aria-live="polite"></p>
+          </div>
+          <div id="start-account-user-view" class="account-form hidden">
+            <p class="start-account-status">
+              Angemeldet als <strong id="start-account-name">–</strong><span id="start-account-bund-label"></span>
+            </p>
+            <p class="start-player-hint">
+              Deine Highscores werden ab jetzt online in deinem Konto gespeichert. Bund und Konto
+              löschen verwaltest du im Reiter „Konto“.
+            </p>
+            <div class="start-account-row start-account-actions-row">
+              <button type="button" class="btn-secondary start-account-btn" id="start-btn-account-logout">
+                Abmelden
+              </button>
+              <button type="button" class="btn-link" id="start-btn-account-manage">
+                Konto verwalten
+              </button>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="start-player">
+          <legend>Spieler erstellen</legend>
+          <div class="start-player-row">
+            <label class="start-option start-player-field">
+              <span>Bierspitz (Gast)</span>
+              <input
+                id="start-player-bierspitz"
+                class="search-input"
+                type="text"
+                maxlength="32"
+                placeholder="z. B. Hopfenkönig"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <button
+              type="button"
+              class="btn-secondary start-player-dice"
+              id="btn-random-bierspitz"
+              title="Zufälligen Bierspitz vorschlagen"
+            >
+              Vorschlag
+            </button>
+          </div>
+          <label class="start-option start-player-field start-player-bund">
+            <span>Bundeszugehörigkeit (optional)</span>
+            <input
+              id="start-player-bund"
+              class="search-input"
+              type="text"
+              maxlength="48"
+              placeholder="z. B. KSCV, CV, WSC"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <p class="start-player-hint">
+            Dein Bierspitz ist der scherzhafte Rufname deines Spielers für den Abend und
+            erscheint nach einer abgeschlossenen Route in der Highscore-Liste. Falls du einem
+            Bund angehörst, kannst du ihn hier optional eintragen. Beim Anmelden oder Erstellen
+            eines Kontos wird dieser Bierspitz nicht überschrieben.
+          </p>
+        </fieldset>
+        <button type="button" class="btn-primary start-menu-btn" id="btn-enter-map">
+          Karte öffnen
+        </button>
+        <p class="start-menu-note" id="start-menu-note">
+          Vorschau-Daten: Öffentlich recherchierte Kandidaten, noch nicht verifiziert. Es werden keine
+          Hausdaten erfunden.
+        </p>
+        <div class="start-menu-meta">
+          <span>Gastmodus lokal</span>
+          <span aria-hidden="true">·</span>
+          <span>Optional Online-Konto</span>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="btn-link start-legal-btn" data-open-legal>
+            Rechtliches &amp; Datenschutz
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell" id="app-shell" inert aria-hidden="true">
+      <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="/logo.png" alt="" width="38" height="38" />
+          <div>
+            <h1>Band &amp; Bummel</h1>
+            <p class="subtitle">
+              Tradition, Route &amp; Comment · <span id="data-mode-label">Vorschau</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="city-switcher">
+            <span>Stadt</span>
+            <select id="city-select" class="slot-select city-select" aria-label="Stadt wählen"></select>
+          </label>
+
+          <div class="segmented" role="group" aria-label="Datenbestand">
+            <button type="button" class="seg-btn active" data-mode="candidates" title="Öffentlich recherchierte Vorschau-Kandidaten">
+              Vorschau
+            </button>
+            <button type="button" class="seg-btn" data-mode="verified_example" title="Lokaler Beispieldatensatz (Göttingen)">
+              Lokal
+            </button>
+          </div>
+
+          <button type="button" class="btn-link topbar-menu-btn" id="btn-open-start-menu">
+            Startmenü
+          </button>
+          <button
+            type="button"
+            class="btn-link topbar-menu-btn"
+            id="btn-open-legal"
+            data-open-legal
+            aria-haspopup="dialog"
+          >
+            Rechtliches
+          </button>
+        </div>
+
+        <div class="topbar-meta">
+          <span class="grounding-badge" id="grounding-badge">Vorschau</span>
+          <div class="stat-pill" title="Besuchte Häuser">
+            <span class="stat-label">Besuche</span>
+            <strong id="top-visits">0</strong>
+          </div>
+          <div class="stat-pill" title="Ruf">
+            <span class="stat-label">Ruf</span>
+            <strong id="top-rep">50</strong>
+          </div>
+          <div class="stat-pill player-pill" title="Dein Spieler (Bierspitz)">
+            <span class="stat-label">Bierspitz</span>
+            <strong id="top-player-bierspitz">–</strong>
+          </div>
+          <div class="stat-pill player-pill hidden" id="top-bund-pill" title="Bundeszugehörigkeit">
+            <span class="stat-label">Bund</span>
+            <strong id="top-player-bund">–</strong>
+          </div>
+          <button
+            type="button"
+            class="stat-pill account-pill"
+            id="btn-open-account"
+            title="Spielerkonto öffnen"
+          >
+            <span class="stat-label">Konto</span>
+            <strong id="top-account-state">Gast</strong>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="main-content" tabindex="-1">
+        <section class="map-pane" id="map-pane" aria-label="Interaktive Karte von Göttingen">
+          <div id="map" class="map-canvas"></div>
+          <div id="svg-fallback" class="svg-fallback hidden" aria-label="Karten-Fallback"></div>
+
+          <div class="map-overlay-legend">
+            <span class="legend-item"><i class="dot dot-default"></i> Verfügbar</span>
+            <span class="legend-item"><i class="dot dot-selected"></i> Route</span>
+            <span class="legend-item"><i class="dot dot-visited"></i> Besucht</span>
+          </div>
+
+          <div class="map-overlay-toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+          <div class="map-attribution-note" id="map-note">
+            Kartenkacheln: OpenStreetMap · Koordinaten: Web-Recherche / Nominatim
+          </div>
+        </section>
+
+        <div
+          class="pane-resizer"
+          id="pane-resizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Breite der Seitenleiste anpassen – nach links ziehen zum Vergrößern"
+          aria-controls="side-pane"
+          aria-valuemin="320"
+          aria-valuemax="1200"
+          aria-valuenow="410"
+          tabindex="0"
+          title="Ziehen zum Anpassen der Breite · Doppelklick setzt zurück"
+        ></div>
+
+        <aside class="side-pane" id="side-pane">
+          <button
+            type="button"
+            class="mobile-map-toggle"
+            id="btn-toggle-mobile-map"
+            aria-expanded="true"
+            aria-controls="map-pane"
+          >
+            <span id="mobile-map-toggle-label">Karte ausblenden</span>
+            <span class="mobile-map-toggle-icon" id="mobile-map-toggle-icon" aria-hidden="true">▲</span>
+          </button>
+          <nav class="panel-tabs" role="tablist" aria-label="Ansichten">
+            <button type="button" class="tab-btn active" id="tab-route" data-tab="route" role="tab" aria-selected="true" aria-controls="panel-route" tabindex="0">
+              Route <span class="tab-badge" id="tab-route-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-session" data-tab="session" role="tab" aria-selected="false" aria-controls="panel-session" tabindex="-1">
+              Abend
+            </button>
+            <button type="button" class="tab-btn" id="tab-book" data-tab="book" role="tab" aria-selected="false" aria-controls="panel-book" tabindex="-1">
+              Bummelbuch <span class="tab-badge" id="tab-book-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-lexikon" data-tab="lexikon" role="tab" aria-selected="false" aria-controls="panel-lexikon" tabindex="-1">
+              Lexikon <span class="tab-badge" id="tab-glossary-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-highscore" data-tab="highscore" role="tab" aria-selected="false" aria-controls="panel-highscore" tabindex="-1">
+              Highscore <span class="tab-badge" id="tab-highscore-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-account" data-tab="account" role="tab" aria-selected="false" aria-controls="panel-account" tabindex="-1">
+              <span id="tab-account-label">Login</span>
+            </button>
+          </nav>
+
+          <div class="panel-body">
+            <!-- ROUTE TAB -->
+            <div class="tab-panel active" id="panel-route" role="tabpanel" aria-labelledby="tab-route">
+              <div class="card city-context-card" id="city-context-card">
+                <div class="card-header">
+                  <h2 id="city-context-name">Göttingen</h2>
+                  <span class="phase-badge" id="city-context-status">Vorschau</span>
+                </div>
+                <p class="muted small" id="city-context-text"></p>
+                <p class="provenance-note small" id="city-provenance-note"></p>
+                <div class="city-empty-notice hidden" id="city-empty-notice" role="status">
+                  <strong>Noch keine Häuser für <span id="city-empty-name">diese Stadt</span></strong>
+                  <p>
+                    Für diese Stadt sind noch keine Häuser hinterlegt. Sobald ein geprüfter Bestand
+                    verfügbar ist, erscheinen sie hier.
+                  </p>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>
+                    Abendroute
+                    <span class="route-subtitle" id="route-subtitle">Couleurbummel in Göttingen</span>
+                  </h2>
+                  <button type="button" class="btn-link" id="btn-random-route">
+                    Zufall
+                  </button>
+                </div>
+
+                <div class="selected-stops" id="selected-stops">
+                  <div class="empty-hint">
+                    Klicke beliebig viele Häuser (mindestens 1) auf der Karte oder in der Liste unten an.
+                  </div>
+                </div>
+
+                <div class="route-metrics" id="route-metrics">
+                  <div class="metric">
+                    <span>Distanz</span>
+                    <strong id="metric-distance">–</strong>
+                  </div>
+                  <div class="metric">
+                    <span>Gehzeit</span>
+                    <strong id="metric-time">–</strong>
+                  </div>
+                  <div class="metric">
+                    <span>Routing</span>
+                    <strong id="metric-routing">–</strong>
+                  </div>
+                </div>
+
+                <p class="routing-notice hidden" id="routing-notice"></p>
+
+                <label class="slot-control">
+                  <span>Beginn (Uhrzeit)</span>
+                  <input
+                    id="time-select"
+                    class="slot-select time-input"
+                    type="time"
+                    value="19:30"
+                    step="60"
+                  />
+                </label>
+
+                <label class="speed-control">
+                  <span>Tempo (<strong id="metric-speed">1,3 m/s</strong>)</span>
+                  <input
+                    type="range"
+                    id="walk-speed"
+                    min="0.9"
+                    max="2.0"
+                    step="0.1"
+                    value="1.3"
+                  />
+                </label>
+
+                <div class="btn-row">
+                  <button type="button" class="btn-primary" id="btn-start-session" disabled>
+                    Abend starten
+                  </button>
+                  <button type="button" class="btn-secondary" id="btn-clear-route">
+                    Leeren
+                  </button>
+                </div>
+              </div>
+
+              <div class="card house-list-card">
+                <div class="card-header">
+                  <h2>Häuser (<span id="house-list-count">33</span>)</h2>
+                </div>
+                <input
+                  type="search"
+                  id="house-search"
+                  class="search-input"
+                  placeholder="Haus suchen…"
+                  aria-label="Haus suchen"
+                  autocomplete="off"
+                />
+                <div class="house-list" id="house-list"></div>
+              </div>
+            </div>
+
+            <!-- SESSION TAB -->
+            <div class="tab-panel" id="panel-session" role="tabpanel" aria-labelledby="tab-session">
+              <div id="session-content"></div>
+            </div>
+
+            <!-- BUMMELBUCH TAB -->
+            <div class="tab-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Bummelbuch</h2>
+                  <button type="button" class="btn-link danger-link" id="btn-reset-storage">
+                    Zurücksetzen
+                  </button>
+                </div>
+                <p class="muted small">
+                  Dein persönliches Bummelbuch wird nur lokal in deinem Browser gespeichert und
+                  nicht an einen Server übertragen.
+                </p>
+                <div class="book-list" id="book-list"></div>
+              </div>
+            </div>
+
+            <!-- LEXIKON TAB -->
+            <div class="tab-panel" id="panel-lexikon" role="tabpanel" aria-labelledby="tab-lexikon">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Lexikon</h2>
+                  <span class="muted small" id="glossary-count">0 Begriffe</span>
+                </div>
+                <p class="muted small">
+                  Begriffe aus dem Verbindungsleben – mit Quellenangaben und Etikette-Hinweisen.
+                </p>
+                <input
+                  type="search"
+                  id="glossary-search"
+                  class="search-input"
+                  placeholder="Begriff, Kategorie oder Stichwort suchen…"
+                  aria-label="Lexikon durchsuchen"
+                  autocomplete="off"
+                />
+                <div class="glossary-list" id="glossary-list"></div>
+                <details class="source-archive">
+                  <summary>
+                    Quellen &amp; Literatur
+                    <span class="tab-badge" id="source-count">0</span>
+                  </summary>
+                  <p class="muted small">
+                    Kulturelle Hintergrundquellen zu Begriffen und Bräuchen. Sie sind keine Hausdaten und
+                    beschreiben keine realen Verbindungshäuser.
+                  </p>
+                  <div class="source-list" id="source-list"></div>
+                </details>
+              </div>
+            </div>
+
+            <!-- HIGHSCORE TAB -->
+            <div class="tab-panel" id="panel-highscore" role="tabpanel" aria-labelledby="tab-highscore">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Highscore-Liste</h2>
+                  <button type="button" class="btn-link danger-link" id="btn-reset-highscores">
+                    Zurücksetzen
+                  </button>
+                </div>
+                <p class="muted small" id="highscore-storage-note">
+                  Abgeschlossene Abende mit deinem Bierspitz – lokal in deinem Browser gespeichert.
+                  Bewertung: Ruf 50 %, Stimmung 35 %, Maßhalten 15 %.
+                </p>
+                <div class="book-list" id="highscore-list"></div>
+              </div>
+            </div>
+
+            <!-- ACCOUNT / LOGIN TAB -->
+            <div class="tab-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Spielerkonto</h2>
+                </div>
+                <div id="account-guest-view" class="account-form">
+                  <p class="muted small">
+                    Melde dich mit deinem Bierspitz und Passwort an oder erstelle ein neues Konto.
+                    Ohne Konto spielst du als Gast lokal.
+                  </p>
+                  <label class="start-option start-player-field">
+                    <span>Bierspitz</span>
+                    <input
+                      id="account-bierspitz"
+                      class="search-input"
+                      type="text"
+                      maxlength="32"
+                      placeholder="Dein Bierspitz"
+                      autocomplete="username"
+                      spellcheck="false"
+                    />
+                  </label>
+                  <label class="start-option start-player-field">
+                    <span>Passwort</span>
+                    <input
+                      id="account-password"
+                      class="search-input"
+                      type="password"
+                      maxlength="128"
+                      placeholder="Passwort (mind. 8 Zeichen)"
+                      autocomplete="current-password"
+                    />
+                  </label>
+                  <label class="start-option start-player-field">
+                    <span>Bund (optional, für Kontoerstellung)</span>
+                    <input
+                      id="account-bund"
+                      class="search-input"
+                      type="text"
+                      maxlength="48"
+                      placeholder="z. B. KSCV, CV, WSC"
+                      autocomplete="organization"
+                      spellcheck="false"
+                    />
+                  </label>
+                  <div class="start-account-row">
+                    <button type="button" class="btn-primary start-account-btn" id="btn-account-login">
+                      Anmelden
+                    </button>
+                    <button type="button" class="btn-secondary start-account-btn" id="btn-account-register">
+                      Konto erstellen
+                    </button>
+                  </div>
+                  <p class="start-player-hint" id="account-hint">
+                    Mit einem Konto werden Bierspitz, Bund und Highscores online gespeichert. Ohne
+                    Konto spielst du als Gast lokal.
+                  </p>
+                </div>
+                <div id="account-user-view" class="account-form hidden">
+                  <p class="start-account-status">
+                    Angemeldet als <strong id="account-name">–</strong><span id="account-bund-label"></span>
+                  </p>
+                  <label class="start-option start-player-field">
+                    <span>Bundeszugehörigkeit (optional)</span>
+                    <input
+                      id="account-profile-bund"
+                      class="search-input"
+                      type="text"
+                      maxlength="48"
+                      placeholder="z. B. KSCV, CV, WSC"
+                      autocomplete="organization"
+                      spellcheck="false"
+                    />
+                  </label>
+                  <p class="start-player-hint">
+                    Änderungen am Bund werden sofort im Konto gespeichert.
+                  </p>
+                  <div class="start-account-row start-account-actions-row">
+                    <button type="button" class="btn-secondary start-account-btn" id="btn-account-logout">
+                      Abmelden
+                    </button>
+                    <button type="button" class="btn-link danger-link" id="btn-account-delete-toggle">
+                      Konto löschen
+                    </button>
+                  </div>
+                  <div class="start-account-delete hidden" id="account-delete-box">
+                    <label class="start-option start-player-field">
+                      <span>Passwort zur Bestätigung</span>
+                      <input
+                        id="account-delete-password"
+                        class="search-input"
+                        type="password"
+                        maxlength="128"
+                        autocomplete="current-password"
+                      />
+                    </label>
+                    <div class="start-account-row">
+                      <button type="button" class="btn-link danger-link" id="btn-account-delete">
+                        Endgültig löschen
+                      </button>
+                      <button type="button" class="btn-link" id="btn-account-delete-cancel">
+                        Abbrechen
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p class="start-account-message hidden" id="account-message" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>Band &amp; Bummel · Nicht-kommerzielles Lern- und Demonstrationsprojekt</span>
+        <nav aria-label="Rechtliches und Quellen">
+          <button type="button" class="footer-link" id="btn-footer-sources">Quellen</button>
+          <button type="button" class="footer-link" data-open-legal>Rechtliches &amp; Datenschutz</button>
+          <a class="footer-link" href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">Feedback &amp; Updates</a>
+        </nav>
+      </footer>
+    </div>
+
+    <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-title">
+      <div class="legal-dialog-head">
+        <h2 id="legal-title">Rechtliches &amp; Datenschutz</h2>
+        <button type="button" class="legal-close" id="btn-close-legal" aria-label="Dialog schließen">×</button>
+      </div>
+      <div class="legal-dialog-body">
+        <section>
+          <h3>Über dieses Projekt</h3>
+          <p>
+            <strong>Band &amp; Bummel – Tradition, Route &amp; Comment</strong> ist ein nicht-kommerzielles
+            Lern- und Demonstrationsprojekt zur spielerischen Beschäftigung mit der Kultur studentischer
+            Verbindungen. Spielverlauf, Figuren und Begegnungen sind fiktiv und als generische Beispiele
+            gestaltet. Infos, Feedback und Updates findest du im
+            <a href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">GitHub-Projekt</a>.
+          </p>
+        </section>
+        <section>
+          <h3>Hausdaten &amp; Quellen</h3>
+          <p>
+            Die angezeigten Häuser sind, solange nicht ausdrücklich als lokal geprüft gekennzeichnet,
+            öffentlich recherchierte Vorschau-Kandidaten. Angaben zu Anschrift, Öffnungszeiten oder
+            Gästeregeln können unvollständig oder veraltet sein; verbindliche Auskünfte geben allein die
+            jeweiligen Häuser. Für Begriffe und Bräuche werden im Lexikon kulturelle Hintergrundquellen
+            genannt. Diese beschreiben keine realen Verbindungshäuser.
+          </p>
+        </section>
+        <section>
+          <h3>Datenschutz &amp; Spielerkonto</h3>
+          <p>
+            Ohne Anmeldung verwendet diese Seite <strong>keine Cookies, kein Tracking und keine Werbung</strong>.
+            Bierspitz, Highscores und Bummelbuch liegen dann ausschließlich im lokalen Speicher deines
+            Browsers (<code>localStorage</code>) und werden nicht an uns übertragen.
+          </p>
+          <p>
+            Wenn du freiwillig ein <strong>Spielerkonto</strong> erstellst, speichern wir deinen
+            Bierspitz, die optionale Bundeszugehörigkeit, einen sicheren Passwort-Hash (nie das Klartext-
+            Passwort), deine Highscores sowie ein technisch notwendiges Sitzungs-Cookie für die Anmeldung
+            auf unserer Cloudflare-Pages-Infrastruktur mit D1-Datenbank. Das Konto dient ausschließlich
+            der Anmeldung und der Zuordnung deiner Highscores. Du kannst dein Konto jederzeit im
+            Reiter „Login“ bzw. „Konto“ inklusive aller Online-Highscores löschen; die Sitzung endet außerdem durch
+            „Abmelden“ oder nach 30 Tagen. Eine Weitergabe an Dritte zu Werbe- oder Analysezwecken
+            findet nicht statt.
+          </p>
+          <p>
+            Beim Laden der Karte werden Kartenkacheln von <strong>OpenStreetMap</strong> abgerufen; bei
+            der Routenberechnung zwischen mehreren Häusern wird der öffentliche
+            <strong>OSRM</strong>-Dienst angesprochen. Dabei werden technisch bedingt deine IP-Adresse und
+            Browserinformationen an diese Dienste übermittelt. Weitere externe Inhalte oder Schriftarten
+            werden nicht eingebunden. Die Karte bleibt auch ohne Kartendownload als vereinfachte
+            Übersicht nutzbar.
+          </p>
+        </section>
+        <section>
+          <h3>Haftung &amp; Urheberrecht</h3>
+          <p>
+            Die Inhalte wurden mit größtmöglicher Sorgfalt erstellt; für Vollständigkeit, Richtigkeit
+            und Aktualität wird keine Gewähr übernommen. Für Inhalte externer verlinkter Seiten sind
+            ausschließlich deren Betreiber verantwortlich. Kartenmaterial: © OpenStreetMap-Mitwirkende
+            (ODbL); Kartensoftware: Leaflet (BSD-2-Clause).
+          </p>
+        </section>
+        <section class="legal-operator">
+          <h3>Impressum / Betreiberangaben</h3>
+          <p>
+            Verantwortlich für dieses Angebot:
+          </p>
+          <p class="legal-operator-greeting">
+            Mit den aller besten Grüßen vom Fuxenstall der T.V.C. aus dem wunderschönen Concordenhaus in der freien Hansestadt Bremen:
+          </p>
+          <div class="legal-operator-signature">
+            <div class="legal-operator-text">
+              <p>
+                Concordia seist panier, Einigkeit macht stark!💚. 1:50
+              </p>
+            </div>
+            <img
+              class="tvc-zirkel"
+              src="/tvc-zirkel.png"
+              width="350"
+              height="460"
+              alt="Zirkel der T.V.C. zu Bremen"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+      </div>
+      <div class="legal-dialog-foot">
+        <button type="button" class="btn-primary" data-close-legal>Schließen</button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">
+        <h2>JavaScript erforderlich</h2>
+        <p>
+          Band &amp; Bummel ist ein interaktives Browser-Spiel. Bitte aktiviere JavaScript, um Karte,
+          Route und Lexikon nutzen zu können.
+        </p>
+      </div>
+    </noscript>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

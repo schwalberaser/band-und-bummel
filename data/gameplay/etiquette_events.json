@@ -1,0 +1,453 @@
+[
+  {
+    "id": "ETQ_ANKUNFT",
+    "title": "Ankunft und Begrüßung",
+    "description": "Du erreichst das Haus zum vereinbarten Zeitfenster. Die Gästeregelung ist allgemein gehalten; entscheidend ist ein sauberer, respektvoller Einstieg.",
+    "relatedTermIds": ["adh", "comment", "bursche"],
+    "options": [
+      {
+        "id": "ETQ_ANKUNFT_ANMELDEN",
+        "label": "Anmelden und förmlich grüßen",
+        "hint": "Klarer, höflicher Einstieg",
+        "reputationDelta": 7,
+        "timeCostMinutes": 15,
+        "moodDelta": 3,
+        "pegelDelta": 0,
+        "outcome": "Du stellst dich vor, nennst dein Anliegen und wartest auf die Reaktion der Gastgeber.",
+        "relatedTermIds": ["adh", "comment"]
+      },
+      {
+        "id": "ETQ_ANKUNFT_ABLAUF",
+        "label": "Kurz grüßen und nach dem Ablauf fragen",
+        "hint": "Interessiert, aber zurückhaltend",
+        "reputationDelta": 4,
+        "timeCostMinutes": 25,
+        "moodDelta": 6,
+        "pegelDelta": 5,
+        "outcome": "Du signalisierst Interesse, ohne dich aufzudrängen.",
+        "relatedTermIds": ["bursche", "comment"]
+      },
+      {
+        "id": "ETQ_ANKUNFT_DURCH",
+        "label": "Unangemeldet direkt durchgehen",
+        "hint": "Schnell, aber unhöflich",
+        "reputationDelta": -8,
+        "timeCostMinutes": 10,
+        "moodDelta": -6,
+        "pegelDelta": 0,
+        "outcome": "Der Einstieg wirkt flüchtig; die Gastgeber reagieren reserviert.",
+        "relatedTermIds": ["adh"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_CHARGIERTE",
+    "title": "Vorstellungsrunde",
+    "description": "Im Haus treffen die Chargierten und weitere Aktive zusammen. Wer zuerst begrüßt wird, sagt viel über die Aufmerksamkeit des Gastes.",
+    "relatedTermIds": ["chargierte", "aktivitas", "convent", "bierspitz"],
+    "options": [
+      {
+        "id": "ETQ_CHARGIERTE_ZUERST",
+        "label": "Zuerst die Chargierten begrüßen",
+        "hint": "Förmlich und aufmerksam",
+        "reputationDelta": 6,
+        "timeCostMinutes": 15,
+        "moodDelta": 4,
+        "pegelDelta": 0,
+        "outcome": "Die Runde nimmt dich als aufmerksamen Gast wahr.",
+        "relatedTermIds": ["chargierte", "convent"]
+      },
+      {
+        "id": "ETQ_CHARGIERTE_GESPRAECH",
+        "label": "Mit der Aktivitas ins Gespräch kommen",
+        "hint": "Gesellig, kostet Zeit",
+        "reputationDelta": 4,
+        "timeCostMinutes": 30,
+        "moodDelta": 9,
+        "pegelDelta": 10,
+        "outcome": "Du sammelst Eindrücke und wirst schnell Teil der Runde.",
+        "relatedTermIds": ["aktivitas", "bursche", "bierspitz"]
+      },
+      {
+        "id": "ETQ_CHARGIERTE_GAESTE",
+        "label": "Nur unter den Gästen bleiben",
+        "hint": "Zurückhaltend, aber distanziert",
+        "reputationDelta": -5,
+        "timeCostMinutes": 20,
+        "moodDelta": -4,
+        "pegelDelta": 0,
+        "outcome": "Du bleibst außen vor und verpasst die Vorstellungsrunde.",
+        "relatedTermIds": ["chargierte"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_KNEEPORDNUNG",
+    "title": "Platz und Kneipordnung",
+    "description": "Der Raum füllt sich. Plätze, Runden und Abläufe folgen dem Comment; als Gast ist Aufmerksamkeit wichtiger als Tempo.",
+    "relatedTermIds": ["kneipe", "comment", "biercomment"],
+    "options": [
+      {
+        "id": "ETQ_KNEEP_PLATZ",
+        "label": "Platzanweisung abwarten",
+        "hint": "Sicher und respektvoll",
+        "reputationDelta": 6,
+        "timeCostMinutes": 20,
+        "moodDelta": 4,
+        "pegelDelta": 0,
+        "outcome": "Du fügst dich ein und wirkst dadurch sicher.",
+        "relatedTermIds": ["kneipe", "comment"]
+      },
+      {
+        "id": "ETQ_KNEEP_RUNDE",
+        "label": "Dazusetzen und eine Runde ausgeben",
+        "hint": "Gesellig, teuer an Zeit und Pegel",
+        "reputationDelta": 3,
+        "timeCostMinutes": 40,
+        "moodDelta": 10,
+        "pegelDelta": 20,
+        "outcome": "Die Runde ist gelöst, kostet aber Zeit und Pegel.",
+        "relatedTermIds": ["biercomment", "kneipe"]
+      },
+      {
+        "id": "ETQ_KNEEP_KOPF",
+        "label": "Eigenmächtig am Kopfende Platz nehmen",
+        "hint": "Riskant und regelwidrig",
+        "reputationDelta": -9,
+        "timeCostMinutes": 15,
+        "moodDelta": -8,
+        "pegelDelta": 0,
+        "outcome": "Der Platz ist sichtbar falsch gewählt; die Stimmung kippt.",
+        "relatedTermIds": ["comment", "kneipe"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_TRINKRUNDE",
+    "title": "Trinkspruch und Runde",
+    "description": "Ein Trinkspruch steht im Raum. Jetzt entscheidet sich, ob du Rituale mitgehst, dich zurückhältst oder zu viel riskierst.",
+    "relatedTermIds": ["schmollis", "salamander", "bierjunge", "biercomment"],
+    "options": [
+      {
+        "id": "ETQ_TRINK_SALAMANDER",
+        "label": "Ruhig mittrinken und Salamander mitmachen",
+        "hint": "Teil des Rituals bleiben",
+        "reputationDelta": 4,
+        "timeCostMinutes": 25,
+        "moodDelta": 8,
+        "pegelDelta": 18,
+        "outcome": "Du bist Teil des Rituals, bleibst aber im Hintergrund.",
+        "relatedTermIds": ["salamander", "biercomment"]
+      },
+      {
+        "id": "ETQ_TRINK_SCHMOLLIS",
+        "label": "Auf Schmollis anstoßen",
+        "hint": "Nähe und Vertrauen schaffen",
+        "reputationDelta": 7,
+        "timeCostMinutes": 20,
+        "moodDelta": 6,
+        "pegelDelta": 10,
+        "outcome": "Das gemeinsame Anstoßen schafft Nähe und Vertrauen.",
+        "relatedTermIds": ["schmollis"]
+      },
+      {
+        "id": "ETQ_TRINK_BIERJUNGE",
+        "label": "Einen Bierjungen ausrufen",
+        "hint": "Forcierter Auftritt mit Risiko",
+        "reputationDelta": -6,
+        "timeCostMinutes": 35,
+        "moodDelta": 12,
+        "pegelDelta": 30,
+        "outcome": "Die Aktion sorgt für Aufsehen, wirkt als Gast aber zu forsch.",
+        "relatedTermIds": ["bierjunge", "biercomment"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_COULEUR",
+    "title": "Farben und Couleur",
+    "description": "Am Haus sind Couleur und Traditionen sichtbar. Als Gast gilt: anerkennen, nicht nachahmen.",
+    "relatedTermIds": ["farben-tragen", "couleur", "alter-herr"],
+    "options": [
+      {
+        "id": "ETQ_COULEUR_RESPEKT",
+        "label": "Couleur der Gastgeber respektieren, eigene Farben zurückhalten",
+        "hint": "Haltung zeigen ohne Anbiedern",
+        "reputationDelta": 7,
+        "timeCostMinutes": 10,
+        "moodDelta": 3,
+        "pegelDelta": 0,
+        "outcome": "Du zeigst Haltung, ohne dich anzubiedern.",
+        "relatedTermIds": ["farben-tragen", "couleur"]
+      },
+      {
+        "id": "ETQ_COULEUR_FRAGEN",
+        "label": "Nach der Bedeutung der Couleur fragen",
+        "hint": "Aufrichtiges Interesse",
+        "reputationDelta": 5,
+        "timeCostMinutes": 20,
+        "moodDelta": 6,
+        "pegelDelta": 0,
+        "outcome": "Ein aufrichtiges Interesse kommt gut an.",
+        "relatedTermIds": ["couleur", "alter-herr"]
+      },
+      {
+        "id": "ETQ_COULEUR_ANLEGEN",
+        "label": "Fremdes Band probeweise anlegen",
+        "hint": "Deutlicher Fauxpas",
+        "reputationDelta": -10,
+        "timeCostMinutes": 10,
+        "moodDelta": -8,
+        "pegelDelta": 0,
+        "outcome": "Der Fauxpas ist sofort sichtbar und wird deutlich missbilligt.",
+        "relatedTermIds": ["farben-tragen", "couleur"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_BUMMELBUCH",
+    "title": "Bummelbuch und Abschied",
+    "description": "Der Besuch neigt sich dem Ende zu. Ein sauberer Abschluss und ein passender Eintrag bleiben in Erinnerung.",
+    "relatedTermIds": ["bummelbuch", "couleurbummel", "fux"],
+    "options": [
+      {
+        "id": "ETQ_BUCH_EINTRAG",
+        "label": "Eintrag kurz und sorgfältig verfassen",
+        "hint": "Wertschätzender Abschluss",
+        "reputationDelta": 6,
+        "timeCostMinutes": 15,
+        "moodDelta": 4,
+        "pegelDelta": 0,
+        "outcome": "Der Eintrag wirkt wertschätzend und bleibt lesbar.",
+        "relatedTermIds": ["bummelbuch"]
+      },
+      {
+        "id": "ETQ_BUCH_SIGNATUR",
+        "label": "Chargierte um Stempel oder Signatur bitten",
+        "hint": "Brauchtum mit persönlicher Note",
+        "reputationDelta": 4,
+        "timeCostMinutes": 20,
+        "moodDelta": 6,
+        "pegelDelta": 0,
+        "outcome": "Die Geste wird als Interesse am Brauchtum verstanden.",
+        "relatedTermIds": ["bummelbuch", "chargierte"]
+      },
+      {
+        "id": "ETQ_BUCH_VERGESSEN",
+        "label": "Buch unkommentiert einstecken",
+        "hint": "Hastig und unpersönlich",
+        "reputationDelta": -4,
+        "timeCostMinutes": 5,
+        "moodDelta": -5,
+        "pegelDelta": 0,
+        "outcome": "Der Abschied wirkt hastig und unpersönlich.",
+        "relatedTermIds": ["bummelbuch", "couleurbummel"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_KOMMERS",
+    "title": "Einladung zum Kommers",
+    "description": "Für einen späteren Termin wird ein Kommers angesprochen. Die Antwort zeigt, ob du Tradition und Zeitplan ernst nimmst.",
+    "relatedTermIds": ["kommers", "convent", "comment"],
+    "options": [
+      {
+        "id": "ETQ_KOMMERS_ZUSAGE",
+        "label": "Höflich bedanken und fest zusagen",
+        "hint": "Verbindlich und verlässlich",
+        "reputationDelta": 6,
+        "timeCostMinutes": 25,
+        "moodDelta": 5,
+        "pegelDelta": 0,
+        "outcome": "Die klare Zusage wird als Verlässlichkeit gewertet.",
+        "relatedTermIds": ["kommers", "comment"]
+      },
+      {
+        "id": "ETQ_KOMMERS_KURZ",
+        "label": "Nur kurz bleiben und Termin abstimmen",
+        "hint": "Effizient, aber weniger herzlich",
+        "reputationDelta": 4,
+        "timeCostMinutes": 15,
+        "moodDelta": 2,
+        "pegelDelta": 0,
+        "outcome": "Du bleibst verbindlich, ohne den Abend zu sprengen.",
+        "relatedTermIds": ["kommers", "convent"]
+      },
+      {
+        "id": "ETQ_KOMMERS_ANSPRUCH",
+        "label": "Ungefragt weitere Häuser für den Abend ankündigen",
+        "hint": "Unkoordiniert und übergriffig",
+        "reputationDelta": -7,
+        "timeCostMinutes": 20,
+        "moodDelta": -4,
+        "pegelDelta": 0,
+        "outcome": "Die Ankündigung wirkt unkoordiniert und übergriffig.",
+        "relatedTermIds": ["kommers", "comment"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_MISSVERSTAENDNIS",
+    "title": "Missverständnis und Korrektur",
+    "description": "Eine Geste oder ein Wort ist falsch angekommen. Jetzt zählt, wie du den Fehler aufnimmst.",
+    "relatedTermIds": ["comment", "schmollis", "chargierte"],
+    "options": [
+      {
+        "id": "ETQ_MISS_ENTSCHULDIGEN",
+        "label": "Offen nachfragen und um Entschuldigung bitten",
+        "hint": "Klärend und charakterstark",
+        "reputationDelta": 8,
+        "timeCostMinutes": 20,
+        "moodDelta": 5,
+        "pegelDelta": 0,
+        "outcome": "Die offene Korrektur wird als Charakterstärke gesehen.",
+        "relatedTermIds": ["comment", "chargierte"]
+      },
+      {
+        "id": "ETQ_MISS_SCHMOLLIS",
+        "label": "Mit einem Schmollis die Wogen glätten",
+        "hint": "Ritual statt langer Erklärung",
+        "reputationDelta": 5,
+        "timeCostMinutes": 25,
+        "moodDelta": 8,
+        "pegelDelta": 12,
+        "outcome": "Das Ritual entschärft die Situation, kostet aber Zeit.",
+        "relatedTermIds": ["schmollis", "comment"]
+      },
+      {
+        "id": "ETQ_MISS_IGNORIEREN",
+        "label": "Missverständnis ignorieren",
+        "hint": "Schnell, aber belastend",
+        "reputationDelta": -8,
+        "timeCostMinutes": 10,
+        "moodDelta": -7,
+        "pegelDelta": 0,
+        "outcome": "Die Irritation bleibt im Raum und belastet den Abschluss.",
+        "relatedTermIds": ["comment"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_STAFETTE",
+    "title": "Stafette und Pressen",
+    "description": "In der Runde wird eine Stafette vorgeschlagen; danach fällt das Wort „Pressen“. Beides ist laut und gemeinschaftlich – und niemand muss mitmachen.",
+    "relatedTermIds": ["stafette", "pressen", "biercomment", "bierehre"],
+    "options": [
+      {
+        "id": "ETQ_STAFETTE_MITMACHEN",
+        "label": "Bei der Stafette für die Runde mittrinken",
+        "hint": "Teamgeist, aber hoher Pegel",
+        "reputationDelta": 5,
+        "timeCostMinutes": 30,
+        "moodDelta": 10,
+        "pegelDelta": 28,
+        "outcome": "Du bist Teil des Teams und erlebst den Zusammenhalt, merkst aber, dass der Pegel deutlich steigt.",
+        "relatedTermIds": ["stafette", "biercomment"]
+      },
+      {
+        "id": "ETQ_STAFETTE_ANFEUERN",
+        "label": "Nur anfeuern und den Präside unterstützen",
+        "hint": "Nüchtern bleiben, nichts erzwingen",
+        "reputationDelta": 4,
+        "timeCostMinutes": 20,
+        "moodDelta": 6,
+        "pegelDelta": 0,
+        "outcome": "Du bleibst nüchtern, feuerst die Gruppen an und bleibst Teil des Rituals.",
+        "relatedTermIds": ["stafette", "bierehre"]
+      },
+      {
+        "id": "ETQ_STAFETTE_PRESSEN",
+        "label": "Beim Pressen mit den anderen um die Wette trinken",
+        "hint": "Riskant und umstritten",
+        "reputationDelta": -6,
+        "timeCostMinutes": 25,
+        "moodDelta": 8,
+        "pegelDelta": 38,
+        "outcome": "Die Aktion beeindruckt kurz, wirkt aber überzogen und belastet deinen Ruf.",
+        "relatedTermIds": ["pressen", "biercomment"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_GOETTINGER_RUNDE",
+    "title": "Göttinger Runde der drei Farbenbrüder",
+    "description": "Die Göttinger Runde steht an: Drei Farbenbrüder trinken gegeneinander an. Als Gast entscheidest du, ob du mitfeierst, fair anfeuerst oder rechtzeitig aufhörst.",
+    "relatedTermIds": ["goettinger-runde", "farbenbruder", "bierherrlichkeit", "bierehre"],
+    "options": [
+      {
+        "id": "ETQ_RUNDE_MITTRINKEN",
+        "label": "Bei der Göttinger Runde mit den drei Farbenbrüdern mittrinken",
+        "hint": "Stimmungsvoll, aber hoher Pegel",
+        "reputationDelta": 3,
+        "timeCostMinutes": 35,
+        "moodDelta": 10,
+        "pegelDelta": 22,
+        "outcome": "Du trinkst in der Runde mit, hältst dich aber zurück und bleibst fair gegenüber den drei Farbenbrüdern.",
+        "relatedTermIds": ["goettinger-runde", "farbenbruder", "bierherrlichkeit"]
+      },
+      {
+        "id": "ETQ_RUNDE_ANFEUERN",
+        "label": "Die drei Farbenbrüder anfeuern und Wasser trinken",
+        "hint": "Besonnen und respektvoll",
+        "reputationDelta": 6,
+        "timeCostMinutes": 20,
+        "moodDelta": 5,
+        "pegelDelta": 0,
+        "outcome": "Du bleibst klar, feuerst fair an und achtest auf dich und die anderen.",
+        "relatedTermIds": ["goettinger-runde", "farbenbruder", "bierehre"]
+      },
+      {
+        "id": "ETQ_RUNDE_UEBERZIEHEN",
+        "label": "Die Runde ohne Rücksicht auf Pegel und Fairness anheizen",
+        "hint": "Überzogen und riskant",
+        "reputationDelta": -7,
+        "timeCostMinutes": 25,
+        "moodDelta": -4,
+        "pegelDelta": 25,
+        "outcome": "Die Runde kippt; die Farbenbrüder reagieren irritiert und dein Auftritt wirkt maßlos.",
+        "relatedTermIds": ["goettinger-runde", "farbenbruder", "bierherrlichkeit"]
+      }
+    ]
+  },
+  {
+    "id": "ETQ_COULEUR_KLAU",
+    "title": "Couleur-Klau: Mütze & Zipfel",
+    "description": "An der Garderobe liegt unbeaufsichtigt Couleur – eine Mütze und ein Zipfel. Ein klassischer Couleur-Klau lebt vom Humor und einer fairen Rückgabe, nicht vom echten Wegnehmen.",
+    "relatedTermIds": ["couleur", "comment", "bierehre"],
+    "options": [
+      {
+        "id": "ETQ_KLAU_MIT_AUSLOESE",
+        "label": "Mütze augenzwinkernd sichern und eine Auslösung vorschlagen",
+        "hint": "Klassischer Streich mit Humor",
+        "reputationDelta": 4,
+        "timeCostMinutes": 20,
+        "moodDelta": 12,
+        "pegelDelta": 5,
+        "outcome": "Die Gastgeber nehmen den Streich mit Lachen auf und vereinbaren eine faire Auslösung in der Runde.",
+        "relatedTermIds": ["couleur", "comment"]
+      },
+      {
+        "id": "ETQ_KLAU_ZURUECKGEBEN",
+        "label": "Ehrlich auf die unbewachte Couleur hinweisen",
+        "hint": "Ehrenhaft und respektvoll",
+        "reputationDelta": 8,
+        "timeCostMinutes": 15,
+        "moodDelta": 5,
+        "pegelDelta": 0,
+        "outcome": "Deine Ehrlichkeit kommt hervorragend an – dein Ruf im Haus steigt spürbar.",
+        "relatedTermIds": ["couleur", "bierehre"]
+      },
+      {
+        "id": "ETQ_KLAU_HEIMLICH",
+        "label": "Heimlich einen Zipfel einstecken und rasch verschwinden",
+        "hint": "Respektloser Fauxpas",
+        "reputationDelta": -10,
+        "timeCostMinutes": 10,
+        "moodDelta": -6,
+        "pegelDelta": 0,
+        "outcome": "Das Verschwinden fällt sofort auf. Statt Humor bleibt Verärgerung über den Regelbruch zurück.",
+        "relatedTermIds": ["couleur", "comment", "bierehre"]
+      }
+    ]
+  }
+]

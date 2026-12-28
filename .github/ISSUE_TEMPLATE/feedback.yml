@@ -1,0 +1,53 @@
+name: Feedback & Erfahrung
+description: Erzähle, wie sich Band & Bummel für dich spielt – Lob, Kritik und Eindrücke.
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dein Eindruck hilft bei der Weiterentwicklung. Bitte bleib fair und sachlich und teile keine persönlichen Daten.
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Worauf bezieht sich dein Feedback?
+      options:
+        - Spielgefühl & Ablauf einer Route
+        - Etikette-Entscheidungen & Glossar/Lexikon
+        - Karte, Städte & Häuser
+        - Startmenü & Bedienung
+        - Online-Konto & Highscores
+        - Android-App
+        - Allgemein / Sonstiges
+    validations:
+      required: true
+  - type: dropdown
+    id: stimmung
+    attributes:
+      label: Wie hat sich das Spielen für dich angefühlt?
+      options:
+        - Sehr gut – hat Spaß gemacht
+        - Gut – mit kleinen Abstrichen
+        - Gemischt – Licht und Schatten
+        - Eher schwierig oder verwirrend
+    validations:
+      required: true
+  - type: textarea
+    id: erfahrung
+    attributes:
+      label: Was hat dir gefallen, was weniger?
+      placeholder: "Besonders gut fand ich ... Weniger hilfreich war ..."
+    validations:
+      required: true
+  - type: textarea
+    id: verbesserung
+    attributes:
+      label: Was würdest du dir wünschen?
+      description: Optional – konkrete Vorschläge oder Kleinigkeiten, die den Unterschied machen würden.
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Ich habe keine Passwörter oder privaten Daten in diesem Beitrag eingefügt.
+          required: true

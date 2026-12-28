@@ -1,0 +1,79 @@
+[
+  {
+    "id": "TEST_HOUSE_01",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": 51.5347,
+    "lng": 9.9307,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "test-fixture",
+    "verified": true
+  },
+  {
+    "id": "TEST_HOUSE_02",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": 51.5361,
+    "lng": 9.9389,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "test-fixture",
+    "verified": true
+  },
+  {
+    "id": "TEST_HOUSE_03",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": 51.5302,
+    "lng": 9.9355,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "test-fixture",
+    "verified": true
+  },
+  {
+    "id": "TEST_HOUSE_03",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": 51.5302,
+    "lng": 9.9355,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "test-fixture-duplicate",
+    "verified": true
+  },
+  {
+    "id": "TEST_HOUSE_04_UNVERIFIED",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": 51.5310,
+    "lng": 9.9280,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "unverifiziert",
+    "verified": false
+  },
+  {
+    "id": "TEST_HOUSE_05_BAD_COORDS",
+    "cityId": "goettingen",
+    "name": null,
+    "lat": null,
+    "lng": null,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "unverifiziert",
+    "verified": true
+  },
+  {
+    "id": "TEST_HOUSE_OTHER_CITY",
+    "cityId": "hannover",
+    "name": null,
+    "lat": 52.37,
+    "lng": 9.73,
+    "association": null,
+    "guestPolicy": null,
+    "sourceRef": "test-fixture",
+    "verified": true
+  }
+]

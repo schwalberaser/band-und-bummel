@@ -1,0 +1,21 @@
+node_modules/
+dist/
+site/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log
+
+# Android-Build-Artefakte und Signaturschlüssel bleiben lokal
+android/build/
+android/keystore/
+*.jks
+*.keystore
+release/
+
+# Editor-/OS-Dateien
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

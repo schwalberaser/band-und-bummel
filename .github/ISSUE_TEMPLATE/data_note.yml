@@ -1,0 +1,47 @@
+name: Datenhinweis / Korrektur
+description: Melde einen falschen oder fehlenden Eintrag zu Städten, Häusern, Quellen oder Begriffen.
+title: "[Daten] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Band & Bummel trennt strikt zwischen verifizierten Hausdaten und Vorschau-Kandidaten. Bitte nenne nach Möglichkeit eine öffentlich nachvollziehbare Quelle.
+        Keine privaten Adressen, Telefonnummern oder personenbezogenen Daten Dritter eintragen.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art des Hinweises
+      options:
+        - Falsche Angabe zu einem Haus
+        - Fehlende oder falsch verortete Stadt
+        - Schreibweise / Name
+        - Quelle oder Glossar-Begriff
+        - Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: stadt
+    attributes:
+      label: Betroffene Stadt
+      placeholder: "z. B. Göttingen"
+  - type: textarea
+    id: angabe
+    attributes:
+      label: Was ist deiner Meinung nach falsch oder fehlt?
+      placeholder: "Die Angabe ... sollte ... sein, weil ..."
+    validations:
+      required: true
+  - type: textarea
+    id: quelle
+    attributes:
+      label: Quelle / Nachweis
+      description: Bitte öffentliche Quelle(n) angeben, z. B. offizielle Website, Satzung, Denkmalverzeichnis oder Uni-Liste. Ohne Quelle bleibt ein Eintrag im Kandidaten-/Vorschau-Status.
+      placeholder: "https://..."
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Die genannten Angaben und Quellen sind öffentlich und enthalten keine privaten personenbezogenen Daten.
+          required: true

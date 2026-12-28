@@ -1,0 +1,23 @@
+{
+  "name": "band-und-bummel",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/tests/**/*.test.js\"",
+    "start": "npm run build && node scripts/serve.mjs",
+    "build:site": "npm run build && node scripts/build-site.mjs",
+    "preview:site": "node scripts/serve.mjs --site",
+    "check:publish": "node scripts/check-publish.mjs",
+    "deploy:pages": "npm run build:site && wrangler pages deploy site --project-name band-und-bummel --branch main",
+    "preview:pages": "wrangler pages dev site",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+name: Idee oder Verbesserungsvorschlag
+description: Schlage ein neues Feature, eine Stadt oder eine Verbesserung vor.
+title: "[Idee] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Idee! Bitte beschreibe, welches Problem sie löst oder welchen Mehrwert sie bringt.
+        Hinweis: Band & Bummel erfindet keine Hausdaten. Vorschläge zu echten Häusern bitte mit belastbarer Quelle einreichen.
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options:
+        - Spiel & Routen
+        - Etikette-Events & Glossar
+        - Städte & Karten
+        - Bedienung & Barrierefreiheit
+        - Online-Konto & Highscores
+        - Android-App
+        - Dokumentation / Community
+        - Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Deine Idee
+      description: Was soll hinzukommen oder sich ändern?
+      placeholder: "Es wäre schön, wenn ..."
+    validations:
+      required: true
+  - type: textarea
+    id: nutzen
+    attributes:
+      label: Warum wäre das sinnvoll?
+      description: Optional – welches Problem löst die Idee oder wem hilft sie?
+  - type: textarea
+    id: umsetzung
+    attributes:
+      label: Weitere Hinweise
+      description: Optional – Beispiele, Quellen, Skizzen oder Alternativen.
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Es handelt sich nicht um einen vertraulichen Sicherheitsbericht (dafür siehe SECURITY.md).
+          required: true

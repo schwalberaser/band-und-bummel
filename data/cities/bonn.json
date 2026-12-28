@@ -1,0 +1,12 @@
+{
+  "id": "bonn",
+  "name": "Bonn",
+  "context": "Ehemalige Bundeshauptstadt am Rhein und Universitätsstadt mit lebendiger Innenstadt und Rheinpromenade.",
+  "bounds": {
+    "northEast": { "lat": 50.785, "lng": 7.171 },
+    "southWest": { "lat": 50.69, "lng": 7.025 }
+  },
+  "center": { "lat": 50.7374, "lng": 7.0982 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/bonn/base.svg"
+}

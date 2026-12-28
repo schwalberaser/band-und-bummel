@@ -1,0 +1,12 @@
+{
+  "id": "heidelberg",
+  "name": "Heidelberg",
+  "context": "Universitätsstadt am Neckar, geprägt von Altstadt, Schloss und internationalem Studienalltag.",
+  "bounds": {
+    "northEast": { "lat": 49.433, "lng": 8.72 },
+    "southWest": { "lat": 49.365, "lng": 8.625 }
+  },
+  "center": { "lat": 49.3988, "lng": 8.6724 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/heidelberg/base.svg"
+}

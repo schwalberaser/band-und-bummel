@@ -1,0 +1,57 @@
+name: Fehlerbericht
+description: Etwas funktioniert auf der Website oder in der Android-App nicht wie erwartet.
+title: "[Fehler] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du hilfst, Band & Bummel besser zu machen. Bitte beschreibe den Fehler so genau wie möglich.
+        **Wichtig:** Keine Passwörter, E-Mail-Adressen oder privaten Daten eintragen. Screenshots bitte vor dem Hochladen auf persönliche Angaben prüfen.
+  - type: dropdown
+    id: plattform
+    attributes:
+      label: Wo ist der Fehler aufgetreten?
+      options:
+        - Website (Desktop)
+        - Website (Smartphone/Tablet)
+        - Android-App
+        - Online-Konto / Anmeldung
+        - Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät, Browser oder App-Version
+      description: Z. B. Android 15 / Pixel 8 / App 1.0.0 oder Windows 11 / Firefox 133.
+      placeholder: "z. B. Android 15, Pixel 8, App 1.0.0"
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Was ist passiert?
+      description: Beschreibe den beobachteten Fehler und was du an dieser Stelle erwartet hättest.
+      placeholder: "Beim Auswählen einer Route ..."
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      description: Wie kann der Fehler wiederholt ausgelöst werden?
+      placeholder: |
+        1. Band & Bummel öffnen
+        2. Stadt ... wählen
+        3. ...
+  - type: textarea
+    id: zusatz
+    attributes:
+      label: Weitere Hinweise oder Screenshots
+      description: Optional – z. B. Fehlermeldung, betroffene Stadt oder ein Screenshot (ohne persönliche Daten).
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Ich habe keine Passwörter oder privaten Daten in diesem Bericht oder in Screenshots eingefügt.
+          required: true

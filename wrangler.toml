@@ -1,0 +1,20 @@
+# Cloudflare Pages + D1 für Band & Bummel
+#
+# D1-Datenbank band-und-bummel-db (Region EEUR), angelegt am 27.12.2026.
+# Lokale Entwicklung nutzt eine eigene lokale D1 unter .wrangler/.
+#
+# Veröffentlichen (baut site/ und lädt hoch):
+#   npm run deploy:pages
+# oder:
+#   npm run build:site
+#   npx wrangler pages deploy site --project-name band-und-bummel --branch main
+
+name = "band-und-bummel"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "band-und-bummel-db"
+database_id = "92fdaea7-6f13-45de-85ca-8636ea31b4cc"
+migrations_dir = "migrations"

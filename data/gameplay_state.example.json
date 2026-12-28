@@ -1,0 +1,23 @@
+[
+  {
+    "houseId": "TEST_HOUSE_01",
+    "reputation": 50,
+    "visitedCount": 0,
+    "availableEvents": ["EVT_ETIKETTE_BEGRUESSUNG"],
+    "notes": null
+  },
+  {
+    "houseId": "TEST_HOUSE_02",
+    "reputation": 50,
+    "visitedCount": 0,
+    "availableEvents": ["EVT_TRADITION_COMMENT"],
+    "notes": null
+  },
+  {
+    "houseId": "TEST_HOUSE_03",
+    "reputation": 50,
+    "visitedCount": 0,
+    "availableEvents": [],
+    "notes": "Noch kein Event hinterlegt (Platzhalter)"
+  }
+]

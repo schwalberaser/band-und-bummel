@@ -1,0 +1,12 @@
+{
+  "id": "wuerzburg",
+  "name": "Würzburg",
+  "context": "Universitätsstadt am Main in Unterfranken, geprägt von barocker Residenz, Weinbau und historischer Altstadt.",
+  "bounds": {
+    "northEast": { "lat": 49.823, "lng": 9.997 },
+    "southWest": { "lat": 49.76, "lng": 9.91 }
+  },
+  "center": { "lat": 49.7913, "lng": 9.9534 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/wuerzburg/base.svg"
+}

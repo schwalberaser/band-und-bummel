@@ -1,0 +1,12 @@
+{
+  "id": "goettingen",
+  "name": "Göttingen",
+  "context": "Universitätsstadt in Südniedersachsen mit historischer Innenstadt und ausgeprägtem studentischem Alltag.",
+  "bounds": {
+    "northEast": { "lat": 51.56, "lng": 9.99 },
+    "southWest": { "lat": 51.49, "lng": 9.86 }
+  },
+  "center": { "lat": 51.5341, "lng": 9.9349 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/goettingen/base.svg"
+}

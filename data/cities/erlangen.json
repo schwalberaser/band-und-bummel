@@ -1,0 +1,12 @@
+{
+  "id": "erlangen",
+  "name": "Erlangen",
+  "context": "Fränkische Universitätsstadt mit barocker Altstadt und stark von Forschung und Hochschule geprägtem Stadtbild.",
+  "bounds": {
+    "northEast": { "lat": 49.615, "lng": 11.038 },
+    "southWest": { "lat": 49.565, "lng": 10.97 }
+  },
+  "center": { "lat": 49.5897, "lng": 11.0041 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/erlangen/base.svg"
+}

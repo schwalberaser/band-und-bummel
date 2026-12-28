@@ -1,0 +1,32 @@
+{
+  "name": "Band & Bummel – Tradition, Route & Comment",
+  "short_name": "Band & Bummel",
+  "description": "Couleurbummel als Browser-Spiel: Route planen, Etikette-Entscheidungen treffen und den Abend im Bummelbuch festhalten.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1620",
+  "theme_color": "#0f1620",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "tuebingen",
+  "name": "Tübingen",
+  "context": "Universitätsstadt am Neckar mit historischer Altstadt und langer akademischer Tradition.",
+  "bounds": {
+    "northEast": { "lat": 48.553, "lng": 9.105 },
+    "southWest": { "lat": 48.49, "lng": 9.01 }
+  },
+  "center": { "lat": 48.5216, "lng": 9.0576 },
+  "startHouseId": null,
+  "mapAssetRef": "maps/tuebingen/base.svg"
+}

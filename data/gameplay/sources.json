@@ -1,0 +1,20 @@
+[
+  {
+    "id": "couleurfetisch-shop",
+    "title": "Couleurfetisch.de – Der Webshop für Couleurartikel",
+    "publisher": "EP LogisticTrade GmbH, Hof",
+    "provider": "couleurfetisch.de",
+    "url": "https://couleurfetisch.de/?v=5f02f0889301",
+    "note": "Beispielhafte Übersicht von Couleurgegenständen: Zipfel (Bier-, Wein-, Sekt- und Chargenzipfel mit Zubehör wie Haltern und Sicherungsketten), Bänder (Bier-, Wein- und Sektbänder, auch in Überbreite, sowie Bandknöpfe und Bandspreizer), Kopfcouleur (Studentenmützen, Stürmer, Tönnchen, Wende-Tönnchen, Cerevise, Barett), Stickereien (u. a. Landesvater), Couleurschleifen, Paradeausrüstung, Fechtbedarf sowie Kneiptafel und Studentika. Reine Hintergrundquelle für Beispiele, keine Hausdaten."
+  },
+  {
+    "id": "gerlach-biercomment",
+    "title": "Allgemeiner deutscher Bier-Comment",
+    "author": "A. Gerlach (Hrsg.)",
+    "publisher": "Philipp Reclam jun., Leipzig",
+    "edition": "Vollständige Ausgabe",
+    "url": "https://www.gutenberg.org/files/55699/55699-h/55699-h.htm",
+    "provider": "Project Gutenberg eBook #55699",
+    "note": "Historische, vergleichende Sammlung studentischer Kneip-Comments, u. a. zu Kneipgesetzen, Bierehre, Kneipnamen (Bierspitz), Salamander, Schmollis und Bierjungen."
+  }
+]
