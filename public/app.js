@@ -3064,7 +3064,7 @@ function updateStartMenuCitySummary(cityId) {
     if (data.candidates.length === 0 && verifiedCount === 0) {
       note.innerHTML = noHousesHintHtml();
     } else if (data.candidates.length > 0) {
-      note.innerHTML = `Die ${data.candidates.length} Kandidaten sind Vorschau-Kandidaten (<code>verified: false</code>) – es werden keine realen Hausdaten erfunden.`;
+      note.innerHTML = `Die ${data.candidates.length} Kandidaten sind Vorschau-Kandidaten (<code>verified: false</code>) – es werden keine Hausdaten erfunden.`;
     } else {
       note.textContent = `${verifiedCount} verifizierte Hausdaten hinterlegt.`;
     }

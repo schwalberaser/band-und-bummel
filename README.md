@@ -15,7 +15,7 @@
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **Sicherheitslücke melden** | [SECURITY.md](SECURITY.md) |
 
-**Kurzbeschreibung:** Band & Bummel ist ein kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt: eine kartenbasierte Spielrunde durch Studentenstädte mit Etikette-Entscheidungen, Glossar, Bummelbuch und Highscores – als Website, installierbare PWA (u. a. iPhone/iPad), Android-App und native iOS-App-Quelle. Online-Konten sind optional; ohne Anmeldung bleibt alles lokal im Browser. Es werden keine echten Namen, Adressen, Farben oder Wappen erfunden.
+**Kurzbeschreibung:** Band & Bummel ist ein kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt: eine kartenbasierte Spielrunde durch Studentenstädte mit Etikette-Entscheidungen, Glossar, Bummelbuch und Highscores – als Website, installierbare PWA (u. a. iPhone/iPad), Android-App und native iOS-App-Quelle. Online-Konten sind optional; ohne Anmeldung bleibt alles lokal im Browser. Namen, Adressen, Farben und Wappen realer Verbindungen werden nicht erfunden, sondern nur mit belastbarer öffentlicher Quelle übernommen.
 
 ## Strikte Datentrennung
 
@@ -29,7 +29,7 @@ Diese drei Ebenen werden nirgends im Code gemischt. Für eine neue Stadt legst d
 
 ## Wichtiger Hinweis zu den Beispieldaten
 
-Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine realen Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt.
+Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt.
 
 ## Dateien
 
@@ -99,8 +99,8 @@ tests/
 ## Multi-City-Stadtpakete (`data/cities/`)
 
 - **Registry**: `data/cities/index.json` listet Göttingen (Standard) sowie Tübingen, Heidelberg, Marburg, Bonn, Jena, Erlangen, Freiburg im Breisgau und Würzburg. Jeder Eintrag verweist auf `config` sowie optional `verifiedHouses` und `candidates` (Pfade relativ zu `data/`); `null` bedeutet: keine Datei vorhanden.
-- **CityConfig**: Jede `data/cities/<id>.json` enthält `{ id, name, context, bounds, center, startHouseId, mapAssetRef }`. `context` ist ein kurzer, neutraler Kultur-/Stadtraum-Hinweis; es werden keine realen Hausdaten, Namen, Adressen, Farben oder Wappen erfunden.
-- **Kandidaten für alle Städte**: Für die acht weiteren Städte liegen keine `VerifiedHouse[]`-Rohdaten vor (`verifiedHouses: null`), aber jeweils recherchierte Vorschau-Kandidaten unter `data/houses_candidates_<id>.json` (`verified: false`, `guestPolicy: null`, `name: null`), referenziert in der Registry. Anzahl: Tübingen 25, Heidelberg 13, Marburg 23, Bonn 21, Jena 5, Erlangen 13, Freiburg 31, Würzburg 12. Quellen sind die jeweiligen Wikipedia-Listen „Liste der Studentenverbindungen in …“ sowie OpenStreetMap (`amenity=fraternity`/Adressdaten, ODbL) und für Jena einzelne offizielle Seiten; jede Quelle ist pro Eintrag in `sourceRef` dokumentiert. Es werden keine realen Hausdaten erfunden: Die Einträge sind bewusst `verified: false`, `web_research_cross_verified` oder `web_research_single_source` und werden vom Strict-Grounding-Filter nicht als verifiziert durchgelassen. Städte ohne jegliche Hausdateien würden weiterhin den Hinweis „Noch keine verifizierten Hausdaten hinterlegt – importiere sie über `VerifiedHouse[]`“ zeigen; sobald ein `VerifiedHouse[]`-Export vorliegt, Datei unter `data/` ablegen und in der Registry als `verifiedHouses` referenzieren.
+- **CityConfig**: Jede `data/cities/<id>.json` enthält `{ id, name, context, bounds, center, startHouseId, mapAssetRef }`. `context` ist ein kurzer, neutraler Kultur-/Stadtraum-Hinweis; Namen, Adressen, Farben und Wappen von Häusern werden nicht erfunden.
+- **Kandidaten für alle Städte**: Für die acht weiteren Städte liegen keine `VerifiedHouse[]`-Rohdaten vor (`verifiedHouses: null`), aber jeweils recherchierte Vorschau-Kandidaten unter `data/houses_candidates_<id>.json` (`verified: false`, `guestPolicy: null`, `name: null`), referenziert in der Registry. Anzahl: Tübingen 25, Heidelberg 13, Marburg 23, Bonn 21, Jena 5, Erlangen 13, Freiburg 31, Würzburg 12. Quellen sind die jeweiligen Wikipedia-Listen „Liste der Studentenverbindungen in …“ sowie OpenStreetMap (`amenity=fraternity`/Adressdaten, ODbL) und für Jena einzelne offizielle Seiten; jede Quelle ist pro Eintrag in `sourceRef` dokumentiert. Es werden keine Hausdaten erfunden: Die Einträge sind bewusst `verified: false`, `web_research_cross_verified` oder `web_research_single_source` und werden vom Strict-Grounding-Filter nicht als verifiziert durchgelassen. Städte ohne jegliche Hausdateien würden weiterhin den Hinweis „Noch keine verifizierten Hausdaten hinterlegt – importiere sie über `VerifiedHouse[]`“ zeigen; sobald ein `VerifiedHouse[]`-Export vorliegt, Datei unter `data/` ablegen und in der Registry als `verifiedHouses` referenzieren.
 - **Geteilte Spielregeln**: `data/gameplay/glossary.json` und `data/gameplay/etiquette_events.json` bleiben städteübergreifend und werden nicht pro Stadt dupliziert.
 
 ## Allgemeine Etikette- & Glossardaten (`data/gameplay/`)
