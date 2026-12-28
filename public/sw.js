@@ -1,13 +1,15 @@
 // public/sw.js
 // Service Worker für die installierbare PWA (u. a. iPhone/iPad, Android, Desktop).
-// Cacht die App-Hülle und statische Dateien; /api/ wird nie gecacht.
+// Strategie: network-first für die App-Hülle und alle gleichen Ursprungs-Ressourcen,
+// damit Aktualisierungen sofort ankommen; bei Offline-Fallback dient der Cache.
+// /api/ wird nie gecacht.
 
-const CACHE_NAME = "band-und-bummel-pwa-v1";
+const CACHE_NAME = "band-und-bummel-pwa-v2";
+const ASSET_VERSION = "20261228";
 const CORE_ASSETS = [
   "/",
-  "/index.html",
-  "/styles.css",
-  "/app.js",
+  `/styles.css?v=${ASSET_VERSION}`,
+  `/app.js?v=${ASSET_VERSION}`,
   "/icons.js",
   "/logo.png",
   "/favicon-32.png",
@@ -81,17 +83,16 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(request).then((cached) => cached || Response.error())
+      )
   );
 });

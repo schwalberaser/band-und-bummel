@@ -128,6 +128,11 @@ test("Apple-Geräte: PWA-Manifest, Service Worker und iOS-Projekt sind vorhanden
   const sw = readPublic("sw.js");
   assert.match(sw, /CORE_ASSETS/);
   assert.match(sw, /\/api\//);
+  // Network-first: Aktualisierungen (HTML/CSS/JS) müssen online sofort ankommen.
+  assert.match(sw, /fetch\(request\)\s*\.then/);
+  assert.doesNotMatch(sw, /cached \|\| network/);
+  assert.match(html, /\/styles\.css\?v=\d+/);
+  assert.match(html, /\/app\.js\?v=\d+/);
   const manifest = JSON.parse(readPublic("manifest.webmanifest"));
   assert.equal(manifest.display, "standalone");
   for (const rel of [
