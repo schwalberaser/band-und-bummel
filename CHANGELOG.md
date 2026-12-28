@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.10 – Dezember 2026
+
+- **Öffentliche Inhalte bereinigt:** Interne Entwicklungs- und Recherche-Notizen, lokale Pfade, Konto-/Datenbankdetails und Zugangsdaten-Hinweise aus dem öffentlichen README entfernt; die technische Doku bleibt auf das Nötige beschränkt. Außerdem einen überzähligen Testwert im Impressum-Text der Website entfernt und die Kurzbeschreibung der Projektseite um iPhone/iPad/PWA ergänzt.
+
 ## 1.0.9 – Dezember 2026
 
 - **README bereinigt:** Interne Entwicklungs-Hinweise zu Datenebenen und neuen Städten aus dem öffentlichen README entfernt; die Mitwirkenden-Hinweise stehen weiterhin gebündelt in `CONTRIBUTING.md`.

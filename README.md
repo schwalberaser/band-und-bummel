@@ -1,4 +1,4 @@
-# Band & Bummel – Tradition, Route & Comment (Göttingen-MVP, Multi-City-Architektur)
+# Band & Bummel – Tradition, Route & Comment
 
 ## Projekt-Hub
 
@@ -21,13 +21,13 @@
 
 | Ebene | Datei/Typ | Inhalt |
 |---|---|---|
-| Rohdaten | `data/houses_verified.example.json` → `VerifiedHouse[]` | Ausschließlich das, was aus deinem lokalen muffix/couleurbummel-Datensatz kommt. `verified: true` NUR wenn bestätigt. Fehlende Felder = `null`. |
+| Rohdaten | `data/houses_verified.example.json` → `VerifiedHouse[]` | Bestätigte Hausdaten. `verified: true` nur mit belastbarer öffentlicher Quelle; fehlende Felder sind `null`. |
 | Stadt-Konfiguration | `data/cities/index.json` + `data/cities/<id>.json` → `CityConfig` | Geometrie/Metadaten der Stadt selbst (Bounds, Center, neutraler Kultur-/Stadtraum-Hinweis, Kartenasset). Enthält **keine** Hausdaten. |
 | Spiel-Overlay | `data/gameplay_state.example.json` → `HouseGameplayOverlay[]` | Rein spielerische Zustände (Ruf, Besuche, Events). Referenziert Häuser nur über `houseId`, verändert nie die Rohdaten. |
 
 ## Wichtiger Hinweis zu den Beispieldaten
 
-Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt.
+Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Reale Verbindungsdaten sind darin nicht enthalten.
 
 ## Dateien
 
@@ -98,7 +98,7 @@ tests/
 
 - **Registry**: `data/cities/index.json` listet Göttingen (Standard) sowie Tübingen, Heidelberg, Marburg, Bonn, Jena, Erlangen, Freiburg im Breisgau und Würzburg. Jeder Eintrag verweist auf `config` sowie optional `verifiedHouses` und `candidates` (Pfade relativ zu `data/`); `null` bedeutet: keine Datei vorhanden.
 - **CityConfig**: Jede `data/cities/<id>.json` enthält `{ id, name, context, bounds, center, startHouseId, mapAssetRef }`. `context` ist ein kurzer, neutraler Kultur-/Stadtraum-Hinweis; Namen, Adressen, Farben und Wappen von Häusern werden nicht erfunden.
-- **Kandidaten für alle Städte**: Für die acht weiteren Städte liegen keine `VerifiedHouse[]`-Rohdaten vor (`verifiedHouses: null`), aber jeweils recherchierte Vorschau-Kandidaten unter `data/houses_candidates_<id>.json` (`verified: false`, `guestPolicy: null`, `name: null`), referenziert in der Registry. Anzahl: Tübingen 25, Heidelberg 13, Marburg 23, Bonn 21, Jena 5, Erlangen 13, Freiburg 31, Würzburg 12. Quellen sind die jeweiligen Wikipedia-Listen „Liste der Studentenverbindungen in …“ sowie OpenStreetMap (`amenity=fraternity`/Adressdaten, ODbL) und für Jena einzelne offizielle Seiten; jede Quelle ist pro Eintrag in `sourceRef` dokumentiert. Es werden keine Hausdaten erfunden: Die Einträge sind bewusst `verified: false`, `web_research_cross_verified` oder `web_research_single_source` und werden vom Strict-Grounding-Filter nicht als verifiziert durchgelassen. Städte ohne jegliche Hausdateien würden weiterhin den Hinweis „Noch keine verifizierten Hausdaten hinterlegt – importiere sie über `VerifiedHouse[]`“ zeigen; sobald ein `VerifiedHouse[]`-Export vorliegt, Datei unter `data/` ablegen und in der Registry als `verifiedHouses` referenzieren.
+- **Kandidaten für alle Städte**: Für die acht weiteren Städte liegen keine `VerifiedHouse[]`-Rohdaten vor (`verifiedHouses: null`), aber jeweils recherchierte Vorschau-Kandidaten unter `data/houses_candidates_<id>.json` (`verified: false`, `guestPolicy: null`, `name: null`), referenziert in der Registry. Anzahl: Tübingen 25, Heidelberg 13, Marburg 23, Bonn 21, Jena 5, Erlangen 13, Freiburg 31, Würzburg 12. Quellen sind die jeweiligen Wikipedia-Listen „Liste der Studentenverbindungen in …“ sowie OpenStreetMap (`amenity=fraternity`/Adressdaten, ODbL) und für Jena einzelne offizielle Seiten; jede Quelle ist pro Eintrag in `sourceRef` dokumentiert. Es werden keine Hausdaten erfunden: Die Einträge sind bewusst `verified: false`, `web_research_cross_verified` oder `web_research_single_source` und werden vom Strict-Grounding-Filter nicht als verifiziert durchgelassen.
 - **Geteilte Spielregeln**: `data/gameplay/glossary.json` und `data/gameplay/etiquette_events.json` bleiben städteübergreifend und werden nicht pro Stadt dupliziert.
 
 ## Allgemeine Etikette- & Glossardaten (`data/gameplay/`)
@@ -130,17 +130,11 @@ Rückgabe: `{ valid, rejected, duplicates }`. `rejected` nennt je Eintrag den Ab
 3. `startEveningSession(cityId, route, overlays, { startMinuteOfDay, routeSummary, initialMood, initialPegel })` – startet die Abend-Session mit frei wählbarer Beginn-Uhrzeit als Minute des Tages (0–1439, Standard `19:30` = 1170), Tagesphase (`abenddaemmerung` / `abend` / `nacht`), `mood` (Start `60`) und `pegel` (Start `0`). `EveningScheduleState` enthält nur `startMinuteOfDay`, `currentMinuteOfDay`, `elapsedMinutes` und `phase`; es gibt kein Zeitbudget und keine Overtime mehr.
 4. `arriveAtHouse(session, houseId, availableEvents)` – prüft Routenzugehörigkeit & Doppelbesuch, addiert Gehzeit + Aufenthaltsdauer (Standard `35 min`), löst ein passendes `EtiquetteEvent` aus, aktualisiert `reputation`, `mood`, `pegel` (jeweils geklemmt `0–100`), die Uhrzeit/Tagesphase und hängt einen `BummelbuchEntry` inkl. `feedback` (`VisitFeedback`) an. `calculateEveningScore(session)` bewertet mit Ruf 50 %, Stimmung 35 % und Maßhalten 15 %.
 
-### Ansatzpunkt für den `muffix/couleurbummel`-Import
-Aktuell liegt im Repo sowie in `Desktop/`, `Documents/` und `Downloads/` **kein** lokaler Klon oder Export von `muffix/couleurbummel` vor. Die Datenpipeline bleibt daher strikt auf `data/houses_verified.example.json` (und künftige verifizierte Dateien) beschränkt. Ein echter Export wird an genau einer Stelle eingespeist:
-1. Roh-Export nach `data/houses_verified.<stadt>.json` ablegen (nur bestätigte Einträge mit `verified: true` und `sourceType: "local_verified_dataset"`, fehlende Felder = `null`).
-2. Über `filterVerifiedCityHouses(rawEntries, "<cityId>")` in `src/validateImport.ts` validieren/deduplizieren.
-3. `valid` an `selectEveningRoute` übergeben – Web-Kandidaten aus `data/houses_candidates_goettingen.json` bleiben im Produktivpfad blockiert.
-
 ## Build, Tests & Browser-Prototyp
 
 ```bash
 npm install
-npm run test          # kompiliert nach dist/ und führt node:test aus (34 Tests)
+npm run test          # kompiliert nach dist/ und führt die Testsuite aus (node:test)
 npm start             # kompiliert nach dist/ und startet die Entwicklung auf http://localhost:4173
 npm run build:site    # baut den vollständigen statischen Veröffentlichungsordner site/
 npm run preview:site  # liefert site/ unter http://localhost:4173 aus (inkl. Sicherheits-Header, ohne Online-Konten)
@@ -173,9 +167,7 @@ site/
 
 ### Cloudflare-Einrichtung
 
-Bereits eingerichtet (27.12.2026):
-- Pages-Projekt `band-und-bummel` (Produktions-Branch `main`), live unter https://band-und-bummel.pages.dev
-- D1-Datenbank `band-und-bummel-db` (ID `92fdaea7-6f13-45de-85ca-8636ea31b4cc`, Region EEUR), Migrationen `0001_accounts.sql` und `0002_rate_limits.sql` angewendet
+Die Live-Website läuft über Cloudflare Pages (Projekt `band-und-bummel`, Produktions-Branch `main`) mit einer D1-Datenbank für die optionalen Online-Konten.
 
 **Neu veröffentlichen** (nach Änderungen an `public/`, `src/` oder `data/`):
 
@@ -183,20 +175,11 @@ Bereits eingerichtet (27.12.2026):
 npm.cmd run deploy:pages   # baut site/ und lädt es nach Cloudflare Pages hoch
 ```
 
-Die einmalige Einrichtung für ein neues Konto wäre:
-1. `npx wrangler login`
-2. `npx wrangler d1 create band-und-bummel-db`, `database_id` in `wrangler.toml` eintragen
-3. `npm.cmd run db:migrate:remote` (legt `users`, `sessions`, `highscores` an)
-4. `npx wrangler pages project create band-und-bummel --production-branch main`
-5. `npm.cmd run deploy:pages`
-
-**Eigene Domain:** Im Cloudflare-Dashboard unter Workers & Pages → `band-und-bummel` → Custom domains die Domain `bandundbummel.de` verbinden (HTTPS wird automatisch bereitgestellt). Voraussetzung ist, dass die Domain in Cloudflare als Zone liegt bzw. die Nameserver auf Cloudflare zeigen. Als `www`- oder Apex-Domain ggf. beide Varianten verbinden und eine Weiterleitung einrichten.
-
 **Lokal mit Konten testen:** `npm.cmd run build:site`, `npm.cmd run db:migrate:local`, `npm.cmd run preview:pages` (startet Cloudflare Pages Functions + lokale D1 über Wrangler, Standard `http://localhost:8788`). Der einfache `npm run preview:site` liefert nur die Statik ohne API.
 
 - **Sicherheits-Header**: `public/_headers` (und damit `site/_headers`) setzt CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` und `Permissions-Policy`. Die CSP erlaubt nur eigene Skripte/Styles, die eigene API (`'self'`), OSM-Kartenkacheln und OSRM-Routenabfragen. `scripts/serve.mjs` sendet dieselben Header für die lokale Vorschau.
 - **Kein CDN**: Leaflet 1.9.4 liegt lokal unter `public/vendor/leaflet/` (inkl. `LICENSE`), Icons und Szenen sind Inline-SVGs. Externe Verbindungen entstehen nur beim Laden der Karte (OpenStreetMap-Kacheln) und optional bei der Fußweg-Routenberechnung (OSRM); darauf weist der Dialog „Rechtliches & Datenschutz“ hin.
-- **Impressum / Betreiberangaben**: Im Abschnitt „Impressum / Betreiberangaben“ in `public/index.html` steht der vom Betreiber vorgegebene Grußtext des Fuxenstalls der T.V.C. aus dem Concordenhaus in Bremen. Formale Kontaktdaten (Name, Anschrift, E-Mail) sind dort derzeit nicht eingetragen; falls für den Livebetrieb erforderlich, können sie direkt ergänzt oder über die optionalen Build-Variablen `SITE_OPERATOR_NAME`, `SITE_OPERATOR_ADDRESS` und `SITE_OPERATOR_EMAIL` eingesetzt werden, sofern wieder Platzhalter verwendet werden. `check:publish` schlägt fehl, solange Platzhalter im Build stehen oder Pflichtdateien fehlen. Bei GitHub Pages entfällt `_headers`; die Header müssen dort anderweitig gesetzt werden (oder der Hoster unterstützt `_headers`).
+- **Impressum / Betreiberangaben**: Die Angaben im Dialog „Rechtliches & Datenschutz“ stehen in `public/index.html`; dazu gehören der Grußtext des Fuxenstalls der T.V.C. aus dem Concordenhaus in Bremen und der Concordia-Spruch. Formale Kontaktdaten (Name, Anschrift, E-Mail) sind dort derzeit nicht eingetragen.
 - **Datenschutz**: Kein Tracking, keine Werbung. Ohne Anmeldung werden Bierspitz, optionaler Bund, Highscores und Bummelbuch nur in `localStorage` gespeichert. Mit Online-Konto werden Bierspitz, Bund, Passwort-Hash, Highscores und eine Sitzung/ein Session-Cookie auf Cloudflare Pages/D1 gespeichert; die Datenschutzhinweise im Dialog beschreiben dies. Kartenkacheln und OSRM werden erst beim Öffnen der Karte bzw. bei der Routenberechnung kontaktiert.
 - **Barrierefreiheit & Bedienung**: Skip-Link zum Inhalt, sichtbarer Tastaturfokus, ARIA-Rollen für Tabs/Dialoge, Tastatursteuerung der Tab-Leiste (Pfeiltasten, Pos1, Ende), Fokusführung für Startmenü und Rechtliches-Dialog, `prefers-reduced-motion` schaltet alle Animationen ab, responsives Layout für schmale Fenster. Auf Smartphones (≤ 920 px) wird die Karte nach der ersten Hausauswahl bzw. nach „Zufällige Route“ automatisch eingeklappt und der Routenbereich in den Blick gescrollt; über „Karte einblenden/ausblenden“ lässt sie sich jederzeit wieder öffnen. Beim Start eines Abends oder Tab-Wechsel bleibt die Karte ebenfalls eingeklappt, damit das Panel den ganzen Bildschirm nutzt.
 
@@ -213,9 +196,9 @@ Alle Unit-Tests laufen mit Node 22 (eingebauter `node:test`-Runner, keine extern
 
 ## Android-APK
 
-Unter `android/` liegt ein schlanker, eigenständiger Android-Wrapper (WebView, ohne Gradle/Capacitor) für die Live-Seite https://band-und-bummel.pages.dev. Die fertige, selbstsignierte APK liegt nach dem Build unter `release/band-und-bummel-android-1.0.1.apk`.
+Unter `android/` liegt ein schlanker, eigenständiger Android-Wrapper (WebView, ohne Gradle/Capacitor) für die Live-Seite https://band-und-bummel.pages.dev. Die fertige, selbstsignierte APK liegt nach dem Build unter `release/band-und-bummel-android-<version>.apk` und wird über die GitHub-Releases bereitgestellt.
 
-**Voraussetzungen zum Bauen:** JDK (z. B. das JBR von Android Studio, automatisch unter `D:\Android Studio\jbr` oder über `JAVA_HOME` erkannt) und Android SDK mit Plattform `android.jar` sowie `build-tools` (automatisch unter `%LOCALAPPDATA%\Android\Sdk` oder über `ANDROID_HOME` erkannt).
+**Voraussetzungen zum Bauen:** JDK und Android SDK mit Plattform `android.jar` sowie `build-tools` (erkannt über `JAVA_HOME`/`ANDROID_HOME` oder die jeweiligen Standardpfade).
 
 ```powershell
 node android/build.mjs
@@ -223,8 +206,8 @@ node android/build.mjs
 
 - **App-Verhalten:** Öffnet die Live-Website mit aktiviertem JavaScript, DOM-Storage und Cookies (Online-Konto funktioniert), dunklem Splash-/Ladehintergrund, Zurück-Taste = WebView-Verlauf, externe Links öffnen im Systembrowser. Bei fehlender Verbindung erscheint eine eigene Offline-Seite (`android/assets/offline.html`) mit „Erneut versuchen“; die App benötigt Internet für Karte, Konto und Highscores.
 - **Technische Daten:** Paket `de.bandundbummel.app`, Version `1.0.1` (Code 2), `minSdk 24` (Android 7.0+), `targetSdk 34`, Berechtigungen nur `INTERNET` und `ACCESS_NETWORK_STATE`, nur HTTPS (`usesCleartextTraffic="false"`), adaptive und Legacy-Launcher-Icons aus dem „Band & Bummel“-Logo, App-Name „Band & Bummel“.
-- **Signatur:** Selbstsignierter Release-Schlüssel unter `android/keystore/band-und-bummel-release.jks` (Alias/Passwort `bandundbummel`; nur für Sideloading, nicht für Google Play). Bei Veröffentlichung einer Aktualisierung denselben Schlüssel verwenden, damit Android die neue APK als Update akzeptiert.
-- **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-1.0.1.apk`. Die App benötigt keine Play-Dienste.
+- **Signatur:** Die APK wird mit einem lokalen, selbstsignierten Release-Schlüssel signiert (nicht im Repository; nur für Sideloading, nicht für Google Play). Für Aktualisierungen muss derselbe Schlüssel verwendet werden, damit Android die neue APK als Update akzeptiert.
+- **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-<version>.apk`. Die App benötigt keine Play-Dienste.
 
 ## Apple-Geräte (iPhone/iPad): PWA & native iOS-App
 
@@ -233,30 +216,11 @@ Für Apple-Geräte stehen zwei Wege bereit (Details in [`ios/README.md`](ios/REA
 - **Installierbare PWA (sofort nutzbar, ohne Mac/App Store):** Die Website https://band-und-bummel.pages.dev ist mit Web-App-Manifest, Apple-Touch-Icon, iOS-Meta-Tags, Service Worker (`public/sw.js`) und Offline-Fallback ausgestattet. In Safari → **Teilen** → **„Zum Home-Bildschirm“** → **„Hinzufügen“**; Band & Bummel läuft danach mit eigenem Icon im Vollbild. Der Dialog **„Als App installieren“** auf der Website erklärt die Schritte für iPhone/iPad, Android und Desktop.
 - **Native iOS-App (Xcode-Quellcode unter `ios/`):** schlanker Swift-/`WKWebView`-Wrapper (iOS 15.0+, iPhone & iPad, Bundle `de.bandundbummel.app`), externe Links im Systembrowser, Offline-Seite, App-Icon aus dem Projektlogo und XcodeGen-Projektdefinition (`ios/project.yml`). Bau auf einem Mac mit Xcode: `cd ios && xcodegen generate && open BandUndBummel.xcodeproj`. Für App Store/TestFlight sind ein Apple-Developer-Konto und Signing erforderlich; der GitHub-Actions-Workflow `.github/workflows/ios.yml` prüft den Simulator-Build automatisch.
 
-## Web-Recherche (Ergebnis vom 20.12.2026, erweitert)
+## Datenherkunft und Vorschau-Kandidaten
 
-Auf Nachfrage habe ich öffentlich im Web recherchiert, da das eigentliche muffix/couleurbummel-Dataset **nicht** öffentlich ist (siehe `CONTRIBUTING.md` des Projekts: die echten Daten liegen in einer privaten Firebase-DB, im Repo liegt nur ein kleiner Test-Dump). Ergebnis liegt in `data/houses_candidates_goettingen.json` – **separat** von `houses_verified.example.json`, mit `verified: false` und Feld `sourceType`:
+Die Vorschau-Kandidaten in `data/houses_candidates_<id>.json` wurden aus ?ffentlich zug?nglichen Quellen zusammengetragen (u. a. Wikipedia-Listen, OpenStreetMap, offizielle Universit?ts- und Vereinsseiten). Sie sind durchgehend als `verified: false` markiert und werden vom Strict-Grounding-Filter nicht als verifizierte Hausdaten behandelt. Angaben zum G?stezugang (`guestPolicy`) sind nicht Teil der Vorschau und bleiben `null`.
 
-- **`web_research_cross_verified` (33 Einträge, decken 35 der 36 Einträge auf der Uni-Liste ab)**: Name + Adresse stimmen zwischen mindestens zwei unabhängigen Quellen überein (offizielle Liste der Uni Göttingen, Uni-Gebäudekatalog, offizielle Vereins-Websites/Impressen, Dachverbände wie CV/ATB/SV, Google Places, OpenStreetMap/Nominatim, Denkmalverzeichnis Niedersachsen, Vereinsregister/Verzeichnisse). Höchste Vertrauensstufe der Web-Recherche, aber **noch kein Ersatz** für deine eigene lokale Verifikation.
-- **Korrektur gegenüber dem ersten Stand**:
-  - Die 6 bisher nur einfach belegten Einträge (`web_research_single_source`) wurden über die jeweiligen offiziellen Vereins-Websites/Impressen (bzw. OSM und Denkmalverzeichnis) doppelt bestätigt und auf `web_research_cross_verified` hochgestuft. Bei den beiden Doppelhäusern (`Hermann-Föge-Weg 8` und `Theaterstraße 15`) sind jeweils Einschränkungen zu den Mitbewohnerinnen (`A.V. Parnassia`: Impressum nennt Hildesheimer Postadresse; `ADV Talithia`: laut Wikipedia/lysi.de suspendiert/inaktiv) in `sourceRef` vermerkt.
-  - **Corps Agronomia Hallensis** wurde wieder aufgenommen: Der frühere Ausschluss bezog sich auf ein Altgebäude (UMG Lehrhospital). Laut offizieller Liste der Uni Göttingen und eigener Website (`corps-agronomia.de`) liegt das aktive Verbindungshaus seit 1957 am **Friedländer Weg 47, 37085 Göttingen** (Richard-Zsigmondy-Haus).
-  - 14 zuvor fehlende aktive Verbindungen wurden samt Koordinaten (OpenStreetMap/Nominatim) ergänzt.
-- **Abgleich gegen die offizielle Uni-Liste** (https://www.uni-goettingen.de/de/530599.html – **36 Einträge**):
-  - **35 von 36** Einträgen sind jetzt über die 33 Hauseinträge in `data/houses_candidates_goettingen.json` abgedeckt (2 Häuser laut Uni-Gebäudekatalog doppelt belegt).
-  - **Bewusst ausgeschlossen**: `Corps Bremensia` (steht nicht auf der aktuellen Uni-Liste aktiver Verbindungen – laut Wikipedia 1971 aus dem KSCV ausgetreten).
-  - **Ohne bestätigte Göttinger Hausadresse (1 Eintrag)**: `Studentische Jägerschaft Hubertia` (laut Vereinsregister VR 200063 nur Sitz `Im Dunsbach 6, 36251 Ludwigsau-Mecklar`, kein bestätigtes Verbindungshaus in Göttingen gefunden).
-- **Wichtig zu `K.St.V. Winfridia` vs. `Königsberger Burschenschaft Gothia`**: In OpenStreetMap existiert ein fehlverorteter Node `KStV Winfridia Göttingen, 23, Ewaldstraße` direkt neben dem Winfridenhaus (`Otto-Wallach-Weg 12`). In den Kandidatendaten sind beide Adressen korrekt getrennt (`Winfridia`: Otto-Wallach-Weg 12; `KB Gothia`: Ewaldstraße 23).
-
-**Wichtig:** `guestPolicy` (Gäste erlaubt/offen/geschlossen) wurde für keinen Eintrag aus dem Web bestätigt und bleibt überall `null`. Diese Information müsste entweder aus deinem lokalen Datensatz kommen oder individuell bei den Verbindungen erfragt werden – sie öffentlich zu erraten wäre mit dem Strict-Grounding-Prinzip nicht vereinbar.
-
-Bevor `data/houses_candidates_goettingen.json` in den echten Spielbetrieb geht, solltest du pro Eintrag `verified` bewusst auf `true` setzen (und ggf. mit deinem lokalen muffix-Export abgleichen/mergen) – das Filterskript lässt per Design nichts mit `verified: false` durch.
-
-## Nächste Schritte für dich
-
-1. `data/houses_verified.example.json` durch deinen echten, bereits auf `city == "Göttingen"` gefilterten muffix-Export ersetzen (gerne als vollständige Liste, dann validiere ich sie mit demselben Skript gegen Duplikate/ungültige Koordinaten).
-2. `city_config.example.json` → echtes `startHouseId` und `mapAssetRef` ergänzen, sobald feststeht, welches verifizierte Haus als Startpunkt dient.
-3. Reale `EtiquetteEvent`-Inhalte (Text, Ruf-Deltas) nachliefern – aktuell nur als generischer Typ im Code vorgesehen, ohne erfundene Beispieltexte zu realen Häusern.
+Verifizierte Hausdaten werden nur mit belastbarer ?ffentlicher Quelle aufgenommen. Hinweise zur Mitarbeit und Datenpflege stehen in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## GitHub Pages
 
