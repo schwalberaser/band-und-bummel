@@ -308,12 +308,6 @@ code {
   font-weight: 600;
 }
 
-.footer-link-support,
-.start-support-link {
-  color: #f0cfa0;
-  font-weight: 700;
-}
-
 .link-emoji {
   display: inline-block;
   margin-right: 0.2em;
@@ -328,7 +322,7 @@ code {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 2400;
+  z-index: 3200;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2754,5 +2748,9 @@ body.pane-resizing .map-pane {
 @media (max-width: 720px) {
   .site-footer {
     padding-right: 84px;
+  }
+
+  .start-menu {
+    padding-bottom: 92px;
   }
 }
