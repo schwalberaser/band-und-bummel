@@ -4,13 +4,13 @@ Dieses Repository enthält die Live-Website **Band & Bummel – Tradition, Route
 
 ## Arbeitsweise
 
-1. Änderungen auf einem eigenen Branch vornehmen und als Pull Request gegen `main` stellen. `main` bleibt geschützt; Merges erfolgen erst nach bestandenen Prüfungen.
+1. Änderungen können direkt auf `main` oder über einen eigenen Branch mit Pull Request erfolgen. KI-Agenten dürfen nach bestandenen Prüfungen **eigenständig mergen und veröffentlichen**; eine menschliche Freigabe ist nicht erforderlich.
 2. Vor jedem Commit lokal prüfen:
    - `npm.cmd run test` (unter PowerShell ggf. `npm.cmd` statt `npm`; Linux/macOS: `npm`)
    - `node --check public/app.js`
    - `npm.cmd run build:site`
    - `node scripts/check-publish.mjs`
-3. Erst nach grünen Prüfungen und Freigabe durch einen Menschen nach `main` mergen bzw. veröffentlichen.
+3. Fehlschlagende Prüfungen nicht umgehen und keine Qualitäts-/Sicherheitsprüfungen abschwächen. Riskante Eingriffe (Löschen von Daten oder Konten, Ändern von Zugangsdaten, Zahlungen, Veröffentlichungen außerhalb der vorgesehenen Workflows) nur nach ausdrücklicher Bestätigung des Betreibers.
 4. Keine Zugangsdaten, Tokens, Passwörter, Keystores oder Kontodetails (z. B. Cloudflare-Account-/Datenbank-IDs) im Repository speichern. Zugangsdaten gehören ausschließlich in GitHub Actions Secrets oder in die lokale Umgebung des Betreibers.
 5. Interne Arbeitsnotizen, Rechercheprotokolle und lokale Pfade gehören nicht in öffentliche Dateien wie `README.md`. Mitwirkenden- und Entwicklerhinweise stehen in `CONTRIBUTING.md`.
 
