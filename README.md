@@ -28,7 +28,7 @@ Diese drei Ebenen werden nirgends im Code gemischt. Für eine neue Stadt legst d
 
 ## Wichtiger Hinweis zu den Beispieldaten
 
-Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine realen Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt. Bitte ersetze `data/houses_verified.example.json` durch deinen eigenen, bereits verifizierten Export aus `muffix/couleurbummel`, bevor du das System mit echten Daten befüllst. Die Koordinaten in `city_config.example.json` sind öffentlich bekannte Geodaten der Stadt Göttingen (Center/Bounding-Box), keine Hausdaten.
+Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine realen Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt.
 
 ## Dateien
 
