@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.11 – Dezember 2026
+
+- **Impressum:** Der absichtliche Zusatz „1:50“ im Concordia-Spruch wurde wiederhergestellt.
+
 ## 1.0.10 – Dezember 2026
 
 - **Öffentliche Inhalte bereinigt:** Interne Entwicklungs- und Recherche-Notizen, lokale Pfade, Konto-/Datenbankdetails und Zugangsdaten-Hinweise aus dem öffentlichen README entfernt; die technische Doku bleibt auf das Nötige beschränkt. Außerdem einen überzähligen Testwert im Impressum-Text der Website entfernt und die Kurzbeschreibung der Projektseite um iPhone/iPad/PWA ergänzt.
