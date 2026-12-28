@@ -1,0 +1,121 @@
+// tests/automation.test.ts
+//
+// Prüft die Automatisierung und die statischen Qualitätsregeln:
+// - KI-Agenten dürfen nach bestandenen Prüfungen eigenständig veröffentlichen
+// - Cloudflare- und Android-Workflows nutzen nur GitHub-Secrets
+// - PWA-Asset-Versionen in index.html und sw.js bleiben synchron
+// - grundlegende Barrierefreiheits-Regeln im statischen HTML
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const readRepo = (rel: string) =>
+  fs.readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
+
+test("AGENTS.md und Cloudflare-Workflow regeln die eigenständige Veröffentlichung", () => {
+  const agents = readRepo("AGENTS.md");
+  assert.match(agents, /KI-Agenten dürfen nach bestandenen Prüfungen \*\*eigenständig mergen und veröffentlichen\*\*/);
+  assert.match(agents, /npm\.cmd run test/);
+  assert.match(agents, /build:site/);
+  assert.match(agents, /check-publish/);
+  assert.match(agents, /Keine Zugangsdaten, Tokens, Passwörter/);
+
+  const workflow = readRepo(".github/workflows/deploy-cloudflare.yml");
+  assert.match(workflow, /push:\s*\n\s*branches:\s*\[main\]/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.match(workflow, /secrets\.CLOUDFLARE_ACCOUNT_ID/);
+  assert.match(workflow, /npm test/);
+  assert.match(workflow, /npm run build:site/);
+  assert.match(workflow, /npm run check:publish/);
+  assert.match(workflow, /wrangler pages deploy site --project-name band-und-bummel --branch main/);
+  // Ohne Secrets darf der Workflow nicht fehlschlagen, aber auch nicht deployen.
+  assert.match(workflow, /steps\.config\.outputs\.configured == 'true'/);
+});
+
+test("Android-Workflow baut die APK mit denselben Secrets wie der lokale Build", () => {
+  const workflow = readRepo(".github/workflows/android.yml");
+  assert.match(workflow, /tags:\s*\n\s*-\s*"v\*"/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /secrets\.ANDROID_KEYSTORE_BASE64/);
+  assert.match(workflow, /secrets\.ANDROID_KEY_PASSWORD/);
+  assert.match(workflow, /node android\/build\.mjs/);
+  assert.match(workflow, /actions\/upload-artifact@v4/);
+  assert.match(workflow, /gh release create/);
+  assert.match(workflow, /contents:\s*write/);
+
+  const buildScript = readRepo("android/build.mjs");
+  assert.match(buildScript, /process\.env\.ANDROID_KEY_PASSWORD/);
+  assert.match(buildScript, /process\.env\.ANDROID_VERSION_NAME/);
+  assert.match(buildScript, /process\.env\.ANDROID_VERSION_CODE/);
+  assert.match(buildScript, /android\/keystore\/release-password\.txt/);
+  // Das Keystore-Passwort darf nicht fest im öffentlichen Quelltext stehen.
+  assert.doesNotMatch(buildScript, /KEY_PASS\s*=\s*["']/);
+  // Windows- und POSIX-Werkzeugnamen werden unterstützt.
+  assert.match(buildScript, /isWindows \? "aapt2\.exe" : "aapt2"/);
+  assert.match(buildScript, /buildTool\("apksigner\.bat", "apksigner"\)/);
+
+  const gitignore = readRepo(".gitignore");
+  assert.match(gitignore, /android\/keystore\//);
+  assert.match(gitignore, /android\/build\//);
+  assert.match(gitignore, /release\//);
+});
+
+test("PWA-Asset-Version in index.html und sw.js bleibt synchron", () => {
+  const html = readRepo("public/index.html");
+  const sw = readRepo("public/sw.js");
+  const match = sw.match(/const ASSET_VERSION = "([^"]+)";/);
+  assert.ok(match, "ASSET_VERSION fehlt in sw.js");
+  const version = match[1];
+  assert.ok(html.includes(`/styles.css?v=${version}`), "styles.css-Version weicht ab");
+  assert.ok(html.includes(`/app.js?v=${version}`), "app.js-Version weicht ab");
+  assert.match(sw, new RegExp(`/styles\\.css\\?v=\\$\\{ASSET_VERSION\\}`));
+  assert.match(sw, /const CACHE_NAME = "band-und-bummel-pwa-v2"/);
+});
+
+test("statisches HTML erfüllt grundlegende Barrierefreiheits-Regeln", () => {
+  const html = readRepo("public/index.html");
+
+  // Jedes Bild hat ein alt-Attribut (dekorative Bilder mit alt="").
+  for (const img of html.match(/<img\b[^>]*>/g) ?? []) {
+    assert.match(img, /\balt=/, `Bild ohne alt-Attribut: ${img.slice(0, 100)}`);
+  }
+
+  // Links mit target="_blank" sind gegen window.opener abgesichert.
+  for (const anchor of html.match(/<a\b[^>]*target="_blank"[^>]*>/g) ?? []) {
+    assert.match(anchor, /\brel="[^"]*noopener/, `target="_blank" ohne noopener: ${anchor.slice(0, 140)}`);
+  }
+
+  // Buttons haben einen Typ; keine Inline-Event-Handler (CSP script-src 'self').
+  for (const button of html.match(/<button\b[^>]*>/g) ?? []) {
+    assert.match(button, /\btype="(button|submit|reset)"/, `Button ohne type: ${button.slice(0, 140)}`);
+  }
+  assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, "Inline-Event-Handler im HTML gefunden");
+
+  // Dialoge sind über aria-labelledby benannt und die Ziele existieren.
+  for (const dialog of html.match(/<dialog\b[^>]*>/g) ?? []) {
+    const labelledBy = dialog.match(/\baria-labelledby="([^"]+)"/);
+    assert.ok(labelledBy, `Dialog ohne aria-labelledby: ${dialog.slice(0, 140)}`);
+    assert.ok(
+      html.includes(`id="${labelledBy[1]}"`),
+      `aria-labelledby-Ziel fehlt: ${labelledBy[1]}`
+    );
+  }
+
+  assert.match(html, /class="skip-link"[^>]*href="#main-content"/);
+  assert.match(html, /id="main-content"/);
+  assert.doesNotMatch(html, /<a\b[^>]*href="#"/, "Platzhalter-Link href=\"#\" im statischen HTML");
+});
+
+test("öffentliche Seite enthält keine internen Betriebs- oder Platzhalterhinweise", () => {
+  for (const file of [
+    "public/index.html",
+    "scripts/build-site.mjs",
+    "scripts/check-publish.mjs",
+  ]) {
+    const content = readRepo(file);
+    assert.doesNotMatch(content, /SITE_OPERATOR_/, `${file}: interne Build-Variable gefunden`);
+    assert.doesNotMatch(content, /\[Vor- und Nachname\]|\[Anschrift\]|\[E-Mail-Adresse\]/, `${file}: Platzhalter gefunden`);
+  }
+});

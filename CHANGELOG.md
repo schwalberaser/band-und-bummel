@@ -2,6 +2,13 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.14 – Dezember 2026
+
+- **Bessere Touch-Bedienung:** Menü-, Startmenü-, Kopfzeilen- und Zufalls-Buttons sowie die Stadtauswahl sind auf Smartphones größer und leichter antippbar.
+- **Android-Release automatisiert:** Der Workflow `Android-APK` baut und signiert die App bei Tags `v*` mit dem bestehenden Schlüssel, lädt die APK samt SHA-256-Prüfsumme ins GitHub-Release und kann manuell gestartet werden. Der Build funktioniert unter Windows und Linux; das Keystore-Passwort steht nicht mehr fest im Quelltext.
+- **Aufgeräumt:** Nicht mehr benötigte Platzhalter-Logik aus Build- und Veröffentlichungsskripten entfernt.
+- **Tests erweitert:** 43 Tests prüfen zusätzlich Automatisierungs-Workflows, PWA-Versionsgleichstand, Barrierefreiheits-Regeln, Quellenangaben der Vorschau-Kandidaten und das Fehlen interner Platzhalter.
+
 ## 1.0.13 – Dezember 2026
 
 - **Eigenständige Agenten:** KI-Agenten dürfen Änderungen nach bestandenen Prüfungen selbstständig nach `main` übernehmen und damit die Veröffentlichung auslösen; die Hinweise in `AGENTS.md` wurden entsprechend angepasst.

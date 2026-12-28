@@ -113,7 +113,22 @@ test("alle Städte: Kandidatendateien sind befüllt, konsistent und bleiben unve
         `${h.id}: unerwarteter sourceType ${h.sourceType}`
       );
       assert.ok(typeof h.association === "string" && h.association.trim().length > 0);
+      assert.equal(h.association, h.association.trim(), `${h.id}: association hat Leerraum`);
       assert.ok(typeof h.sourceRef === "string" && h.sourceRef.trim().length > 0);
+      assert.equal(h.sourceRef, h.sourceRef.trim(), `${h.id}: sourceRef hat Leerraum`);
+      // Jede Vorschau-Angabe muss auf eine nachvollziehbare Quelle verweisen
+      // und darf keine Platzhalter oder offenen Recherche-Vermerke enthalten.
+      assert.match(
+        h.sourceRef,
+        /https?:\/\/|Offizielle|Google-Places|Wikipedia|Website|Gebäudekatalog|Studierendenwerk|AStA|Homepage/i,
+        `${h.id}: sourceRef enthält keine nachvollziehbare Quellenangabe`
+      );
+      assert.doesNotMatch(
+        h.sourceRef,
+        /TODO|FIXME|platzhalter|erfunden|example\.(com|org)|musterstraße/i,
+        `${h.id}: sourceRef enthält einen Platzhalter oder Vermerk`
+      );
+      assert.doesNotMatch(h.association, /TEST_HOUSE|platzhalter/i);
       assert.equal(typeof h.lat, "number");
       assert.equal(typeof h.lng, "number");
       assert.ok(Number.isFinite(h.lat) && Number.isFinite(h.lng));

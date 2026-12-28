@@ -298,6 +298,12 @@ code {
 }
 
 .start-menu-meta .btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: 8px;
   font-size: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -566,6 +572,7 @@ code {
   width: auto;
   min-width: 150px;
   max-width: 220px;
+  min-height: 34px;
   padding: 5px 8px;
   font-size: 0.78rem;
 }
@@ -594,6 +601,7 @@ code {
 }
 
 .seg-btn {
+  min-height: 32px;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -638,6 +646,7 @@ code {
 }
 
 .account-pill {
+  min-height: 32px;
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -1361,6 +1370,12 @@ body.pane-resizing .map-pane {
 }
 
 .topbar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
   color: var(--muted);
   font-size: 0.76rem;
   text-decoration: underline;
@@ -1369,6 +1384,19 @@ body.pane-resizing .map-pane {
 
 .topbar-menu-btn:hover {
   color: var(--accent);
+}
+
+#btn-random-route {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.speed-control input[type="range"] {
+  min-height: 28px;
 }
 
 .danger-link {
@@ -2276,12 +2304,15 @@ body.pane-resizing .map-pane {
 }
 
 .footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   border: 0;
   background: transparent;
   color: var(--muted);
   font: inherit;
   cursor: pointer;
-  padding: 2px 0;
+  padding: 4px 2px;
   text-decoration: underline;
   text-decoration-color: rgba(157, 168, 184, 0.45);
   text-underline-offset: 2px;
@@ -2638,6 +2669,40 @@ body.pane-resizing .map-pane {
   .btn-primary,
   .btn-secondary {
     min-height: 42px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  .topbar-menu-btn {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+
+  .seg-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+
+  .city-select {
+    min-height: 40px;
+  }
+
+  .account-pill {
+    min-height: 40px;
+    padding: 6px 10px;
+    align-items: center;
+  }
+
+  .start-menu-meta .btn-link {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+
+  .footer-link {
+    min-height: 32px;
+    padding: 4px 2px;
   }
 
   .site-footer {

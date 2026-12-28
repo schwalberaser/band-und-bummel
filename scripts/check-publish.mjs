@@ -89,12 +89,6 @@ if (fs.existsSync(wranglerConfig)) {
 }
 
 const indexHtml = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
-const placeholders = ["[Vor- und Nachname]", "[Anschrift]", "[E-Mail-Adresse]"];
-for (const placeholder of placeholders) {
-  if (indexHtml.includes(placeholder)) {
-    errors.push(`Impressums-Platzhalter nicht ersetzt: ${placeholder}`);
-  }
-}
 if (/unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com/i.test(indexHtml)) {
   errors.push("index.html verweist noch auf ein externes Skript-CDN.");
 }
@@ -105,13 +99,6 @@ if (!/\/vendor\/leaflet\/leaflet\.js/.test(indexHtml)) {
 if (errors.length > 0) {
   console.error("Veröffentlichungs-Check fehlgeschlagen:");
   for (const error of errors) console.error(` - ${error}`);
-  console.error(
-    "\nTipp: Betreiberangaben beim Build setzen, z. B.\n" +
-      '  $env:SITE_OPERATOR_NAME="Vor- und Nachname"\n' +
-      '  $env:SITE_OPERATOR_ADDRESS="Straße 1, 12345 Ort"\n' +
-      '  $env:SITE_OPERATOR_EMAIL="kontakt@example.org"\n' +
-      "  npm run build:site"
-  );
   process.exit(1);
 }
 

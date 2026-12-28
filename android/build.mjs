@@ -10,20 +10,49 @@ const root = path.resolve(here, "..");
 const buildDir = path.join(here, "build");
 const outDir = path.join(root, "release");
 const keystoreDir = path.join(here, "keystore");
-const keystorePath = path.join(keystoreDir, "band-und-bummel-release.jks");
-
-const VERSION_NAME = "1.0.1";
-const VERSION_CODE = 2;
-const MIN_SDK = 24;
-const TARGET_SDK = 34;
-const KEY_ALIAS = "bandundbummel";
-const KEY_PASS = "bandundbummel";
-const OUTPUT_APK = path.join(outDir, `band-und-bummel-android-${VERSION_NAME}.apk`);
+const isWindows = process.platform === "win32";
+const keystorePath = process.env.ANDROID_KEYSTORE_PATH
+  ? path.resolve(process.env.ANDROID_KEYSTORE_PATH)
+  : path.join(keystoreDir, "band-und-bummel-release.jks");
 
 function fail(message) {
   console.error(`FEHLER: ${message}`);
   process.exit(1);
 }
+
+function parseVersionCode(raw) {
+  const value = Number.parseInt(String(raw), 10);
+  if (!Number.isInteger(value) || value < 1) {
+    fail(`Ungültiger ANDROID_VERSION_CODE: ${raw}`);
+  }
+  return value;
+}
+
+function readKeyPassword() {
+  if (process.env.ANDROID_KEY_PASSWORD) return process.env.ANDROID_KEY_PASSWORD;
+  const passwordFile = path.join(keystoreDir, "release-password.txt");
+  if (fs.existsSync(passwordFile)) {
+    const value = fs.readFileSync(passwordFile, "utf8").trim();
+    if (value) return value;
+  }
+  return null;
+}
+
+const VERSION_NAME = process.env.ANDROID_VERSION_NAME || "1.0.1";
+if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(VERSION_NAME)) {
+  fail(`Ungültiger ANDROID_VERSION_NAME: ${VERSION_NAME}`);
+}
+const VERSION_CODE = parseVersionCode(process.env.ANDROID_VERSION_CODE || "2");
+const MIN_SDK = 24;
+const TARGET_SDK = 34;
+const KEY_ALIAS = process.env.ANDROID_KEY_ALIAS || "bandundbummel";
+const KEY_PASS = readKeyPassword();
+if (!KEY_PASS) {
+  fail(
+    "Keystore-Passwort fehlt (ANDROID_KEY_PASSWORD setzen oder android/keystore/release-password.txt anlegen)."
+  );
+}
+const OUTPUT_APK = path.join(outDir, `band-und-bummel-android-${VERSION_NAME}.apk`);
 
 function quote(value) {
   return `"${String(value).replace(/"/g, '\\"')}"`;
@@ -52,8 +81,11 @@ function firstExisting(candidates, check) {
 
 function findJavaHome() {
   const localAppData = process.env.LOCALAPPDATA ?? "";
+  const javaBinary = isWindows ? "java.exe" : "java";
   const candidates = [
     process.env.JAVA_HOME,
+    "/usr/lib/jvm/default-java",
+    "/Library/Java/JavaVirtualMachines",
     "D:/Android Studio/jbr",
     "C:/Program Files/Android/Android Studio/jbr",
     path.join(localAppData, "Programs", "Android Studio", "jbr"),
@@ -61,13 +93,13 @@ function findJavaHome() {
   ];
   for (const candidate of candidates) {
     if (!candidate) continue;
-    const base = fs.existsSync(path.join(candidate, "bin", "java.exe"))
+    const base = fs.existsSync(path.join(candidate, "bin", javaBinary))
       ? candidate
       : fs.existsSync(candidate)
         ? fs
             .readdirSync(candidate)
             .map((entry) => path.join(candidate, entry))
-            .find((entry) => fs.existsSync(path.join(entry, "bin", "java.exe")))
+            .find((entry) => fs.existsSync(path.join(entry, "bin", javaBinary)))
         : null;
     if (base) {
       return path.resolve(base);
@@ -117,19 +149,26 @@ const platformDir = fs
 if (!platformDir) fail("Keine Android-Plattform (android.jar) im SDK gefunden.");
 const androidJar = path.join(platformDir, "android.jar");
 
+const aapt2Name = isWindows ? "aapt2.exe" : "aapt2";
 const buildToolsDir = fs
   .readdirSync(path.join(sdkDir, "build-tools"))
   .map((name) => path.join(sdkDir, "build-tools", name))
-  .filter((dir) => fs.existsSync(path.join(dir, "aapt2.exe")))
+  .filter((dir) => fs.existsSync(path.join(dir, aapt2Name)))
   .sort((a, b) => compareVersions(path.basename(b), path.basename(a)))[0];
-if (!buildToolsDir) fail("Keine Android build-tools (aapt2.exe) im SDK gefunden.");
+if (!buildToolsDir) fail(`Keine Android build-tools (${aapt2Name}) im SDK gefunden.`);
 
-const tool = (name) => path.join(buildToolsDir, name);
+const buildTool = (windowsName, unixName) =>
+  path.join(buildToolsDir, isWindows ? windowsName : unixName);
+const aapt2 = buildTool("aapt2.exe", "aapt2");
+const aapt = buildTool("aapt.exe", "aapt");
+const d8 = buildTool("d8.bat", "d8");
+const zipalign = buildTool("zipalign.exe", "zipalign");
+const apksigner = buildTool("apksigner.bat", "apksigner");
 const javaBin = path.join(javaHome, "bin");
-const javaExe = path.join(javaBin, "java.exe");
-const javacExe = path.join(javaBin, "javac.exe");
-const jarExe = path.join(javaBin, "jar.exe");
-const keytoolExe = path.join(javaBin, "keytool.exe");
+const javaExe = path.join(javaBin, isWindows ? "java.exe" : "java");
+const javacExe = path.join(javaBin, isWindows ? "javac.exe" : "javac");
+const jarExe = path.join(javaBin, isWindows ? "jar.exe" : "jar");
+const keytoolExe = path.join(javaBin, isWindows ? "keytool.exe" : "keytool");
 
 const env = {
   ...process.env,
@@ -148,12 +187,12 @@ console.log(`Plattform:  ${path.basename(platformDir)}`);
 console.log(`BuildTools: ${path.basename(buildToolsDir)}`);
 
 const resZip = path.join(buildDir, "res.zip");
-run(tool("aapt2.exe"), ["compile", "--dir", "res", "-o", resZip], { cwd: here });
+run(aapt2, ["compile", "--dir", "res", "-o", resZip], { cwd: here });
 
 const genDir = path.join(buildDir, "gen");
 const baseApk = path.join(buildDir, "base.apk");
 run(
-  tool("aapt2.exe"),
+  aapt2,
   [
     "link",
     "-o",
@@ -205,16 +244,16 @@ run(jarExe, ["--create", "--file", classesJar, "-C", classesDir, "."], { env });
 const dexDir = path.join(buildDir, "dex");
 fs.mkdirSync(dexDir, { recursive: true });
 run(
-  tool("d8.bat"),
+  d8,
   ["--release", "--lib", androidJar, "--min-api", String(MIN_SDK), "--output", dexDir, classesJar],
   { cwd: here, env }
 );
 if (!fs.existsSync(path.join(dexDir, "classes.dex"))) fail("d8 hat keine classes.dex erzeugt.");
 
-run(tool("aapt.exe"), ["add", baseApk, "classes.dex"], { cwd: dexDir });
+run(aapt, ["add", baseApk, "classes.dex"], { cwd: dexDir });
 
 const alignedApk = path.join(buildDir, "aligned.apk");
-run(tool("zipalign.exe"), ["-f", "4", baseApk, alignedApk], { env });
+run(zipalign, ["-f", "4", baseApk, alignedApk], { env });
 
 if (!fs.existsSync(keystorePath)) {
   console.log("Erzeuge selbstsignierten Release-Schlüssel ...");
@@ -245,7 +284,7 @@ if (!fs.existsSync(keystorePath)) {
 
 fs.rmSync(OUTPUT_APK, { force: true });
 run(
-  tool("apksigner.bat"),
+  apksigner,
   [
     "sign",
     "--ks",
@@ -264,7 +303,7 @@ run(
   ],
   { cwd: here, env }
 );
-run(tool("apksigner.bat"), ["verify", "--verbose", "--print-certs", OUTPUT_APK], { env });
+run(apksigner, ["verify", "--verbose", "--print-certs", OUTPUT_APK], { env });
 
 const sha256 = crypto.createHash("sha256").update(fs.readFileSync(OUTPUT_APK)).digest("hex");
 const sizeMb = (fs.statSync(OUTPUT_APK).size / (1024 * 1024)).toFixed(2);

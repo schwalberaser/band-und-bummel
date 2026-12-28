@@ -200,7 +200,9 @@ Alle Unit-Tests laufen mit Node 22 (eingebauter `node:test`-Runner, keine extern
 
 Unter `android/` liegt ein schlanker, eigenständiger Android-Wrapper (WebView, ohne Gradle/Capacitor) für die Live-Seite https://band-und-bummel.pages.dev. Die fertige, selbstsignierte APK liegt nach dem Build unter `release/band-und-bummel-android-<version>.apk` und wird über die GitHub-Releases bereitgestellt.
 
-**Voraussetzungen zum Bauen:** JDK und Android SDK mit Plattform `android.jar` sowie `build-tools` (erkannt über `JAVA_HOME`/`ANDROID_HOME` oder die jeweiligen Standardpfade).
+**Automatischer Build:** Der Workflow `.github/workflows/android.yml` baut und signiert die APK auf GitHub Actions, sobald ein Tag `v*` (z. B. `v1.0.2`) gepusht wird, und hängt APK samt SHA-256-Prüfsumme an das GitHub-Release an. Manuell startbar über `workflow_dispatch` (optional mit Versionsname/-code); dabei wird die APK als Workflow-Artefakt bereitgestellt. Dafür müssen die Repository-Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PASSWORD` und optional `ANDROID_KEY_ALIAS` gesetzt sein; der bestehende selbstsignierte Schlüssel bleibt erhalten.
+
+**Lokal bauen:** JDK und Android SDK mit Plattform `android.jar` sowie `build-tools` werden über `JAVA_HOME`/`ANDROID_HOME` oder die Standardpfade erkannt. Das Keystore-Passwort kommt aus `ANDROID_KEY_PASSWORD` oder (lokal, nicht im Repository) aus `android/keystore/release-password.txt`; Versionsname und -code lassen sich über `ANDROID_VERSION_NAME` und `ANDROID_VERSION_CODE` setzen.
 
 ```powershell
 node android/build.mjs
