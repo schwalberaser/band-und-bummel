@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. 
 
 ## 1.0.9 – Dezember 2026
 
-- **README bereinigt:** Interne Entwicklungs-Anleitung zu neuen Städten aus dem öffentlichen Architektur-Abschnitt entfernt und durch eine knappe, allgemein verständliche Beschreibung ersetzt.
+- **README bereinigt:** Interne Entwicklungs-Hinweise zu Datenebenen und neuen Städten aus dem öffentlichen README entfernt; die Mitwirkenden-Hinweise stehen weiterhin gebündelt in `CONTRIBUTING.md`.
 
 ## 1.0.8 – Dezember 2026
 

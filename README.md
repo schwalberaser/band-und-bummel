@@ -25,8 +25,6 @@
 | Stadt-Konfiguration | `data/cities/index.json` + `data/cities/<id>.json` → `CityConfig` | Geometrie/Metadaten der Stadt selbst (Bounds, Center, neutraler Kultur-/Stadtraum-Hinweis, Kartenasset). Enthält **keine** Hausdaten. |
 | Spiel-Overlay | `data/gameplay_state.example.json` → `HouseGameplayOverlay[]` | Rein spielerische Zustände (Ruf, Besuche, Events). Referenziert Häuser nur über `houseId`, verändert nie die Rohdaten. |
 
-Diese drei Ebenen bleiben strikt getrennt und werden nirgends im Code vermischt. Die Engine ist stadtunabhängig und funktioniert für jede konfigurierte Stadt gleich.
-
 ## Wichtiger Hinweis zu den Beispieldaten
 
 Die mitgelieferten `*.example.json`-Dateien enthalten **ausschließlich generische `TEST_HOUSE_*`-Platzhalter** mit `name: null`, `association: null` usw. Es wurden hier **keine Studentenverbindungen, Hausnamen, Adressen, Farben oder Wappen** erfunden oder aus dem Gedächtnis ergänzt.
