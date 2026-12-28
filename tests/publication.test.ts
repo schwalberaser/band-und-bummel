@@ -160,4 +160,9 @@ test("GoFundMe-Kampagne ist auf Website, Projektseite und in den Apps verlinkt",
     const content = fs.readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
     assert.match(content, gofundme, `GoFundMe-Link fehlt in ${file}`);
   }
+  const html = readPublic("index.html");
+  const css = readPublic("styles.css");
+  assert.match(html, /class="support-fab"[\s\S]*?href="https:\/\/gofund\.me\/627f57ccf"/);
+  assert.match(css, /\.support-fab\s*\{[^}]*position:\s*fixed;[^}]*right:/s);
+  assert.match(css, /\.support-fab\s*\{[^}]*bottom:/s);
 });
