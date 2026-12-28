@@ -9,6 +9,7 @@
 | **GitHub-Repository** | https://github.com/schwalberaser/band-und-bummel |
 | **Projektseite (GitHub Pages)** | https://schwalberaser.github.io/band-und-bummel/ |
 | **Feedback-Hub & Community** | [Diskussionen](../../discussions) |
+| **Haus oder Bund vorschlagen** | [Vorschlagsformular auf der Website](https://band-und-bummel.pages.dev/) · [GitHub-Vorlage](../../issues/new?template=vorschlag_haus_bund.yml) |
 | **Fehler, Ideen & Datenhinweise** | [Issues → Neue Meldung](../../issues/new/choose) |
 | **Updates & Android-APK** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
@@ -214,7 +215,7 @@ Alle Unit-Tests laufen mit Node 22 (eingebauter `node:test`-Runner, keine extern
 
 ## Android-APK
 
-Unter `android/` liegt ein schlanker, eigenständiger Android-Wrapper (WebView, ohne Gradle/Capacitor) für die Live-Seite https://band-und-bummel.pages.dev. Die fertige, selbstsignierte APK liegt nach dem Build unter `release/band-und-bummel-android-1.0.0.apk`.
+Unter `android/` liegt ein schlanker, eigenständiger Android-Wrapper (WebView, ohne Gradle/Capacitor) für die Live-Seite https://band-und-bummel.pages.dev. Die fertige, selbstsignierte APK liegt nach dem Build unter `release/band-und-bummel-android-1.0.1.apk`.
 
 **Voraussetzungen zum Bauen:** JDK (z. B. das JBR von Android Studio, automatisch unter `D:\Android Studio\jbr` oder über `JAVA_HOME` erkannt) und Android SDK mit Plattform `android.jar` sowie `build-tools` (automatisch unter `%LOCALAPPDATA%\Android\Sdk` oder über `ANDROID_HOME` erkannt).
 
@@ -223,9 +224,9 @@ node android/build.mjs
 ```
 
 - **App-Verhalten:** Öffnet die Live-Website mit aktiviertem JavaScript, DOM-Storage und Cookies (Online-Konto funktioniert), dunklem Splash-/Ladehintergrund, Zurück-Taste = WebView-Verlauf, externe Links öffnen im Systembrowser. Bei fehlender Verbindung erscheint eine eigene Offline-Seite (`android/assets/offline.html`) mit „Erneut versuchen“; die App benötigt Internet für Karte, Konto und Highscores.
-- **Technische Daten:** Paket `de.bandundbummel.app`, Version `1.0.0` (Code 1), `minSdk 24` (Android 7.0+), `targetSdk 34`, Berechtigungen nur `INTERNET` und `ACCESS_NETWORK_STATE`, nur HTTPS (`usesCleartextTraffic="false"`), adaptive und Legacy-Launcher-Icons aus dem „Band & Bummel“-Logo, App-Name „Band & Bummel“.
+- **Technische Daten:** Paket `de.bandundbummel.app`, Version `1.0.1` (Code 2), `minSdk 24` (Android 7.0+), `targetSdk 34`, Berechtigungen nur `INTERNET` und `ACCESS_NETWORK_STATE`, nur HTTPS (`usesCleartextTraffic="false"`), adaptive und Legacy-Launcher-Icons aus dem „Band & Bummel“-Logo, App-Name „Band & Bummel“.
 - **Signatur:** Selbstsignierter Release-Schlüssel unter `android/keystore/band-und-bummel-release.jks` (Alias/Passwort `bandundbummel`; nur für Sideloading, nicht für Google Play). Bei Veröffentlichung einer Aktualisierung denselben Schlüssel verwenden, damit Android die neue APK als Update akzeptiert.
-- **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-1.0.0.apk`. Die App benötigt keine Play-Dienste.
+- **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-1.0.1.apk`. Die App benötigt keine Play-Dienste.
 
 ## Web-Recherche (Ergebnis vom 20.12.2026, erweitert)
 

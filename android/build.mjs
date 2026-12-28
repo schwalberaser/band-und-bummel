@@ -12,8 +12,8 @@ const outDir = path.join(root, "release");
 const keystoreDir = path.join(here, "keystore");
 const keystorePath = path.join(keystoreDir, "band-und-bummel-release.jks");
 
-const VERSION_NAME = "1.0.0";
-const VERSION_CODE = 1;
+const VERSION_NAME = "1.0.1";
+const VERSION_CODE = 2;
 const MIN_SDK = 24;
 const TARGET_SDK = 34;
 const KEY_ALIAS = "bandundbummel";

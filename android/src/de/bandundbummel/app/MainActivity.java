@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Message;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -75,7 +76,7 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setUserAgentString(settings.getUserAgentString() + " BandUndBummelAndroid/1.0.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " BandUndBummelAndroid/1.0.1");
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -86,6 +87,47 @@ public class MainActivity extends Activity {
             public void onProgressChanged(WebView view, int newProgress) {
                 progressBar.setProgress(newProgress);
                 progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
+            }
+
+            @Override
+            public boolean onCreateWindow(
+                WebView view,
+                boolean isDialog,
+                boolean isUserGesture,
+                Message resultMsg
+            ) {
+                // Links mit target="_blank" (z. B. GitHub-Seite, Feedback-Hub, Vorschlag) im Systembrowser öffnen.
+                WebView popup = new WebView(view.getContext());
+                popup.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
+                        openExternal(request.getUrl());
+                        v.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                v.destroy();
+                            }
+                        });
+                        return true;
+                    }
+
+                    @SuppressWarnings("deprecation")
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                        openExternal(Uri.parse(url));
+                        v.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                v.destroy();
+                            }
+                        });
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(popup);
+                resultMsg.sendToTarget();
+                return true;
             }
         });
 
@@ -158,12 +200,16 @@ public class MainActivity extends Activity {
         ) {
             return false;
         }
+        openExternal(uri);
+        return true;
+    }
+
+    private void openExternal(Uri uri) {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (ActivityNotFoundException ignored) {
             // Kein Handler installiert – externe Links werden still ignoriert.
         }
-        return true;
     }
 
     @Override

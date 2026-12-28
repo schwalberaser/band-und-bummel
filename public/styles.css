@@ -286,6 +286,101 @@ code {
   color: var(--muted);
 }
 
+.start-menu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.start-menu-meta .btn-link {
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.start-hub-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.suggest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.suggest-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.suggest-form input[type="text"],
+.suggest-form select,
+.suggest-form textarea {
+  width: 100%;
+  background: rgba(11, 17, 25, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.suggest-form textarea {
+  resize: vertical;
+}
+
+.suggest-form input[type="text"]:focus-visible,
+.suggest-form select:focus-visible,
+.suggest-form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.suggest-form .suggest-confirm {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.suggest-form .suggest-confirm input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.suggest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+}
+
+.suggest-message {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.suggest-message.error {
+  color: var(--danger);
+}
+
 /* Header */
 .topbar {
   display: flex;
@@ -1156,6 +1251,8 @@ body.pane-resizing .map-pane {
 .topbar-menu-btn {
   color: var(--muted);
   font-size: 0.76rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .topbar-menu-btn:hover {

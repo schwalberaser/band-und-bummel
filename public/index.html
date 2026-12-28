@@ -193,6 +193,28 @@
           <span aria-hidden="true">·</span>
           <span>Optional Online-Konto</span>
           <span aria-hidden="true">·</span>
+          <a
+            class="btn-link start-hub-link"
+            href="https://schwalberaser.github.io/band-und-bummel/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub-Seite
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            class="btn-link start-hub-link"
+            href="https://github.com/schwalberaser/band-und-bummel"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub-Repo
+          </a>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="btn-link start-hub-link" data-open-suggest>
+            Haus oder Bund vorschlagen
+          </button>
+          <span aria-hidden="true">·</span>
           <button type="button" class="btn-link start-legal-btn" data-open-legal>
             Rechtliches &amp; Datenschutz
           </button>
@@ -231,6 +253,15 @@
           <button type="button" class="btn-link topbar-menu-btn" id="btn-open-start-menu">
             Startmenü
           </button>
+          <a
+            class="btn-link topbar-menu-btn"
+            href="https://schwalberaser.github.io/band-und-bummel/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub-Projektseite öffnen"
+          >
+            GitHub
+          </a>
           <button
             type="button"
             class="btn-link topbar-menu-btn"
@@ -352,6 +383,9 @@
                     Für diese Stadt sind noch keine Häuser hinterlegt. Sobald ein geprüfter Bestand
                     verfügbar ist, erscheinen sie hier.
                   </p>
+                  <button type="button" class="btn-link" data-open-suggest>
+                    Haus oder Bund vorschlagen
+                  </button>
                 </div>
               </div>
 
@@ -629,11 +663,89 @@
         <nav aria-label="Rechtliches und Quellen">
           <button type="button" class="footer-link" id="btn-footer-sources">Quellen</button>
           <button type="button" class="footer-link" data-open-legal>Rechtliches &amp; Datenschutz</button>
+          <button type="button" class="footer-link" data-open-suggest>Haus oder Bund vorschlagen</button>
+          <a class="footer-link" href="https://schwalberaser.github.io/band-und-bummel/" target="_blank" rel="noopener noreferrer">GitHub-Seite</a>
+          <a class="footer-link" href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">GitHub-Repo</a>
           <a class="footer-link" href="https://github.com/schwalberaser/band-und-bummel/discussions" target="_blank" rel="noopener noreferrer">Feedback-Hub</a>
           <a class="footer-link" href="https://github.com/schwalberaser/band-und-bummel/releases" target="_blank" rel="noopener noreferrer">Updates &amp; APK</a>
         </nav>
       </footer>
     </div>
+
+    <dialog id="suggest-dialog" class="legal-dialog suggest-dialog" aria-labelledby="suggest-title">
+      <div class="legal-dialog-head">
+        <h2 id="suggest-title">Haus oder Bund vorschlagen</h2>
+        <button type="button" class="legal-close" id="btn-close-suggest" aria-label="Dialog schließen">×</button>
+      </div>
+      <div class="legal-dialog-body">
+        <section>
+          <p>
+            Du vermisst ein Haus oder einen Bund, der noch nicht im Spiel vertreten ist? Trage die
+            Angaben ein – der Button öffnet anschließend ein <strong>vorausgefülltes GitHub-Issue</strong>.
+            Vorschläge werden redaktionell geprüft und nur mit öffentlich nachvollziehbarer Quelle
+            aufgenommen; es werden keine Hausdaten erfunden. Bitte keine privaten personenbezogenen
+            Daten Dritter eintragen.
+          </p>
+        </section>
+        <form id="suggest-form" class="suggest-form" novalidate>
+          <label>
+            <span>Stadt *</span>
+            <input id="suggest-city" name="stadt" type="text" list="suggest-city-list" maxlength="80" required placeholder="z. B. Göttingen" />
+          </label>
+          <datalist id="suggest-city-list"></datalist>
+          <label>
+            <span>Was möchtest du vorschlagen? *</span>
+            <select id="suggest-kind" name="art" required>
+              <option value="Haus">Haus</option>
+              <option value="Bund">Bund</option>
+              <option value="Haus und Bund">Haus und Bund</option>
+            </select>
+          </label>
+          <label>
+            <span>Name des Hauses oder Bundes *</span>
+            <input id="suggest-name" name="name" type="text" maxlength="120" required placeholder="Name der Verbindung bzw. des Hauses" />
+          </label>
+          <label>
+            <span>Anschrift / Ort (optional, nur öffentlich bekannte Angaben)</span>
+            <input id="suggest-address" name="anschrift" type="text" maxlength="160" placeholder="Straße, PLZ Ort" />
+          </label>
+          <label>
+            <span>Öffentliche Quelle(n) *</span>
+            <textarea id="suggest-source" name="quelle" rows="3" maxlength="1200" required placeholder="https://… (z. B. offizielle Website, Dachverbandsliste, Uni-Liste, Denkmalverzeichnis)"></textarea>
+          </label>
+          <label>
+            <span>Kurzbeschreibung / weitere Hinweise (optional)</span>
+            <textarea id="suggest-notes" name="hinweise" rows="2" maxlength="800" placeholder="Was sollte das Spiel über das Haus oder den Bund wissen?"></textarea>
+          </label>
+          <label class="suggest-confirm">
+            <input id="suggest-confirm" type="checkbox" required />
+            <span>Die Angaben und Quellen sind öffentlich und enthalten keine privaten personenbezogenen Daten. *</span>
+          </label>
+          <p class="suggest-message" id="suggest-message" role="status" aria-live="polite"></p>
+          <div class="suggest-actions">
+            <button type="submit" class="btn-primary" id="suggest-submit">
+              Vorschlag auf GitHub öffnen
+            </button>
+            <a
+              class="btn-link"
+              href="https://github.com/schwalberaser/band-und-bummel/issues/new?template=vorschlag_haus_bund.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Stattdessen leere GitHub-Vorlage öffnen
+            </a>
+          </div>
+        </form>
+        <p class="suggest-note">
+          Ohne GitHub-Konto kannst du deinen Vorschlag auch im
+          <a href="https://github.com/schwalberaser/band-und-bummel/discussions" target="_blank" rel="noopener noreferrer">Feedback-Hub</a>
+          zur Diskussion stellen. Dort wird er ebenfalls geprüft.
+        </p>
+      </div>
+      <div class="legal-dialog-foot">
+        <button type="button" class="btn-secondary" data-close-suggest>Schließen</button>
+      </div>
+    </dialog>
 
     <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-title">
       <div class="legal-dialog-head">
@@ -647,10 +759,16 @@
             <strong>Band &amp; Bummel – Tradition, Route &amp; Comment</strong> ist ein nicht-kommerzielles
             Lern- und Demonstrationsprojekt zur spielerischen Beschäftigung mit der Kultur studentischer
             Verbindungen. Spielverlauf, Figuren und Begegnungen sind fiktiv und als generische Beispiele
-            gestaltet. Infos, Feedback und Updates findest du im
-            <a href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">GitHub-Projekt</a>
+            gestaltet. Infos, Feedback und Updates findest du auf der
+            <a href="https://schwalberaser.github.io/band-und-bummel/" target="_blank" rel="noopener noreferrer">GitHub-Projektseite</a>,
+            im
+            <a href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">GitHub-Repository</a>
             und im
             <a href="https://github.com/schwalberaser/band-und-bummel/discussions" target="_blank" rel="noopener noreferrer">Feedback-Hub</a>.
+            Du vermisst ein Haus oder einen Bund? Dann
+            <button type="button" class="btn-link" data-open-suggest>schlage es hier vor</button>
+            oder nutze die
+            <a href="https://github.com/schwalberaser/band-und-bummel/issues/new?template=vorschlag_haus_bund.yml" target="_blank" rel="noopener noreferrer">GitHub-Vorlage</a>.
           </p>
         </section>
         <section>

@@ -86,3 +86,31 @@ test("Sicherheits-Header und Veröffentlichungs-Skripte sind konfiguriert", () =
   assert.ok(pkg.scripts["preview:site"], "preview:site-Skript fehlt");
   assert.ok(pkg.scripts["check:publish"], "check:publish-Skript fehlt");
 });
+
+test("GitHub-Projektseite ist auf Website und in der Android-App verlinkt", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /https:\/\/schwalberaser\.github\.io\/band-und-bummel\//);
+  assert.match(html, /https:\/\/github\.com\/schwalberaser\/band-und-bummel/);
+  const offline = fs.readFileSync(
+    new URL("../../android/assets/offline.html", import.meta.url),
+    "utf8"
+  );
+  assert.match(offline, /https:\/\/schwalberaser\.github\.io\/band-und-bummel\//);
+  assert.match(offline, /https:\/\/github\.com\/schwalberaser\/band-und-bummel/);
+});
+
+test("Vorschlagsfunktion für nicht vertretene Häuser und Bünde ist eingebunden", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /data-open-suggest/);
+  assert.match(html, /id="suggest-dialog"/);
+  assert.match(html, /id="suggest-form"/);
+  const app = readPublic("app.js");
+  assert.match(app, /initSuggestDialog/);
+  assert.match(app, /issues\/new/);
+  assert.match(app, /labels=data&title=/);
+  assert.ok(
+    fs.existsSync(
+      new URL("../../.github/ISSUE_TEMPLATE/vorschlag_haus_bund.yml", import.meta.url)
+    )
+  );
+});

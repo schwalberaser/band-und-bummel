@@ -25,6 +25,7 @@ Bitte wähle im Reiter **„Issues“ → „New issue“** die passende Vorlage
 | Strukturiertes Feedback mit festen Fragen | **Feedback & Erfahrung** | `feedback` |
 | Konkreter Feature-Wunsch oder neue Stadt | **Idee oder Verbesserungsvorschlag** | `enhancement` |
 | Falsche/fehlende Angaben zu Häusern, Städten, Quellen oder Glossar | **Datenhinweis / Korrektur** | `data` |
+| Fehlendes Haus oder fehlenden Bund vorschlagen (auch direkt auf der Website über „Haus oder Bund vorschlagen“) | **Haus oder Bund vorschlagen** | `data` |
 
 - **Sicherheitslücken** bitte **nicht** öffentlich als Issue oder Diskussion melden, sondern vertraulich über [SECURITY.md](SECURITY.md).
 - **Allgemeine Infos, Updates und APK-Downloads** findest du im [README](README.md), in den [Releases](../../releases), im [CHANGELOG](CHANGELOG.md) und auf der [Projektseite](https://schwalberaser.github.io/band-und-bummel/).

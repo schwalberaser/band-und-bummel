@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.1 – Dezember 2026
+
+- GitHub-Projektseite (https://schwalberaser.github.io/band-und-bummel/) und GitHub-Repository sind jetzt auf der Website im Startmenü, in der Kopfzeile, in der Fußzeile und im Rechtsdialog verlinkt.
+- Neue Funktion **„Haus oder Bund vorschlagen“**: Formular auf der Website (Startmenü, Fußzeile, Rechtsdialog und Hinweis bei Städten ohne Häuser) erzeugt ein vorausgefülltes GitHub-Issue; zusätzlich neue GitHub-Issue-Vorlage `vorschlag_haus_bund.yml` und Eintrag im Feedback-Hub.
+- Android-App: Offline-Seite enthält Links zu GitHub-Seite, GitHub-Repository, Feedback-Hub und Vorschlagsformular; Links mit `target="_blank"` öffnen zuverlässig im Systembrowser. Version 1.0.1 (Code 2).
+
 ## 1.0.0 – Dezember 2026
 
 Erster öffentlicher Projektstand mit Website, Online-Konto-Backend und Android-App.

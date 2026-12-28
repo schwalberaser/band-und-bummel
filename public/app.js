@@ -2795,6 +2795,143 @@ function initLegalDialog() {
   });
 }
 
+function buildSuggestIssueUrl(values) {
+  const title = `[Haus/Bund] ${values.name} (${values.city})`;
+  const body = [
+    "### Stadt",
+    values.city,
+    "",
+    "### Art",
+    values.kind,
+    "",
+    "### Name",
+    values.name,
+    "",
+    "### Anschrift / Ort",
+    values.address || "_nicht angegeben_",
+    "",
+    "### Öffentliche Quelle(n)",
+    values.source,
+    "",
+    "### Kurzbeschreibung / Hinweise",
+    values.notes || "_keine_",
+    "",
+    "### Bestätigung",
+    "- [x] Die genannten Angaben und Quellen sind öffentlich und enthalten keine privaten personenbezogenen Daten.",
+  ].join("\n");
+  return (
+    "https://github.com/schwalberaser/band-und-bummel/issues/new" +
+    `?labels=data&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
+  );
+}
+
+function initSuggestDialog() {
+  const dialog = document.getElementById("suggest-dialog");
+  if (!dialog) return;
+  const form = document.getElementById("suggest-form");
+  const cityInput = document.getElementById("suggest-city");
+  const kindInput = document.getElementById("suggest-kind");
+  const nameInput = document.getElementById("suggest-name");
+  const addressInput = document.getElementById("suggest-address");
+  const sourceInput = document.getElementById("suggest-source");
+  const notesInput = document.getElementById("suggest-notes");
+  const confirmInput = document.getElementById("suggest-confirm");
+  const message = document.getElementById("suggest-message");
+  const cityList = document.getElementById("suggest-city-list");
+
+  if (cityList && !cityList.children.length) {
+    const names = (state.cityRegistry?.cities ?? []).map((city) => city.name);
+    if (names.length === 0) names.push("Göttingen");
+    cityList.innerHTML = names
+      .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+      .join("");
+  }
+
+  const setMessage = (text, isError = false) => {
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle("error", isError);
+  };
+
+  const openDialog = () => {
+    const legal = document.getElementById("legal-dialog");
+    if (legal?.open) legal.close();
+    if (cityInput && !cityInput.value.trim()) {
+      cityInput.value = getActiveCityName();
+    }
+    setMessage("");
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+    cityInput?.focus();
+  };
+
+  const closeDialog = () => {
+    if (typeof dialog.close === "function" && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  };
+
+  document.querySelectorAll("[data-open-suggest]").forEach((btn) => {
+    btn.addEventListener("click", openDialog);
+  });
+  document.querySelectorAll("[data-close-suggest]").forEach((btn) => {
+    btn.addEventListener("click", closeDialog);
+  });
+  document.getElementById("btn-close-suggest")?.addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = {
+      city: cityInput?.value.trim() ?? "",
+      kind: kindInput?.value ?? "Haus",
+      name: nameInput?.value.trim() ?? "",
+      address: addressInput?.value.trim() ?? "",
+      source: sourceInput?.value.trim() ?? "",
+      notes: notesInput?.value.trim() ?? "",
+    };
+    if (!values.city || !values.name || !values.source) {
+      setMessage("Bitte fülle Stadt, Name und öffentliche Quelle(n) aus.", true);
+      if (!values.city) cityInput?.focus();
+      else if (!values.name) nameInput?.focus();
+      else sourceInput?.focus();
+      return;
+    }
+    if (!confirmInput?.checked) {
+      setMessage(
+        "Bitte bestätige, dass die Angaben und Quellen öffentlich sind und keine privaten personenbezogenen Daten enthalten.",
+        true
+      );
+      confirmInput?.focus();
+      return;
+    }
+    const url = buildSuggestIssueUrl(values);
+    setMessage("GitHub wird in einem neuen Fenster bzw. Tab geöffnet …");
+    // In der Android-App öffnet der externe Link den Systembrowser.
+    if (/BandUndBummelAndroid/i.test(navigator.userAgent)) {
+      window.location.href = url;
+      return;
+    }
+    const opened = window.open(url, "_blank");
+    if (opened) {
+      try {
+        opened.opener = null;
+      } catch {
+        // ignorieren
+      }
+    } else {
+      window.location.href = url;
+    }
+  });
+}
+
 function populateCitySelectors() {
   const cities = state.cityRegistry?.cities ?? [];
   for (const selectId of ["city-select", "start-city-select"]) {
@@ -3072,6 +3209,7 @@ async function bootstrap() {
     populateCitySelectors();
     bindEvents();
     initLegalDialog();
+    initSuggestDialog();
     initSidebarResizer();
     loadHighscores();
     loadPlayerProfile();

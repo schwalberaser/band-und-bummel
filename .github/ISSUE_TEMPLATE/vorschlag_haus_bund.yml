@@ -1,0 +1,61 @@
+name: Haus oder Bund vorschlagen
+description: Schlage ein Haus oder einen Bund vor, das bzw. der im Spiel noch nicht vertreten ist.
+title: "[Haus/Bund] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Du vermisst ein Haus oder einen Bund in **Band & Bummel**? Trage die Angaben unten möglichst vollständig ein.
+        Bitte nenne eine öffentlich nachvollziehbare Quelle. Es werden keine Hausdaten erfunden; Vorschläge werden geprüft und ggf. als Vorschau-Kandidat (`verified: false`) aufgenommen.
+        Keine privaten Adressen, Telefonnummern oder personenbezogenen Daten Dritter eintragen.
+  - type: input
+    id: stadt
+    attributes:
+      label: Stadt
+      placeholder: "z. B. Göttingen"
+    validations:
+      required: true
+  - type: dropdown
+    id: art
+    attributes:
+      label: Was möchtest du vorschlagen?
+      options:
+        - Haus
+        - Bund
+        - Haus und Bund
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name des Hauses oder Bundes
+      placeholder: "z. B. Name der Verbindung / des Hauses"
+    validations:
+      required: true
+  - type: input
+    id: anschrift
+    attributes:
+      label: Anschrift / Ort (optional)
+      description: Nur öffentlich bekannte Angaben, sofern vorhanden.
+      placeholder: "Straße und Hausnummer, PLZ Ort"
+  - type: textarea
+    id: quelle
+    attributes:
+      label: Öffentliche Quelle(n)
+      description: Bitte nachvollziehbare öffentliche Belege angeben, z. B. offizielle Website, Dachverbandsliste, Uni-Liste, Denkmalverzeichnis oder Presseartikel.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Kurzbeschreibung / weitere Hinweise
+      placeholder: "Was sollte das Spiel über das Haus oder den Bund wissen? Gibt es Besonderheiten beim Bummel?"
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Die genannten Angaben und Quellen sind öffentlich und enthalten keine privaten personenbezogenen Daten.
+          required: true
