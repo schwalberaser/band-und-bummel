@@ -114,3 +114,35 @@ test("Vorschlagsfunktion für nicht vertretene Häuser und Bünde ist eingebunde
     )
   );
 });
+
+test("Apple-Geräte: PWA-Manifest, Service Worker und iOS-Projekt sind vorhanden", () => {
+  const html = readPublic("index.html");
+  assert.match(html, /name="apple-mobile-web-app-capable" content="yes"/);
+  assert.match(html, /name="apple-mobile-web-app-title" content="Band &amp; Bummel"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]*apple-touch-icon\.png/);
+  assert.match(html, /data-open-install/);
+  assert.match(html, /id="install-dialog"/);
+  const app = readPublic("app.js");
+  assert.match(app, /serviceWorker\.register\("\/sw\.js"\)/);
+  assert.match(app, /beforeinstallprompt/);
+  const sw = readPublic("sw.js");
+  assert.match(sw, /CORE_ASSETS/);
+  assert.match(sw, /\/api\//);
+  const manifest = JSON.parse(readPublic("manifest.webmanifest"));
+  assert.equal(manifest.display, "standalone");
+  for (const rel of [
+    "ios/project.yml",
+    "ios/README.md",
+    "ios/BandUndBummel/AppDelegate.swift",
+    "ios/BandUndBummel/WebViewController.swift",
+    "ios/BandUndBummel/Info.plist",
+    "ios/BandUndBummel/offline.html",
+    "ios/BandUndBummel/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    ".github/workflows/ios.yml",
+  ]) {
+    assert.ok(
+      fs.existsSync(new URL(`../../${rel}`, import.meta.url)),
+      `Datei fehlt: ${rel}`
+    );
+  }
+});

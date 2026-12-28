@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Band & Bummel – Tradition, Route & Comment (Göttingen-MVP, Multi-City-Architektur)
 
 ## Projekt-Hub
@@ -11,11 +10,11 @@
 | **Feedback-Hub & Community** | [Diskussionen](../../discussions) |
 | **Haus oder Bund vorschlagen** | [Vorschlagsformular auf der Website](https://band-und-bummel.pages.dev/) · [GitHub-Vorlage](../../issues/new?template=vorschlag_haus_bund.yml) |
 | **Fehler, Ideen & Datenhinweise** | [Issues → Neue Meldung](../../issues/new/choose) |
-| **Updates & Android-APK** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) |
+| **Updates, Android-APK & iOS** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) · [iOS/Apple-Anleitung](ios/README.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **Sicherheitslücke melden** | [SECURITY.md](SECURITY.md) |
 
-**Kurzbeschreibung:** Band & Bummel ist ein kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt: eine kartenbasierte Spielrunde durch Studentenstädte mit Etikette-Entscheidungen, Glossar, Bummelbuch und Highscores – als Website und Android-App. Online-Konten sind optional; ohne Anmeldung bleibt alles lokal im Browser. Es werden keine echten Namen, Adressen, Farben oder Wappen erfunden.
+**Kurzbeschreibung:** Band & Bummel ist ein kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt: eine kartenbasierte Spielrunde durch Studentenstädte mit Etikette-Entscheidungen, Glossar, Bummelbuch und Highscores – als Website, installierbare PWA (u. a. iPhone/iPad), Android-App und native iOS-App-Quelle. Online-Konten sind optional; ohne Anmeldung bleibt alles lokal im Browser. Es werden keine echten Namen, Adressen, Farben oder Wappen erfunden.
 
 ## Strikte Datentrennung
 
@@ -227,6 +226,13 @@ node android/build.mjs
 - **Technische Daten:** Paket `de.bandundbummel.app`, Version `1.0.1` (Code 2), `minSdk 24` (Android 7.0+), `targetSdk 34`, Berechtigungen nur `INTERNET` und `ACCESS_NETWORK_STATE`, nur HTTPS (`usesCleartextTraffic="false"`), adaptive und Legacy-Launcher-Icons aus dem „Band & Bummel“-Logo, App-Name „Band & Bummel“.
 - **Signatur:** Selbstsignierter Release-Schlüssel unter `android/keystore/band-und-bummel-release.jks` (Alias/Passwort `bandundbummel`; nur für Sideloading, nicht für Google Play). Bei Veröffentlichung einer Aktualisierung denselben Schlüssel verwenden, damit Android die neue APK als Update akzeptiert.
 - **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-1.0.1.apk`. Die App benötigt keine Play-Dienste.
+
+## Apple-Geräte (iPhone/iPad): PWA & native iOS-App
+
+Für Apple-Geräte stehen zwei Wege bereit (Details in [`ios/README.md`](ios/README.md)):
+
+- **Installierbare PWA (sofort nutzbar, ohne Mac/App Store):** Die Website https://band-und-bummel.pages.dev ist mit Web-App-Manifest, Apple-Touch-Icon, iOS-Meta-Tags, Service Worker (`public/sw.js`) und Offline-Fallback ausgestattet. In Safari → **Teilen** → **„Zum Home-Bildschirm“** → **„Hinzufügen“**; Band & Bummel läuft danach mit eigenem Icon im Vollbild. Der Dialog **„Als App installieren“** auf der Website erklärt die Schritte für iPhone/iPad, Android und Desktop.
+- **Native iOS-App (Xcode-Quellcode unter `ios/`):** schlanker Swift-/`WKWebView`-Wrapper (iOS 15.0+, iPhone & iPad, Bundle `de.bandundbummel.app`), externe Links im Systembrowser, Offline-Seite, App-Icon aus dem Projektlogo und XcodeGen-Projektdefinition (`ios/project.yml`). Bau auf einem Mac mit Xcode: `cd ios && xcodegen generate && open BandUndBummel.xcodeproj`. Für App Store/TestFlight sind ein Apple-Developer-Konto und Signing erforderlich; der GitHub-Actions-Workflow `.github/workflows/ios.yml` prüft den Simulator-Build automatisch.
 
 ## Web-Recherche (Ergebnis vom 20.12.2026, erweitert)
 

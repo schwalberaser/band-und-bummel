@@ -10,6 +10,10 @@
     />
     <meta name="theme-color" content="#0f1620" />
     <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Band &amp; Bummel" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Band &amp; Bummel" />
@@ -28,6 +32,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Band &amp; Bummel" />
     <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -213,6 +218,10 @@
           <span aria-hidden="true">·</span>
           <button type="button" class="btn-link start-hub-link" data-open-suggest>
             Haus oder Bund vorschlagen
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="btn-link start-hub-link" data-open-install>
+            Als App installieren
           </button>
           <span aria-hidden="true">·</span>
           <button type="button" class="btn-link start-legal-btn" data-open-legal>
@@ -663,6 +672,7 @@
         <nav aria-label="Rechtliches und Quellen">
           <button type="button" class="footer-link" id="btn-footer-sources">Quellen</button>
           <button type="button" class="footer-link" data-open-legal>Rechtliches &amp; Datenschutz</button>
+          <button type="button" class="footer-link" data-open-install>App installieren</button>
           <button type="button" class="footer-link" data-open-suggest>Haus oder Bund vorschlagen</button>
           <a class="footer-link" href="https://schwalberaser.github.io/band-und-bummel/" target="_blank" rel="noopener noreferrer">GitHub-Seite</a>
           <a class="footer-link" href="https://github.com/schwalberaser/band-und-bummel" target="_blank" rel="noopener noreferrer">GitHub-Repo</a>
@@ -671,6 +681,57 @@
         </nav>
       </footer>
     </div>
+
+    <dialog id="install-dialog" class="legal-dialog install-dialog" aria-labelledby="install-title">
+      <div class="legal-dialog-head">
+        <h2 id="install-title">Band &amp; Bummel als App installieren</h2>
+        <button type="button" class="legal-close" id="btn-close-install" aria-label="Dialog schließen">×</button>
+      </div>
+      <div class="legal-dialog-body">
+        <section>
+          <h3>iPhone und iPad (Safari)</h3>
+          <p>
+            Öffne <strong>https://band-und-bummel.pages.dev</strong> in Safari, tippe auf
+            <strong>Teilen</strong> (Quadrat mit Pfeil) und wähle
+            <strong>„Zum Home-Bildschirm“</strong> → <strong>„Hinzufügen“</strong>. Danach startet
+            Band &amp; Bummel über das eigene Icon im Vollbild wie eine App – ohne App Store und ohne
+            Apple-Developer-Konto.
+          </p>
+        </section>
+        <section>
+          <h3>Android (Chrome)</h3>
+          <p>
+            Im Browser-Menü <strong>„App installieren“</strong> bzw. „Zum Startbildschirm hinzufügen“
+            wählen. Alternativ gibt es die Android-APK unter
+            <a href="https://github.com/schwalberaser/band-und-bummel/releases" target="_blank" rel="noopener noreferrer">Releases</a>.
+          </p>
+        </section>
+        <section>
+          <h3>Computer (Chrome / Edge)</h3>
+          <p>
+            Das Installationssymbol in der Adressleiste oder das Browser-Menü
+            <strong>„App installieren“</strong> verwenden.
+          </p>
+        </section>
+        <section>
+          <h3>Native iOS-App (Xcode)</h3>
+          <p>
+            Der Swift-/WKWebView-Quellcode liegt im Repository unter <code>ios/</code> und kann auf
+            einem Mac mit Xcode gebaut werden. Für App Store oder TestFlight ist zusätzlich ein
+            Apple-Developer-Konto erforderlich.
+          </p>
+        </section>
+        <p class="suggest-message" id="install-message" role="status" aria-live="polite"></p>
+        <div class="install-actions">
+          <button type="button" class="btn-primary hidden" id="btn-install-now">
+            Jetzt installieren
+          </button>
+        </div>
+      </div>
+      <div class="legal-dialog-foot">
+        <button type="button" class="btn-secondary" data-close-install>Schließen</button>
+      </div>
+    </dialog>
 
     <dialog id="suggest-dialog" class="legal-dialog suggest-dialog" aria-labelledby="suggest-title">
       <div class="legal-dialog-head">

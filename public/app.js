@@ -2825,6 +2825,87 @@ function buildSuggestIssueUrl(values) {
   );
 }
 
+function initInstallDialog() {
+  const dialog = document.getElementById("install-dialog");
+  if (!dialog) return;
+  const installBtn = document.getElementById("btn-install-now");
+  const message = document.getElementById("install-message");
+
+  const setMessage = (text) => {
+    if (message) message.textContent = text;
+  };
+  const updateInstallButton = () => {
+    if (!installBtn) return;
+    installBtn.classList.toggle("hidden", !deferredInstallPrompt);
+    installBtn.disabled = !deferredInstallPrompt;
+  };
+
+  const openDialog = () => {
+    for (const id of ["legal-dialog", "suggest-dialog"]) {
+      const other = document.getElementById(id);
+      if (other?.open) other.close();
+    }
+    updateInstallButton();
+    const standalone =
+      window.matchMedia?.("(display-mode: standalone)")?.matches ||
+      window.navigator.standalone === true;
+    if (standalone) {
+      setMessage("Band & Bummel läuft bereits als installierte App.");
+    } else if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+      setMessage(
+        "Auf iPhone/iPad: In Safari auf „Teilen“ → „Zum Home-Bildschirm“ → „Hinzufügen“."
+      );
+    } else {
+      setMessage("Wähle die passende Anleitung für dein Gerät.");
+    }
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  };
+
+  const closeDialog = () => {
+    if (typeof dialog.close === "function" && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  };
+
+  document.querySelectorAll("[data-open-install]").forEach((btn) => {
+    btn.addEventListener("click", openDialog);
+  });
+  document.querySelectorAll("[data-close-install]").forEach((btn) => {
+    btn.addEventListener("click", closeDialog);
+  });
+  document.getElementById("btn-close-install")?.addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+
+  installBtn?.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      setMessage("Die automatische Installation wird von diesem Browser nicht angeboten – nutze die Anleitung oben.");
+      return;
+    }
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    updateInstallButton();
+    promptEvent.prompt();
+    try {
+      const choice = await promptEvent.userChoice;
+      setMessage(
+        choice?.outcome === "accepted"
+          ? "Installation gestartet – Band & Bummel erscheint auf deinem Startbildschirm bzw. in deiner App-Liste."
+          : "Installation abgebrochen. Du kannst sie jederzeit erneut starten."
+      );
+    } catch {
+      setMessage("Installation konnte nicht abgeschlossen werden.");
+    }
+  });
+}
+
 function initSuggestDialog() {
   const dialog = document.getElementById("suggest-dialog");
   if (!dialog) return;
@@ -3209,6 +3290,7 @@ async function bootstrap() {
     populateCitySelectors();
     bindEvents();
     initLegalDialog();
+    initInstallDialog();
     initSuggestDialog();
     initSidebarResizer();
     loadHighscores();
@@ -3225,6 +3307,33 @@ async function bootstrap() {
       <p>Starte den Server über <code>npm.cmd start</code>.</p>
     </div>`;
   }
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const installBtn = document.getElementById("btn-install-now");
+  if (installBtn) {
+    installBtn.classList.remove("hidden");
+    installBtn.disabled = false;
+  }
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const installBtn = document.getElementById("btn-install-now");
+  if (installBtn) {
+    installBtn.classList.add("hidden");
+    installBtn.disabled = true;
+  }
+});
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      // PWA-Offline-Cache ist optional; das Spiel funktioniert auch ohne Service Worker.
+    });
+  });
 }
 
 bootstrap();

@@ -1,0 +1,46 @@
+name: iOS-Build (Simulator)
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: XcodeGen installieren
+        run: brew install xcodegen
+
+      - name: Xcode-Projekt erzeugen
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Für iOS-Simulator bauen
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project BandUndBummel.xcodeproj \
+            -scheme BandUndBummel \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Simulator-App als Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: BandUndBummel-ios-simulator
+          path: ios/build/Build/Products/Release-iphonesimulator/BandUndBummel.app
+          if-no-files-found: error

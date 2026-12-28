@@ -381,6 +381,16 @@ code {
   color: var(--danger);
 }
 
+.install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.install-actions .btn-primary {
+  flex: none;
+}
+
 /* Header */
 .topbar {
   display: flex;

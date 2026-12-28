@@ -78,6 +78,7 @@ const requiredFiles = [
   "icon-maskable-512.png",
   "tvc-zirkel.png",
   "manifest.webmanifest",
+  "sw.js",
   "robots.txt",
   "_headers",
   "vendor/leaflet/leaflet.js",

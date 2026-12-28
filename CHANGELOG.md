@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.2 – Dezember 2026
+
+- **Apple-Geräte / PWA:** Die Website ist jetzt als installierbare Progressive Web App eingerichtet (iOS-Meta-Tags, `manifest.webmanifest`, Service Worker `sw.js` mit App-Shell-Cache und Offline-Fallback). Auf iPhone/iPad in Safari über „Teilen“ → „Zum Home-Bildschirm“ installierbar – ohne App Store.
+- **Dialog „Als App installieren“** auf der Website (Startmenü/Fußzeile) mit Anleitungen für iPhone/iPad, Android und Desktop; nutzt `beforeinstallprompt`, wo verfügbar.
+- **Native iOS-App-Quelle unter `ios/`:** Swift-/`WKWebView`-Wrapper (iOS 15.0+, iPhone & iPad, Bundle `de.bandundbummel.app`), Offline-Seite, App-Icon und XcodeGen-Projektdefinition; GitHub-Actions-Workflow `.github/workflows/ios.yml` prüft den Simulator-Build.
+
 ## 1.0.1 – Dezember 2026
 
 - GitHub-Projektseite (https://schwalberaser.github.io/band-und-bummel/) und GitHub-Repository sind jetzt auf der Website im Startmenü, in der Kopfzeile, in der Fußzeile und im Rechtsdialog verlinkt.
