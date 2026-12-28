@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.5 – Dezember 2026
+
+- **Emoji-Icons an den Verlinkungen:** Startmenü, Kopfzeile, Fußzeile, Rechtsdialog, GitHub-Pages-Projektseite und Offline-Seiten zeigen kleine Emojis vor den Linktexten (die „Unterstützen“-Links bleiben bewusst ohne Emoji).
+
 ## 1.0.4 – Dezember 2026
 
 - **PWA-Aktualisierung korrigiert:** Der Service Worker arbeitet jetzt network-first statt cache-first – neue Versionen von HTML/CSS/JS kommen online sofort an, der Cache dient nur noch als Offline-Fallback. CSS/JS sind mit Versions-Tag eingebunden, damit auch bestehende Installationen das aktuelle Styling erhalten.

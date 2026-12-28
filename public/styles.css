@@ -314,6 +314,15 @@ code {
   font-weight: 700;
 }
 
+.link-emoji {
+  display: inline-block;
+  margin-right: 0.2em;
+  font-size: 0.95em;
+  line-height: 1;
+  font-style: normal;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
 /* Schwebender Unterstützen-Button unten rechts */
 .support-fab {
   position: fixed;
