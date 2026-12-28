@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Band & Bummel – Tradition, Route & Comment (Göttingen-MVP, Multi-City-Architektur)
 
 ## Projekt-Hub
@@ -6,6 +7,7 @@
 |---|---|
 | **Live spielen** | https://band-und-bummel.pages.dev |
 | **GitHub-Repository** | https://github.com/schwalberaser/band-und-bummel |
+| **Projektseite (GitHub Pages)** | https://schwalberaser.github.io/band-und-bummel/ |
 | **Feedback, Fehler & Ideen** | [Issues → Neue Meldung](../../issues/new/choose) |
 | **Updates & Android-APK** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
@@ -248,3 +250,7 @@ Bevor `data/houses_candidates_goettingen.json` in den echten Spielbetrieb geht, 
 1. `data/houses_verified.example.json` durch deinen echten, bereits auf `city == "Göttingen"` gefilterten muffix-Export ersetzen (gerne als vollständige Liste, dann validiere ich sie mit demselben Skript gegen Duplikate/ungültige Koordinaten).
 2. `city_config.example.json` → echtes `startHouseId` und `mapAssetRef` ergänzen, sobald feststeht, welches verifizierte Haus als Startpunkt dient.
 3. Reale `EtiquetteEvent`-Inhalte (Text, Ruf-Deltas) nachliefern – aktuell nur als generischer Typ im Code vorgesehen, ohne erfundene Beispieltexte zu realen Häusern.
+
+## GitHub Pages
+
+Zusätzlich zur Live-Website gibt es eine schlanke Projektseite unter https://schwalberaser.github.io/band-und-bummel/ (Datei `index.html`). Sie wird bei Änderungen an `main` automatisch über GitHub Actions (`.github/workflows/pages.yml`) veröffentlicht.
