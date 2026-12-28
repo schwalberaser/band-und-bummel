@@ -1,0 +1,62 @@
+name: Deploy Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Zugangsdaten prüfen
+        id: config
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Cloudflare-Deploy übersprungen::Die GitHub-Secrets CLOUDFLARE_API_TOKEN und CLOUDFLARE_ACCOUNT_ID fehlen."
+          fi
+
+      - name: Repository auschecken
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Node 22 einrichten
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        if: steps.config.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Tests ausführen
+        if: steps.config.outputs.configured == 'true'
+        run: npm test
+
+      - name: Veröffentlichungsordner bauen
+        if: steps.config.outputs.configured == 'true'
+        run: npm run build:site
+
+      - name: Veröffentlichung prüfen
+        if: steps.config.outputs.configured == 'true'
+        run: npm run check:publish
+
+      - name: Nach Cloudflare Pages veröffentlichen
+        if: steps.config.outputs.configured == 'true'
+        run: npx wrangler pages deploy site --project-name band-und-bummel --branch main

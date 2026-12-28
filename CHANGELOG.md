@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.12 – Dezember 2026
+
+- **Automatische Veröffentlichung:** Ein neuer GitHub-Actions-Workflow veröffentlicht Änderungen auf `main` nach bestandenen Tests automatisch nach Cloudflare Pages, sobald die Secrets `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` hinterlegt sind.
+- **Agenten-Hinweise:** `AGENTS.md` beschreibt Arbeitsweise, Prüfungen, Projektregeln und Veröffentlichung für KI-Agenten.
+
 ## 1.0.11 – Dezember 2026
 
 - **Impressum:** Der absichtliche Zusatz „1:50“ im Concordia-Spruch wurde wiederhergestellt.

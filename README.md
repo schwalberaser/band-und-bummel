@@ -169,7 +169,9 @@ site/
 
 Die Live-Website läuft über Cloudflare Pages (Projekt `band-und-bummel`, Produktions-Branch `main`) mit einer D1-Datenbank für die optionalen Online-Konten.
 
-**Neu veröffentlichen** (nach Änderungen an `public/`, `src/` oder `data/`):
+**Automatisch veröffentlichen:** Ein Push auf `main` startet die GitHub-Actions-Workflows. Cloudflare Pages wird dabei automatisch aktualisiert, sofern die Repository-Secrets `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` gesetzt sind (API-Token mit Schreibrecht für Cloudflare Pages, für Datenbankänderungen zusätzlich D1). Fehlen die Secrets, wird der Cloudflare-Lauf mit einem Hinweis übersprungen.
+
+**Manuell veröffentlichen** (nach Änderungen an `public/`, `src/` oder `data/`):
 
 ```powershell
 npm.cmd run deploy:pages   # baut site/ und lädt es nach Cloudflare Pages hoch
