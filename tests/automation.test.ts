@@ -120,6 +120,15 @@ test("öffentliche Seite enthält keine internen Betriebs- oder Platzhalterhinwe
   }
 });
 
+test("GitHub-Pages-Landingpage bindet Logo und Favicon ein", () => {
+  const html = readRepo("index.html");
+  assert.match(html, /<img class="logo" src="logo\.png" alt="Logo von Band &amp; Bummel"/);
+  assert.match(html, /rel="icon"[^>]*href="favicon-32\.png"/);
+  const workflow = readRepo(".github/workflows/pages.yml");
+  assert.match(workflow, /cp public\/logo\.png _site\/logo\.png/);
+  assert.match(workflow, /cp public\/favicon-32\.png _site\/favicon-32\.png/);
+});
+
 test("Kartenleiste enthält keine Datenbestand-Umschaltung mehr", () => {
   const html = readRepo("public/index.html");
   const controls = html.match(/<div class="topbar-controls">[\s\S]*?<\/header>/);

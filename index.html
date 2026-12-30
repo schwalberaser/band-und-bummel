@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17251f">
   <meta name="description" content="Band und Bummel – ein Strategiespiel. Entdecke das Spiel und starte deine nächste Partie.">
-  <title>Band und Bummel – Strategiespiel</title>
+  <title>Band und Bummel - Strategiespiel</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <style>
     :root {
       color-scheme: dark;
@@ -25,6 +26,13 @@
       background: radial-gradient(ellipse at 70% 20%, #344d3a 0, transparent 38%), #17251f;
     }
     main { width: min(100%, 760px); text-align: center; }
+    .logo {
+      display: block;
+      width: clamp(112px, 24vw, 152px);
+      height: auto;
+      margin: 0 auto 1.25rem;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35));
+    }
     .eyebrow {
       margin: 0 0 1.25rem;
       color: #d3a85c;
@@ -77,6 +85,7 @@
 </head>
 <body>
   <main>
+    <img class="logo" src="logo.png" alt="Logo von Band &amp; Bummel" width="512" height="512" />
     <p class="eyebrow">Ein Strategiespiel</p>
     <h1>Band und<br>Bummel</h1>
     <div class="rule" aria-hidden="true"></div>

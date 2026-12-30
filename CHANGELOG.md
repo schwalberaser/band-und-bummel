@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.19 - Dezember 2026
+
+- **GitHub-Pages-Landingpage:** Bindet das Band-&-Bummel-Logo (`logo.png`) zentriert über dem Titel sowie das Favicon ein; der Pages-Workflow kopiert beide Dateien mit in `_site/`.
+
 ## 1.0.18 - Dezember 2026
 
 - **Kartenleiste aufgeräumt:** Die Vorschau/Lokal-Umschaltung („Datenbestand“) in der Kopfleiste der Kartenansicht ist entfernt; Spieler sehen dort nur noch die Stadtauswahl und die Menü-Links. Die Datenbestand-Auswahl im Startmenü bleibt bestehen.

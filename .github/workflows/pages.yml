@@ -31,6 +31,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp public/logo.png _site/logo.png
+          cp public/favicon-32.png _site/favicon-32.png
           touch _site/.nojekyll
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
