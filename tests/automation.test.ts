@@ -136,6 +136,20 @@ test("Update-Benachrichtigung: Android-Release-Prüfung und PWA-Hinweis", () => 
   assert.match(css, /\.update-notice\s*\{/);
 });
 
+test("Querformat-Ansicht für Smartphones: Karte und Spielecke nebeneinander", () => {
+  const css = readRepo("public/styles.css");
+  assert.match(css, /@media \(orientation: landscape\) and \(max-height: 540px\)/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(280px, 38%\)/);
+  assert.match(css, /\.workspace\.mobile-map-collapsed \.map-pane[\s\S]*?visibility: visible/);
+  assert.match(css, /\.mobile-map-toggle,\s*\n\s*\.pane-resizer \{\s*\n\s*display: none;/);
+  const app = readRepo("public/app.js");
+  assert.match(app, /matchMedia\("\(max-width: 920px\) and \(orientation: portrait\)"\)/);
+  assert.ok(
+    (app.match(/\(max-width: 920px\) and \(orientation: portrait\)/g) ?? []).length >= 2,
+    "isMobileViewport und mobileQuery müssen auf Hochformat begrenzt sein"
+  );
+});
+
 test("PWA-Asset-Version in index.html und sw.js bleibt synchron", () => {
   const html = readRepo("public/index.html");
   const sw = readRepo("public/sw.js");

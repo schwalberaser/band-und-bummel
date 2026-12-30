@@ -1669,7 +1669,8 @@ function finishEveningToPlanner() {
 }
 
 function isMobileViewport() {
-  return window.matchMedia("(max-width: 920px)").matches;
+  // Im Querformat (z. B. Smartphone) liegen Karte und Spielecke nebeneinander.
+  return window.matchMedia("(max-width: 920px) and (orientation: portrait)").matches;
 }
 
 function setMobileMapCollapsed(collapsed) {
@@ -2547,7 +2548,7 @@ function bindEvents() {
     setMobileMapCollapsed(!state.mobileMapCollapsed);
   });
 
-  const mobileQuery = window.matchMedia("(max-width: 920px)");
+  const mobileQuery = window.matchMedia("(max-width: 920px) and (orientation: portrait)");
   mobileQuery.addEventListener?.("change", () => {
     setMobileMapCollapsed(mobileQuery.matches && state.activeTab !== "route");
   });

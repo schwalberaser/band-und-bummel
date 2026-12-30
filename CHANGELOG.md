@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.28 - Dezember 2026
+
+- **Optimierte Querformat-Ansicht für Smartphones:** Auf der mobilen Website und in der App liegen Karte und Spielecke im Querformat jetzt nebeneinander (Karte links, Tabs/Spielbereich rechts) statt untereinander. Die Kopfzeile wird einzeilig und kompakt, Untertitel sowie Spieler-Pills werden ausgeblendet, die Fußzeile bleibt eine flache wischbare Zeile, der Unterstützen-Button rückt kompakt über die Fußzeile. Gilt für Website und Android-App ohne APK-Update (Asset-Version 20261239).
+
 ## 1.0.27 - Dezember 2026
 
 - **Update-Benachrichtigung in der Android-App:** Mobil- und TV-App prüfen beim Start (höchstens alle 6 Stunden) die neueste GitHub-Release. Ist eine neuere Version verfügbar, öffnet sich ein Dialog mit „Herunterladen“ (lädt automatisch die passende Mobil- oder TV-APK), „Alle Versionen“ und „Später“ (Erinnerung nach 24 Stunden). Auf Android TV liegt der Fokus direkt auf „Herunterladen“. Version 1.0.4 (Code 10004).

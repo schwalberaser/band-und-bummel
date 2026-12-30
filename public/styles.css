@@ -2908,3 +2908,267 @@ body.pane-resizing .map-pane {
     padding-bottom: 92px;
   }
 }
+
+/* Optimierte Querformat-Ansicht für Smartphones (mobile Website und App) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+  }
+
+  .brand {
+    gap: 6px;
+    min-height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand h1 {
+    font-size: 0.9rem;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .topbar-controls {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar-controls::-webkit-scrollbar,
+  .topbar-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-controls > * {
+    flex-shrink: 0;
+  }
+
+  .city-switcher > span {
+    display: none;
+  }
+
+  .city-select {
+    min-width: 100px;
+    max-width: 130px;
+    min-height: 32px;
+    padding: 3px 6px;
+    font-size: 0.74rem;
+  }
+
+  .topbar-menu-btn {
+    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 0.72rem;
+  }
+
+  .topbar-meta {
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-basis: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    padding-top: 0;
+    border-top: 0;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar-meta > * {
+    flex-shrink: 0;
+  }
+
+  .topbar-meta .grounding-badge,
+  .topbar-meta .player-pill {
+    display: none;
+  }
+
+  .stat-pill {
+    padding: 2px 6px;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.64rem;
+  }
+
+  .stat-pill strong {
+    font-size: 0.8rem;
+  }
+
+  .account-pill {
+    min-height: 32px;
+    padding: 3px 7px;
+  }
+
+  /* Karte und Spielecke nebeneinander statt untereinander */
+  .workspace,
+  .workspace.mobile-map-collapsed {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 38%);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .workspace .map-pane,
+  .workspace.mobile-map-collapsed .map-pane {
+    min-height: 0;
+    min-width: 0;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .side-pane,
+  .workspace.mobile-map-collapsed .side-pane {
+    border-left: 1px solid var(--border);
+    border-top: 0;
+  }
+
+  .mobile-map-toggle,
+  .pane-resizer {
+    display: none;
+  }
+
+  .panel-tabs {
+    scrollbar-width: none;
+  }
+
+  .panel-tabs .tab-btn {
+    min-height: 36px;
+    padding: 7px 7px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .panel-body {
+    padding: 8px 10px 64px;
+  }
+
+  .card {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .map-overlay-legend {
+    left: 8px;
+    bottom: 22px;
+    gap: 6px;
+    padding: 3px 7px;
+    font-size: 0.64rem;
+  }
+
+  .map-attribution-note {
+    left: 8px;
+    bottom: 4px;
+    max-width: calc(100% - 16px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.58rem;
+  }
+
+  /* Fußzeile einzeilig und horizontal wischbar */
+  .site-footer {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px max(4px, env(safe-area-inset-bottom)) 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-footer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-footer > span {
+    flex: 0 0 auto;
+    order: 2;
+    white-space: nowrap;
+  }
+
+  .site-footer nav {
+    flex: 0 0 auto;
+    order: 1;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .site-footer .footer-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 28px;
+    padding: 2px 0;
+  }
+
+  .start-menu {
+    padding: 10px 12px;
+  }
+
+  .start-menu-card {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .start-menu-logo {
+    width: clamp(72px, 18vh, 110px);
+    max-height: 24vh;
+  }
+
+  .start-menu-meta {
+    margin-top: 2px;
+  }
+
+  .legal-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+
+  /* Unterstützen-Button kompakt oberhalb der Fußzeile */
+  .support-fab {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(44px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .support-fab svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .support-fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 700px) {
+  .brand h1 {
+    display: none;
+  }
+}
