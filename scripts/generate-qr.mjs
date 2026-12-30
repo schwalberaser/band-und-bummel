@@ -22,8 +22,8 @@ const LIGHT = [0xff, 0xff, 0xff];
 const MARGIN_MODULES = 4;
 // Anteil von Logo und weißer Platte an der gesamten Bildbreite (inkl. Rand).
 // Die Fehlerkorrekturstufe H verkraftet bis zu ~30 % Verdeckung.
-const LOGO_RATIO = 0.2;
-const PLATE_RATIO = 0.224;
+const LOGO_RATIO = 0.26;
+const PLATE_RATIO = 0.29;
 
 const logoPath = path.join(projectRoot, "public", "logo.png");
 const logoPng = PNG.sync.read(fs.readFileSync(logoPath));
