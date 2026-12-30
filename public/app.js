@@ -1586,7 +1586,7 @@ function walkToNextHouse() {
     state.usingSvgFallback ||
     !state.map ||
     typeof L === "undefined" ||
-    (state.mobileMapCollapsed && isMobileViewport())
+    (state.mobileMapCollapsed && canCollapseMap())
   ) {
     setTimeout(() => {
       state.isWalking = false;
@@ -1673,12 +1673,20 @@ function isMobileViewport() {
   return window.matchMedia("(max-width: 920px) and (orientation: portrait)").matches;
 }
 
+function isCompactLandscape() {
+  return window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches;
+}
+
+function canCollapseMap() {
+  return isMobileViewport() || isCompactLandscape();
+}
+
 function setMobileMapCollapsed(collapsed) {
   const shouldCollapse = Boolean(collapsed);
   state.mobileMapCollapsed = shouldCollapse;
 
   const workspace = document.querySelector(".workspace");
-  const isCollapsedOnScreen = isMobileViewport() && shouldCollapse;
+  const isCollapsedOnScreen = canCollapseMap() && shouldCollapse;
   workspace?.classList.toggle("mobile-map-collapsed", isCollapsedOnScreen);
 
   const btn = document.getElementById("btn-toggle-mobile-map");

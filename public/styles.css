@@ -3019,30 +3019,64 @@ body.pane-resizing .map-pane {
   }
 
   /* Karte und Spielecke nebeneinander statt untereinander */
-  .workspace,
-  .workspace.mobile-map-collapsed {
+  .workspace {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 38%);
     grid-template-rows: minmax(0, 1fr);
     overflow: hidden;
   }
 
-  .workspace .map-pane,
-  .workspace.mobile-map-collapsed .map-pane {
+  /* Karte im Querformat ausblendbar: Spielecke nutzt dann die volle Breite. */
+  .workspace.mobile-map-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .workspace .map-pane {
     min-height: 0;
     min-width: 0;
     visibility: visible;
     pointer-events: auto;
   }
 
-  .side-pane,
-  .workspace.mobile-map-collapsed .side-pane {
+  .workspace.mobile-map-collapsed .map-pane {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .side-pane {
     border-left: 1px solid var(--border);
     border-top: 0;
   }
 
-  .mobile-map-toggle,
+  .workspace.mobile-map-collapsed .side-pane {
+    border-left: 0;
+    border-top: 0;
+  }
+
   .pane-resizer {
     display: none;
+  }
+
+  .mobile-map-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: #101722;
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-map-toggle:active {
+    background: #182332;
   }
 
   .panel-tabs {

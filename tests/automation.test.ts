@@ -140,17 +140,23 @@ test("Querformat-Ansicht für Smartphones: Karte und Spielecke nebeneinander", (
   const css = readRepo("public/styles.css");
   assert.match(css, /@media \(orientation: landscape\) and \(max-height: 540px\)/);
   assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(280px, 38%\)/);
-  assert.match(css, /\.workspace\.mobile-map-collapsed \.map-pane[\s\S]*?visibility: visible/);
-  assert.match(css, /\.mobile-map-toggle,\s*\n\s*\.pane-resizer \{\s*\n\s*display: none;/);
+  assert.match(css, /\.workspace \.map-pane \{\s*\n\s*min-height: 0;[\s\S]*?visibility: visible;/);
+  assert.match(css, /\.workspace\.mobile-map-collapsed \.map-pane \{\s*\n\s*visibility: hidden;/);
   // Status-Pills (Besuche, Ruf, Konto) werden im Querformat nicht gestaucht/abgeschnitten.
   assert.match(css, /\.topbar-meta \{\s*\n\s*flex: 0 0 auto;[\s\S]*?overflow: visible;/);
   assert.match(css, /@media \(orientation: landscape\) and \(max-height: 540px\) and \(max-width: 860px\)/);
+  // Karte ist auch im Querformat ausblendbar.
+  assert.match(css, /\.workspace\.mobile-map-collapsed \{\s*\n\s*grid-template-columns: 0 minmax\(0, 1fr\);/);
+  assert.match(css, /\.mobile-map-toggle \{\s*\n\s*display: flex;/);
   const app = readRepo("public/app.js");
   assert.match(app, /matchMedia\("\(max-width: 920px\) and \(orientation: portrait\)"\)/);
   assert.ok(
     (app.match(/\(max-width: 920px\) and \(orientation: portrait\)/g) ?? []).length >= 2,
     "isMobileViewport und mobileQuery müssen auf Hochformat begrenzt sein"
   );
+  assert.match(app, /function isCompactLandscape\(\)/);
+  assert.match(app, /function canCollapseMap\(\)/);
+  assert.match(app, /const isCollapsedOnScreen = canCollapseMap\(\) && shouldCollapse;/);
 });
 
 test("PWA-Asset-Version in index.html und sw.js bleibt synchron", () => {
