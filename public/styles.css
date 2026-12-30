@@ -3087,7 +3087,7 @@ body.pane-resizing .map-pane {
     flex-wrap: nowrap;
     align-items: center;
     gap: 10px;
-    padding: 4px 12px max(4px, env(safe-area-inset-bottom)) 10px;
+    padding: 4px 58px max(4px, env(safe-area-inset-bottom)) 10px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -3140,13 +3140,13 @@ body.pane-resizing .map-pane {
     max-height: calc(100dvh - 20px);
   }
 
-  /* Unterstützen-Button kompakt oberhalb der Fußzeile */
+  /* Unterstützen-Button kompakt unten rechts in der Fußzeile */
   .support-fab {
     right: max(10px, env(safe-area-inset-right));
-    bottom: calc(44px + env(safe-area-inset-bottom));
-    width: 46px;
-    height: 46px;
-    min-height: 46px;
+    bottom: max(2px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
     padding: 0;
     justify-content: center;
   }

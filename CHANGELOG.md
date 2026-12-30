@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. 
 
 ## 1.0.28 - Dezember 2026
 
-- **Optimierte Querformat-Ansicht für Smartphones:** Auf der mobilen Website und in der App liegen Karte und Spielecke im Querformat jetzt nebeneinander (Karte links, Tabs/Spielbereich rechts) statt untereinander. Die Kopfzeile wird einzeilig und kompakt, Untertitel sowie Spieler-Pills werden ausgeblendet, die Fußzeile bleibt eine flache wischbare Zeile, der Unterstützen-Button rückt kompakt über die Fußzeile. Gilt für Website und Android-App ohne APK-Update (Asset-Version 20261239).
+- **Optimierte Querformat-Ansicht für Smartphones:** Auf der mobilen Website und in der App liegen Karte und Spielecke im Querformat jetzt nebeneinander (Karte links, Tabs/Spielbereich rechts) statt untereinander. Die Kopfzeile wird einzeilig und kompakt, Untertitel sowie Spieler-Pills werden ausgeblendet, die Fußzeile bleibt eine flache wischbare Zeile, der Unterstützen-Button rückt kompakt über die Fußzeile. Gilt für Website und Android-App ohne APK-Update (Asset-Version 20261240).
 
 ## 1.0.27 - Dezember 2026
 
