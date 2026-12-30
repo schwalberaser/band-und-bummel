@@ -116,26 +116,41 @@ function compositeLogo(dest, src, dx, dy, dw, dh) {
       const ty = dy + y;
       if (tx < 0 || ty < 0 || tx >= dest.width || ty >= dest.height) continue;
       const j = (dest.width * ty + tx) << 2;
-      dest.data[j] = Math.round(r * alpha + dest.data[j] * (1 - alpha));
-      dest.data[j + 1] = Math.round(g * alpha + dest.data[j + 1] * (1 - alpha));
-      dest.data[j + 2] = Math.round(b * alpha + dest.data[j + 2] * (1 - alpha));
-      dest.data[j + 3] = 255;
+      const destAlpha = dest.data[j + 3] / 255;
+      const outAlpha = alpha + destAlpha * (1 - alpha);
+      if (outAlpha <= 0) continue;
+      dest.data[j] = Math.round(
+        (r * alpha + dest.data[j] * destAlpha * (1 - alpha)) / outAlpha
+      );
+      dest.data[j + 1] = Math.round(
+        (g * alpha + dest.data[j + 1] * destAlpha * (1 - alpha)) / outAlpha
+      );
+      dest.data[j + 2] = Math.round(
+        (b * alpha + dest.data[j + 2] * destAlpha * (1 - alpha)) / outAlpha
+      );
+      dest.data[j + 3] = Math.round(outAlpha * 255);
     }
   }
 }
 
-function renderPng(qr) {
-  const scale = Math.max(8, Math.round(1200 / qr.total));
-  const size = qr.total * scale;
+// Optionen: margin = Rand in Modulen (0 = ohne Rahmen), transparent = Hintergrund transparent.
+function renderPng(qr, { margin = MARGIN_MODULES, transparent = false } = {}) {
+  const total = qr.modules + margin * 2;
+  const scale = Math.max(8, Math.round(1200 / total));
+  const size = total * scale;
   const png = new PNG({ width: size, height: size });
-  fillRect(png, 0, 0, size, size, LIGHT);
+  if (transparent) {
+    png.data.fill(0);
+  } else {
+    fillRect(png, 0, 0, size, size, LIGHT);
+  }
   for (let row = 0; row < qr.modules; row += 1) {
     for (let col = 0; col < qr.modules; col += 1) {
       if (!qr.isDark(row, col)) continue;
       fillRect(
         png,
-        (col + MARGIN_MODULES) * scale,
-        (row + MARGIN_MODULES) * scale,
+        (col + margin) * scale,
+        (row + margin) * scale,
         scale,
         scale,
         DARK
@@ -143,19 +158,24 @@ function renderPng(qr) {
     }
   }
 
-  const plate = Math.round(size * PLATE_RATIO);
+  // Logo bleibt relativ zum Code gleich groß, auch ohne Außenrand.
+  const fullTotal = qr.modules + MARGIN_MODULES * 2;
+  const plateRatio = (PLATE_RATIO * fullTotal) / total;
+  const logoRatio = (LOGO_RATIO * fullTotal) / total;
+  const plate = Math.round(size * plateRatio);
   const plateX = Math.round((size - plate) / 2);
   const plateY = plateX;
   fillRoundedRect(png, plateX, plateY, plate, plate, Math.round(plate * 0.18), LIGHT);
-  const logo = Math.round(size * LOGO_RATIO);
+  const logo = Math.round(size * logoRatio);
   const logoX = Math.round((size - logo) / 2);
   const logoY = logoX;
   compositeLogo(png, logoPng, logoX, logoY, logo, logo);
   return png;
 }
 
-function renderSvg(qr) {
-  const { total, modules } = qr;
+function renderSvg(qr, { margin = MARGIN_MODULES, transparent = false } = {}) {
+  const { modules } = qr;
+  const total = modules + margin * 2;
   const parts = [];
   for (let row = 0; row < modules; row += 1) {
     let col = 0;
@@ -167,14 +187,13 @@ function renderSvg(qr) {
       const start = col;
       while (col < modules && qr.isDark(row, col)) col += 1;
       const len = col - start;
-      parts.push(
-        `M${start + MARGIN_MODULES} ${row + MARGIN_MODULES}h${len}v1h-${len}z`
-      );
+      parts.push(`M${start + margin} ${row + margin}h${len}v1h-${len}z`);
     }
   }
   const pathData = parts.join("");
-  const plate = total * PLATE_RATIO;
-  const logo = total * LOGO_RATIO;
+  const fullTotal = modules + MARGIN_MODULES * 2;
+  const plate = (total * PLATE_RATIO * fullTotal) / total;
+  const logo = (total * LOGO_RATIO * fullTotal) / total;
   const platePos = (total - plate) / 2;
   const logoPos = (total - logo) / 2;
   const logoBase64 = fs.readFileSync(logoPath).toString("base64");
@@ -183,31 +202,71 @@ function renderSvg(qr) {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR-Code zu Band &amp; Bummel">`,
-    `<rect width="${total}" height="${total}" fill="#ffffff"/>`,
+    transparent ? "" : `<rect width="${total}" height="${total}" fill="#ffffff"/>`,
     `<path d="${pathData}" fill="${darkHex}"/>`,
     `<rect x="${platePos.toFixed(3)}" y="${platePos.toFixed(3)}" width="${plate.toFixed(3)}" height="${plate.toFixed(3)}" rx="${(plate * 0.18).toFixed(3)}" fill="#ffffff"/>`,
     `<image x="${logoPos.toFixed(3)}" y="${logoPos.toFixed(3)}" width="${logo.toFixed(3)}" height="${logo.toFixed(3)}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${logoBase64}"/>`,
     "</svg>",
     "",
-  ].join("\n");
+  ].join("\n").replace(/\n\n/g, "\n");
+}
+
+// Für die Lesbarkeitsprüfung transparente Flächen auf Weiß legen.
+function flattenOnWhite(png) {
+  const copy = PNG.sync.read(PNG.sync.write(png));
+  for (let i = 0; i < copy.data.length; i += 4) {
+    const a = copy.data[i + 3] / 255;
+    copy.data[i] = Math.round(copy.data[i] * a + 255 * (1 - a));
+    copy.data[i + 1] = Math.round(copy.data[i + 1] * a + 255 * (1 - a));
+    copy.data[i + 2] = Math.round(copy.data[i + 2] * a + 255 * (1 - a));
+    copy.data[i + 3] = 255;
+  }
+  return copy;
+}
+
+function checkDecodable(png, label, quietModules = 0) {
+  let flat = flattenOnWhite(png);
+  if (quietModules > 0) {
+    // Ohne Außenrand braucht der Decoder eine weiße Ruhezone wie beim Druck auf Papier.
+    const pad = Math.round((png.width * quietModules) / qr.modules);
+    const padded = new PNG({ width: flat.width + pad * 2, height: flat.height + pad * 2 });
+    fillRect(padded, 0, 0, padded.width, padded.height, LIGHT);
+    PNG.bitblt(flat, padded, 0, 0, flat.width, flat.height, pad, pad);
+    flat = padded;
+  }
+  const decoded = jsQR(new Uint8ClampedArray(flat.data), flat.width, flat.height);
+  if (!decoded || decoded.data !== targetUrl) {
+    throw new Error(
+      `QR-Code (${label}) nicht lesbar (erwartet: ${targetUrl}, gelesen: ${decoded?.data ?? "nichts"})`
+    );
+  }
 }
 
 fs.mkdirSync(outDir, { recursive: true });
 const qr = createQrMatrix(targetUrl);
-const png = renderPng(qr);
-const pngPath = path.join(outDir, "band-und-bummel-qr.png");
-const svgPath = path.join(outDir, "band-und-bummel-qr.svg");
-fs.writeFileSync(pngPath, PNG.sync.write(png));
-fs.writeFileSync(svgPath, renderSvg(qr), "utf8");
 
-// Selbstkontrolle: Der erzeugte PNG-Code muss trotz Logo lesbar bleiben.
-const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
-if (!decoded || decoded.data !== targetUrl) {
-  throw new Error(
-    `QR-Code mit Logo nicht lesbar (erwartet: ${targetUrl}, gelesen: ${decoded?.data ?? "nichts"})`
+const variants = [
+  { name: "band-und-bummel-qr", options: {}, label: "mit Rand", quiet: 0 },
+  {
+    name: "band-und-bummel-qr-plain",
+    options: { margin: 0, transparent: true },
+    label: "ohne Rahmen",
+    quiet: MARGIN_MODULES,
+  },
+];
+
+for (const variant of variants) {
+  const png = renderPng(qr, variant.options);
+  fs.writeFileSync(path.join(outDir, `${variant.name}.png`), PNG.sync.write(png));
+  fs.writeFileSync(
+    path.join(outDir, `${variant.name}.svg`),
+    renderSvg(qr, variant.options),
+    "utf8"
   );
+  checkDecodable(png, variant.label, variant.quiet);
+  console.log(
+    `QR-Code ${variant.label} erzeugt für ${targetUrl} (${png.width} × ${png.height} px)`
+  );
+  console.log(` - public/qr/${variant.name}.svg`);
+  console.log(` - public/qr/${variant.name}.png`);
 }
-
-console.log(`QR-Code mit Logo erzeugt für ${targetUrl} (${png.width} × ${png.height} px)`);
-console.log(" - public/qr/band-und-bummel-qr.svg");
-console.log(" - public/qr/band-und-bummel-qr.png");

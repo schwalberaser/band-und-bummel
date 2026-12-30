@@ -37,6 +37,8 @@ const requiredFiles = [
   "qr-sticker.js",
   "qr/band-und-bummel-qr.svg",
   "qr/band-und-bummel-qr.png",
+  "qr/band-und-bummel-qr-plain.svg",
+  "qr/band-und-bummel-qr-plain.png",
   "robots.txt",
   "_headers",
   "vendor/leaflet/leaflet.js",
