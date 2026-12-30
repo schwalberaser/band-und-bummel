@@ -9,4 +9,15 @@
         <item name="android:navigationBarColor">@color/appBackground</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <style name="AppThemeTv" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/appBackground</item>
+        <item name="android:colorPrimary">@color/appBackground</item>
+        <item name="android:colorPrimaryDark">@color/appBackground</item>
+        <item name="android:colorAccent">@color/appAccent</item>
+        <item name="android:statusBarColor">@color/appBackground</item>
+        <item name="android:navigationBarColor">@color/appBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
 </resources>

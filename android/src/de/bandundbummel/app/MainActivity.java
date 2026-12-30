@@ -3,6 +3,8 @@ package de.bandundbummel.app;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -12,6 +14,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -22,6 +25,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 
 public class MainActivity extends Activity {
     private static final String START_URL = "https://band-und-bummel.pages.dev/";
@@ -31,14 +36,27 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ProgressBar progressBar;
+    private boolean tvMode;
+
+    private boolean isTelevisionDevice() {
+        int uiMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK;
+        if (uiMode == Configuration.UI_MODE_TYPE_TELEVISION) return true;
+        PackageManager pm = getPackageManager();
+        return pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+            || pm.hasSystemFeature("android.hardware.type.television");
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        tvMode = isTelevisionDevice();
         Window window = getWindow();
         window.setStatusBarColor(BRAND_BACKGROUND);
         window.setNavigationBarColor(BRAND_BACKGROUND);
+        if (tvMode) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(BRAND_BACKGROUND);
@@ -76,7 +94,16 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setUserAgentString(settings.getUserAgentString() + " BandUndBummelAndroid/1.0.1");
+        settings.setUserAgentString(
+            settings.getUserAgentString()
+                + (tvMode ? " BandUndBummelTV/1.0.2" : " BandUndBummelAndroid/1.0.2")
+        );
+        if (tvMode) {
+            // Fernbedienung: WebView bekommt den Fokus und nimmt D-Pad-/OK-Tasten entgegen.
+            webView.setFocusable(true);
+            webView.setFocusableInTouchMode(true);
+            webView.requestFocus();
+        }
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -146,6 +173,9 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 progressBar.setVisibility(View.GONE);
+                if (tvMode) {
+                    injectTvNavigation(view);
+                }
             }
 
             @Override
@@ -189,6 +219,22 @@ public class MainActivity extends Activity {
     private void showOfflinePage(WebView view) {
         progressBar.setVisibility(View.GONE);
         view.loadUrl(OFFLINE_URL);
+    }
+
+    private void injectTvNavigation(WebView view) {
+        try {
+            InputStream input = getAssets().open("tv-nav.js");
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int read;
+            while ((read = input.read(chunk)) != -1) {
+                buffer.write(chunk, 0, read);
+            }
+            input.close();
+            view.evaluateJavascript(buffer.toString("UTF-8"), null);
+        } catch (Exception ignored) {
+            // Die Seite bleibt auch ohne D-Pad-Skript per Touch/Maus bedienbar.
+        }
     }
 
     private boolean handleNavigation(Uri uri) {

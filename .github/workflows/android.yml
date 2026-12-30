@@ -102,13 +102,16 @@ jobs:
           ANDROID_VERSION_CODE: ${{ steps.version.outputs.code }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: node android/build.mjs
-
-      - name: Prüfsumme erzeugen
         run: |
-          APK="$(ls release/band-und-bummel-android-*.apk | head -n 1)"
-          sha256sum "$APK" > "$APK.sha256"
-          cat "$APK.sha256"
+          node android/build.mjs
+          ANDROID_VARIANT=tv node android/build.mjs
+
+      - name: Prüfsummen erzeugen
+        run: |
+          for APK in release/band-und-bummel-android-*.apk; do
+            sha256sum "$APK" > "$APK.sha256"
+          done
+          cat release/band-und-bummel-android-*.apk.sha256
 
       - name: APK als Workflow-Artefakt hochladen
         uses: actions/upload-artifact@v4

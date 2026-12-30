@@ -41,6 +41,7 @@ test("Android-Workflow baut die APK mit denselben Secrets wie der lokale Build",
   assert.match(workflow, /secrets\.ANDROID_KEYSTORE_BASE64/);
   assert.match(workflow, /secrets\.ANDROID_KEY_PASSWORD/);
   assert.match(workflow, /node android\/build\.mjs/);
+  assert.match(workflow, /ANDROID_VARIANT=tv node android\/build\.mjs/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
   assert.match(workflow, /gh release create/);
   assert.match(workflow, /contents:\s*write/);
@@ -49,6 +50,9 @@ test("Android-Workflow baut die APK mit denselben Secrets wie der lokale Build",
   assert.match(buildScript, /process\.env\.ANDROID_KEY_PASSWORD/);
   assert.match(buildScript, /process\.env\.ANDROID_VERSION_NAME/);
   assert.match(buildScript, /process\.env\.ANDROID_VERSION_CODE/);
+  assert.match(buildScript, /process\.env\.ANDROID_VARIANT/);
+  assert.match(buildScript, /AndroidManifest-tv\.xml/);
+  assert.match(buildScript, /band-und-bummel-android\$\{IS_TV \? "-tv" : ""\}/);
   assert.match(buildScript, /android\/keystore\/release-password\.txt/);
   // Das Keystore-Passwort darf nicht fest im öffentlichen Quelltext stehen.
   assert.doesNotMatch(buildScript, /KEY_PASS\s*=\s*["']/);
@@ -60,6 +64,40 @@ test("Android-Workflow baut die APK mit denselben Secrets wie der lokale Build",
   assert.match(gitignore, /android\/keystore\//);
   assert.match(gitignore, /android\/build\//);
   assert.match(gitignore, /release\//);
+});
+
+test("Android-TV-Variante: Manifest, Banner, D-Pad-Navigation und Build-Variante", () => {
+  const manifest = readRepo("android/AndroidManifest-tv.xml");
+  assert.match(manifest, /android\.software\.leanback/);
+  assert.match(manifest, /android\.hardware\.touchscreen[\s\S]*?android:required="false"/);
+  assert.match(manifest, /android:banner="@drawable\/tv_banner"/);
+  assert.match(manifest, /android\.intent\.category\.LEANBACK_LAUNCHER/);
+  assert.match(manifest, /android:screenOrientation="landscape"/);
+  assert.match(manifest, /android:theme="@style\/AppThemeTv"/);
+  const styles = readRepo("android/res/values/styles.xml");
+  assert.match(styles, /name="AppThemeTv"/);
+  const activity = readRepo("android/src/de/bandundbummel/app/MainActivity.java");
+  assert.match(activity, /UI_MODE_TYPE_TELEVISION/);
+  assert.match(activity, /FEATURE_LEANBACK/);
+  assert.match(activity, /injectTvNavigation/);
+  assert.match(activity, /tv-nav\.js/);
+  assert.match(activity, /evaluateJavascript/);
+  const nav = readRepo("android/assets/tv-nav.js");
+  assert.match(nav, /ArrowDown/);
+  assert.match(nav, /DPAD|code === 23|code === 20/);
+  assert.match(nav, /bb-tv-focus/);
+  assert.match(nav, /btn-enter-map/);
+  for (const density of ["mdpi", "hdpi", "xhdpi", "xxhdpi"]) {
+    const banner = new URL(
+      `../../android/res/drawable-${density}/tv_banner.png`,
+      import.meta.url
+    );
+    assert.ok(fs.existsSync(banner), `TV-Banner fehlt: ${banner}`);
+    assert.ok(fs.statSync(banner).size > 1000, `TV-Banner zu klein: ${banner}`);
+  }
+  const generator = readRepo("scripts/generate-tv-banner.mjs");
+  assert.match(generator, /tv_banner\.png/);
+  assert.match(readRepo("package.json"), /tv-banner:generate/);
 });
 
 test("PWA-Asset-Version in index.html und sw.js bleibt synchron", () => {

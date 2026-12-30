@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.24 - Dezember 2026
+
+- **Android-TV-Variante:** Zusätzliche TV-optimierte APK `band-und-bummel-android-tv-<version>.apk` mit Leanback-Launcher, TV-Banner (160×90 bis 480×270 px, aus dem Logo generiert), Landscape-Vollbild, Fokus auf dem WebView und eingebetteter D-Pad-/OK-Steuerung für Fernbedienungen (`android/assets/tv-nav.js`). Der Android-Workflow baut und veröffentlicht Mobil- und TV-APK; Versionsstand 1.0.2 (Code 10002).
+
 ## 1.0.23 - Dezember 2026
 
 - **Safari-/Apple-Hinweise:** Installationsdialog, GitHub-Pages-Seite und README erklären jetzt auch macOS Safari (ab Safari 17 / macOS Sonoma: „Datei“ → „Zum Dock hinzufügen“), ältere Safari-Versionen (Lesezeichen oder Chrome/Edge) sowie iPhone/iPad („Teilen“ → „Zum Home-Bildschirm“; ab iOS 16.4 auch aus Chrome/Edge/Firefox/Orion). Safari feuert kein `beforeinstallprompt`, daher bleibt der Ein-Klick-Button dort ausgeblendet.

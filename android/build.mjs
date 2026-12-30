@@ -38,11 +38,17 @@ function readKeyPassword() {
   return null;
 }
 
-const VERSION_NAME = process.env.ANDROID_VERSION_NAME || "1.0.1";
+const VERSION_NAME = process.env.ANDROID_VERSION_NAME || "1.0.2";
 if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(VERSION_NAME)) {
   fail(`Ungültiger ANDROID_VERSION_NAME: ${VERSION_NAME}`);
 }
-const VERSION_CODE = parseVersionCode(process.env.ANDROID_VERSION_CODE || "2");
+const VERSION_CODE = parseVersionCode(process.env.ANDROID_VERSION_CODE || "10002");
+const VARIANT = String(process.env.ANDROID_VARIANT || "mobile").toLowerCase();
+if (VARIANT !== "mobile" && VARIANT !== "tv") {
+  fail(`Unbekannte ANDROID_VARIANT: ${VARIANT} (erlaubt: mobile, tv)`);
+}
+const IS_TV = VARIANT === "tv";
+const MANIFEST_FILE = IS_TV ? "AndroidManifest-tv.xml" : "AndroidManifest.xml";
 const MIN_SDK = 24;
 const TARGET_SDK = 34;
 const KEY_ALIAS = process.env.ANDROID_KEY_ALIAS || "bandundbummel";
@@ -52,7 +58,10 @@ if (!KEY_PASS) {
     "Keystore-Passwort fehlt (ANDROID_KEY_PASSWORD setzen oder android/keystore/release-password.txt anlegen)."
   );
 }
-const OUTPUT_APK = path.join(outDir, `band-und-bummel-android-${VERSION_NAME}.apk`);
+const OUTPUT_APK = path.join(
+  outDir,
+  `band-und-bummel-android${IS_TV ? "-tv" : ""}-${VERSION_NAME}.apk`
+);
 
 function quote(value) {
   return `"${String(value).replace(/"/g, '\\"')}"`;
@@ -181,6 +190,8 @@ fs.mkdirSync(buildDir, { recursive: true });
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(keystoreDir, { recursive: true });
 
+console.log(`Variante:   ${VARIANT}`);
+console.log(`Manifest:   ${MANIFEST_FILE}`);
 console.log(`JDK:        ${javaHome}`);
 console.log(`SDK:        ${sdkDir}`);
 console.log(`Plattform:  ${path.basename(platformDir)}`);
@@ -200,7 +211,7 @@ run(
     "-I",
     androidJar,
     "--manifest",
-    "AndroidManifest.xml",
+    MANIFEST_FILE,
     "-A",
     "assets",
     "--java",
