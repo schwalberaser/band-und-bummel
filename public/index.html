@@ -34,7 +34,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="application-name" content="Band &amp; Bummel" />
     <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="/styles.css?v=20261228-2" />
+    <link rel="stylesheet" href="/styles.css?v=20261230" />
   </head>
   <body>
     <div id="start-menu" class="start-menu" role="dialog" aria-modal="true" aria-labelledby="start-menu-title">
@@ -227,6 +227,10 @@
           <button type="button" class="btn-link start-legal-btn" data-open-legal>
             <span class="link-emoji" aria-hidden="true">📜</span> Rechtliches &amp; Datenschutz
           </button>
+          <span class="visitor-counter hidden" data-visitor-counter>
+            <span class="link-emoji" aria-hidden="true">👣</span>
+            <span data-visitor-count>0</span> Besuche
+          </span>
         </div>
       </div>
     </div>
@@ -676,6 +680,10 @@
       <footer class="site-footer">
         <span>Band &amp; Bummel · Nicht-kommerzielles Lern- und Demonstrationsprojekt</span>
         <nav aria-label="Rechtliches und Quellen">
+          <span class="visitor-counter hidden" data-visitor-counter>
+            <span class="link-emoji" aria-hidden="true">👣</span>
+            <span data-visitor-count>0</span> Besuche
+          </span>
           <button type="button" class="footer-link" id="btn-footer-sources"><span class="link-emoji" aria-hidden="true">📚</span> Quellen</button>
           <button type="button" class="footer-link" data-open-legal><span class="link-emoji" aria-hidden="true">📜</span> Rechtliches &amp; Datenschutz</button>
           <button type="button" class="footer-link" data-open-install><span class="link-emoji" aria-hidden="true">📲</span> App installieren</button>
@@ -873,6 +881,11 @@
             Browsers (<code>localStorage</code>) und werden nicht an uns übertragen.
           </p>
           <p>
+            Der <strong>Besucherzähler</strong> erhöht ohne Cookies lediglich einen anonymen Gesamtzähler
+            (höchstens einmal pro Browser-Sitzung, mit einem Merker im <code>sessionStorage</code>).
+            IP-Adressen oder einzelne Besuche werden dabei nicht gespeichert.
+          </p>
+          <p>
             Wenn du freiwillig ein <strong>Spielerkonto</strong> erstellst, speichern wir deinen
             Bierspitz, die optionale Bundeszugehörigkeit, einen sicheren Passwort-Hash (nie das Klartext-
             Passwort), deine Highscores sowie ein technisch notwendiges Sitzungs-Cookie für die Anmeldung
@@ -951,6 +964,6 @@
     </noscript>
 
     <script src="/vendor/leaflet/leaflet.js"></script>
-    <script type="module" src="/app.js?v=20261228-2"></script>
+    <script type="module" src="/app.js?v=20261230"></script>
   </body>
 </html>

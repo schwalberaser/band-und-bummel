@@ -314,6 +314,15 @@ code {
   font-weight: 600;
 }
 
+.visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .link-emoji {
   display: inline-block;
   margin-right: 0.2em;

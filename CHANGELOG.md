@@ -2,7 +2,13 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
-## 1.0.14 – Dezember 2026
+## 1.0.15 - Dezember 2026
+
+- **Besucherzähler:** Startmenü und Fußzeile zeigen einen anonymen Gesamtzähler der Seitenaufrufe. Gezählt wird höchstens einmal pro Browser-Sitzung über `/api/visits` und die neue D1-Tabelle `visits` (`migrations/0003_visits.sql`); es werden keine Cookies, IP-Adressen oder Einzelbesuche gespeichert.
+- **Datenschutz:** Der Dialog „Rechtliches & Datenschutz“ erklärt den Zähler; der Same-Origin-Schutz verhindert fremde Zählaufrufe, GET liefert den Stand nur lesend.
+- **Tests erweitert:** 44 Tests prüfen zusätzlich Migration, API-Verhalten (GET/POST, Same-Origin, Methoden) und die Einbindung im Frontend.
+
+## 1.0.14 - Dezember 2026
 
 - **Bessere Touch-Bedienung:** Menü-, Startmenü-, Kopfzeilen- und Zufalls-Buttons sowie die Stadtauswahl sind auf Smartphones größer und leichter antippbar.
 - **Android-Release automatisiert:** Der Workflow `Android-APK` baut und signiert die App bei Tags `v*` mit dem bestehenden Schlüssel, lädt die APK samt SHA-256-Prüfsumme ins GitHub-Release und kann manuell gestartet werden. Der Build funktioniert unter Windows und Linux; das Keystore-Passwort steht nicht mehr fest im Quelltext.

@@ -17,6 +17,7 @@ test("Online-Konto: Cloudflare Functions, D1-Migration und Wrangler-Konfiguratio
     "wrangler.toml",
     "migrations/0001_accounts.sql",
     "migrations/0002_rate_limits.sql",
+    "migrations/0003_visits.sql",
     "functions/_lib/http.js",
     "functions/_lib/crypto.js",
     "functions/_lib/store.js",
@@ -28,6 +29,7 @@ test("Online-Konto: Cloudflare Functions, D1-Migration und Wrangler-Konfiguratio
     "functions/api/auth/profile.js",
     "functions/api/auth/account.js",
     "functions/api/highscores.js",
+    "functions/api/visits.js",
   ];
   for (const rel of backendFiles) {
     assert.ok(
@@ -45,6 +47,10 @@ test("Online-Konto: Cloudflare Functions, D1-Migration und Wrangler-Konfiguratio
   const rateLimitSql = readRoot("migrations/0002_rate_limits.sql");
   assert.match(rateLimitSql, /CREATE TABLE IF NOT EXISTS rate_limits/);
   assert.match(rateLimitSql, /reset_at INTEGER NOT NULL/);
+
+  const visitsSql = readRoot("migrations/0003_visits.sql");
+  assert.match(visitsSql, /CREATE TABLE IF NOT EXISTS visits/);
+  assert.match(visitsSql, /INSERT OR IGNORE INTO visits/);
 
   const wrangler = readRoot("wrangler.toml");
   assert.match(wrangler, /pages_build_output_dir\s*=\s*"site"/);
@@ -97,6 +103,85 @@ test("Online-Konto: Cloudflare Functions, D1-Migration und Wrangler-Konfiguratio
   assert.match(app, /credentials: "same-origin"/);
   assert.match(app, /function openAccountTab/);
   assert.match(app, /setActiveTab\("account"\)/);
+
+  assert.match(html, /data-visitor-counter/);
+  assert.match(html, /data-visitor-count/);
+  assert.match(html, /Besucherzähler/);
+  assert.match(html, /keine Cookies, kein Tracking/);
+  assert.match(app, /\/api\/visits/);
+  assert.match(app, /function initVisitorCounter/);
+  assert.match(app, /sessionStorage\.getItem\("bb_visit_counted"\)/);
+});
+
+test("Besucherzähler: GET liest, POST zählt atomar und nur same-origin", async () => {
+  // @ts-expect-error - JS-Modul aus functions/ ohne Typdeklaration
+  const visits = await import("../../functions/api/visits.js");
+
+  function createVisitsDb(initialCount: number) {
+    let count = initialCount;
+    return {
+      get count() {
+        return count;
+      },
+      prepare(sql: string) {
+        const execute = async () => {
+          if (/^\s*SELECT count FROM visits/i.test(sql)) return { count };
+          if (/^\s*INSERT INTO visits/i.test(sql)) {
+            count += 1;
+            return { count };
+          }
+          throw new Error(`Unerwartetes SQL: ${sql}`);
+        };
+        return {
+          first: () => execute(),
+          bind: (..._args: unknown[]) => ({ first: () => execute() }),
+        };
+      },
+    };
+  }
+
+  const baseUrl = "https://band-und-bummel.pages.dev/api/visits";
+
+  const dbGet = createVisitsDb(41);
+  const getResponse = await visits.onRequest({
+    request: new Request(baseUrl, { method: "GET" }),
+    env: { DB: dbGet },
+  });
+  assert.equal(getResponse.status, 200);
+  assert.equal(getResponse.headers.get("Cache-Control"), "no-store");
+  assert.deepEqual(await getResponse.json(), { count: 41 });
+  assert.equal(dbGet.count, 41, "GET darf den Zähler nicht verändern");
+
+  const dbPost = createVisitsDb(41);
+  const postResponse = await visits.onRequest({
+    request: new Request(baseUrl, {
+      method: "POST",
+      headers: { Origin: "https://band-und-bummel.pages.dev" },
+    }),
+    env: { DB: dbPost },
+  });
+  assert.equal(postResponse.status, 200);
+  assert.deepEqual(await postResponse.json(), { count: 42 });
+  assert.equal(dbPost.count, 42);
+
+  const dbCross = createVisitsDb(41);
+  const crossResponse = await visits.onRequest({
+    request: new Request(baseUrl, {
+      method: "POST",
+      headers: { Origin: "https://evil.example" },
+    }),
+    env: { DB: dbCross },
+  });
+  assert.equal(crossResponse.status, 403);
+  assert.equal(dbCross.count, 41, "Fremde Herkunft darf nicht zählen");
+
+  const dbPut = createVisitsDb(41);
+  const putResponse = await visits.onRequest({
+    request: new Request(baseUrl, { method: "PUT" }),
+    env: { DB: dbPut },
+  });
+  assert.equal(putResponse.status, 405);
+  assert.equal(putResponse.headers.get("Allow"), "GET, POST");
 });
 
 test("Online-Konto: Passwort-Hashing mit PBKDF2 und Verifikation", async () => {

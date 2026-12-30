@@ -585,6 +585,40 @@ function clearAccountSession() {
   renderHighscorePanel();
 }
 
+async function initVisitorCounter() {
+  const counters = [...document.querySelectorAll("[data-visitor-counter]")];
+  if (counters.length === 0) return;
+  let alreadyCounted = false;
+  try {
+    alreadyCounted = sessionStorage.getItem("bb_visit_counted") === "1";
+  } catch {
+    // sessionStorage kann in privaten Modi gesperrt sein; dann zählt jeder Aufruf.
+  }
+  try {
+    const data = alreadyCounted
+      ? await apiRequest("/api/visits")
+      : await apiRequest("/api/visits", { method: "POST" });
+    const count = Number(data?.count);
+    if (!Number.isFinite(count) || count < 0) return;
+    const label = Math.floor(count).toLocaleString("de-DE");
+    for (const counter of counters) {
+      for (const valueEl of counter.querySelectorAll("[data-visitor-count]")) {
+        valueEl.textContent = label;
+      }
+      counter.classList.remove("hidden");
+    }
+    if (!alreadyCounted) {
+      try {
+        sessionStorage.setItem("bb_visit_counted", "1");
+      } catch {
+        // Optionaler Merker; der Zähler funktioniert auch ohne.
+      }
+    }
+  } catch {
+    // Besucherzähler ist optional (z. B. offline oder lokale Vorschau).
+  }
+}
+
 async function initAccount() {
   try {
     const response = await fetch("/api/auth/me", {
@@ -3299,6 +3333,7 @@ async function bootstrap() {
     initSidebarResizer();
     loadHighscores();
     loadPlayerProfile();
+    initVisitorCounter();
     await initAccount();
     initAccountControls();
     initMap();

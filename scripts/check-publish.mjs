@@ -56,6 +56,7 @@ const backendFiles = [
   "wrangler.toml",
   "migrations/0001_accounts.sql",
   "migrations/0002_rate_limits.sql",
+  "migrations/0003_visits.sql",
   "functions/_lib/http.js",
   "functions/_lib/crypto.js",
   "functions/_lib/store.js",
@@ -67,6 +68,7 @@ const backendFiles = [
   "functions/api/auth/profile.js",
   "functions/api/auth/account.js",
   "functions/api/highscores.js",
+  "functions/api/visits.js",
 ];
 for (const rel of backendFiles) {
   if (!fs.existsSync(path.join(projectRoot, rel))) {
