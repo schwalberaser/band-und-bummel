@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.21 - Dezember 2026
+
+- **Browser-Installation (PWA):** Die GitHub-Pages-Projektseite zeigt jetzt einen eigenen Bereich „Im Browser als App installieren“ mit Anleitung für Desktop (Chrome/Edge), Android (Chrome) und iPhone/iPad (Safari); der Button öffnet `https://band-und-bummel.pages.dev/?install=1` und damit automatisch den Installationsdialog im Spiel. Die README beschreibt den Weg ebenfalls.
+
 ## 1.0.20 - Dezember 2026
 
 - **README:** Das Band-&-Bummel-Logo wird auch auf der Repository-Startseite (GitHub-Repo) zentriert über der Überschrift angezeigt.

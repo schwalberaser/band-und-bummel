@@ -131,6 +131,20 @@ test("GitHub-Pages-Landingpage und README binden das Logo ein", () => {
   assert.match(workflow, /cp public\/favicon-32\.png _site\/favicon-32\.png/);
 });
 
+test("Browser-Installation ist auf Landingpage, README und im Spiel verlinkt", () => {
+  const landing = readRepo("index.html");
+  assert.match(landing, /id="install"/);
+  assert.match(landing, /Im Browser als App installieren/);
+  assert.match(landing, /href="https:\/\/band-und-bummel\.pages\.dev\/\?install=1"/);
+  const readme = readRepo("README.md");
+  assert.match(readme, /## Als App im Browser installieren/);
+  assert.match(readme, /band-und-bummel\.pages\.dev\/\?install=1/);
+  const app = readRepo("public/app.js");
+  assert.match(app, /function openInstallFromQuery\(\)/);
+  assert.match(app, /params\.get\("install"\) !== "1"/);
+  assert.match(app, /initInstallDialog\(\);\s*\n\s*openInstallFromQuery\(\);/);
+});
+
 test("Kartenleiste enthält keine Datenbestand-Umschaltung mehr", () => {
   const html = readRepo("public/index.html");
   const controls = html.match(/<div class="topbar-controls">[\s\S]*?<\/header>/);

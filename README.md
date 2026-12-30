@@ -219,6 +219,16 @@ node android/build.mjs
 - **Signatur:** Die APK wird mit einem lokalen, selbstsignierten Release-Schlüssel signiert (nicht im Repository; nur für Sideloading, nicht für Google Play). Für Aktualisierungen muss derselbe Schlüssel verwendet werden, damit Android die neue APK als Update akzeptiert.
 - **Installation auf dem Smartphone:** APK aufs Gerät übertragen (z. B. per USB, Cloud oder Messenger) und in den Android-Einstellungen „Installation unbekannter Apps“ für die verwendete App (Dateimanager/Browser) erlauben; alternativ per `adb install -r release\band-und-bummel-android-<version>.apk`. Die App benötigt keine Play-Dienste.
 
+## Als App im Browser installieren (PWA, Desktop & Android)
+
+Band & Bummel lässt sich ohne App Store direkt über den Browser als App installieren. Der Link **https://band-und-bummel.pages.dev/?install=1** öffnet die Website und klappt automatisch den Dialog **"Als App installieren"** auf; derselbe Dialog ist im Startmenü und in der Fußzeile unter **"App installieren"** erreichbar.
+
+- **Windows, macOS, Linux (Chrome / Edge):** Installationssymbol in der Adressleiste oder Browser-Menü → **"App installieren"**. Danach startet Band & Bummel mit eigenem Icon im Startmenü bzw. in der App-Liste.
+- **Android (Chrome):** Browser-Menü → **"App installieren"** bzw. **"Zum Startbildschirm hinzufügen"**; alternativ die Android-APK von den Releases.
+- **iPhone / iPad (Safari):** **Teilen** → **"Zum Home-Bildschirm"** → **"Hinzufügen"**.
+
+Die GitHub-Pages-Projektseite (`index.html`) enthält ebenfalls einen Installationsbereich mit diesen Hinweisen und einem Button, der den Installationsdialog in Band & Bummel öffnet.
+
 ## Apple-Geräte (iPhone/iPad): PWA & native iOS-App
 
 Für Apple-Geräte stehen zwei Wege bereit (Details in [`ios/README.md`](ios/README.md)):

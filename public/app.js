@@ -2921,6 +2921,16 @@ function initInstallDialog() {
   });
 }
 
+function openInstallFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("install") !== "1" && window.location.hash !== "#install") return;
+  params.delete("install");
+  const query = params.toString();
+  const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}`;
+  window.history.replaceState(null, "", `${nextUrl}${window.location.hash === "#install" ? "" : window.location.hash}`);
+  document.querySelector("[data-open-install]")?.click();
+}
+
 function initSuggestDialog() {
   const dialog = document.getElementById("suggest-dialog");
   if (!dialog) return;
@@ -3315,6 +3325,7 @@ async function bootstrap() {
     bindEvents();
     initLegalDialog();
     initInstallDialog();
+    openInstallFromQuery();
     initSuggestDialog();
     initSidebarResizer();
     loadHighscores();
