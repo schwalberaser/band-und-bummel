@@ -1,8 +1,12 @@
 package de.bandundbummel.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -27,12 +31,25 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final String START_URL = "https://band-und-bummel.pages.dev/";
     private static final String HOST = "band-und-bummel.pages.dev";
     private static final String OFFLINE_URL = "file:///android_asset/offline.html";
     private static final int BRAND_BACKGROUND = Color.parseColor("#0b1119");
+    private static final String LATEST_RELEASE_API =
+        "https://api.github.com/repos/schwalberaser/band-und-bummel/releases/latest";
+    private static final String RELEASES_URL =
+        "https://github.com/schwalberaser/band-und-bummel/releases";
+    private static final String DOWNLOAD_URL_PREFIX =
+        "https://github.com/schwalberaser/band-und-bummel/releases/download/";
+    private static final String UPDATE_PREFS = "bandundbummel_updates";
+    private static final long UPDATE_CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000;
+    private static final long UPDATE_REMIND_INTERVAL_MS = 24L * 60 * 60 * 1000;
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -96,7 +113,7 @@ public class MainActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setUserAgentString(
             settings.getUserAgentString()
-                + (tvMode ? " BandUndBummelTV/1.0.3" : " BandUndBummelAndroid/1.0.3")
+                + (tvMode ? " BandUndBummelTV/1.0.4" : " BandUndBummelAndroid/1.0.4")
         );
         if (tvMode) {
             // Fernbedienung: WebView bekommt den Fokus und nimmt D-Pad-/OK-Tasten entgegen.
@@ -214,6 +231,205 @@ public class MainActivity extends Activity {
         } else {
             webView.loadUrl(START_URL);
         }
+
+        checkForUpdates();
+    }
+
+    private String currentVersionName() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.versionName == null ? "" : info.versionName;
+        } catch (Exception ignored) {
+            return "";
+        }
+    }
+
+    // Liefert die ersten drei Zahlen einer Version, z. B. "v1.0.4" -> {1, 0, 4}.
+    private static int[] parseVersion(String value) {
+        if (value == null) return null;
+        String cleaned = value.trim();
+        if (cleaned.startsWith("v") || cleaned.startsWith("V")) {
+            cleaned = cleaned.substring(1);
+        }
+        String[] parts = cleaned.split("[.\\-+]");
+        if (parts.length < 3) return null;
+        int[] numbers = new int[3];
+        for (int i = 0; i < 3; i++) {
+            if (!parts[i].matches("\\d{1,5}")) return null;
+            numbers[i] = Integer.parseInt(parts[i]);
+        }
+        return numbers;
+    }
+
+    private static int compareVersions(int[] left, int[] right) {
+        for (int i = 0; i < 3; i++) {
+            if (left[i] != right[i]) {
+                return left[i] < right[i] ? -1 : 1;
+            }
+        }
+        return 0;
+    }
+
+    private static String readStream(InputStream input) throws Exception {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] chunk = new byte[4096];
+        int read;
+        int total = 0;
+        while ((read = input.read(chunk)) != -1 && total < 256 * 1024) {
+            buffer.write(chunk, 0, read);
+            total += read;
+        }
+        input.close();
+        return buffer.toString("UTF-8");
+    }
+
+    // Prüft höchstens alle 6 Stunden die neueste GitHub-Release auf eine neuere APK.
+    private void checkForUpdates() {
+        final String currentVersion = currentVersionName();
+        final int[] currentParts = parseVersion(currentVersion);
+        if (currentParts == null) return;
+
+        final SharedPreferences prefs = getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (now - prefs.getLong("last_check", 0L) < UPDATE_CHECK_INTERVAL_MS) return;
+        final String dismissedVersion = prefs.getString("dismissed_version", "");
+        final long dismissedAt = prefs.getLong("dismissed_at", 0L);
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                HttpURLConnection connection = null;
+                try {
+                    URL url = new URL(LATEST_RELEASE_API);
+                    connection = (HttpURLConnection) url.openConnection();
+                    connection.setConnectTimeout(10000);
+                    connection.setReadTimeout(10000);
+                    connection.setRequestMethod("GET");
+                    connection.setRequestProperty("Accept", "application/vnd.github+json");
+                    connection.setRequestProperty("User-Agent", "BandUndBummelAndroid/" + currentVersion);
+                    int status = connection.getResponseCode();
+                    prefs.edit().putLong("last_check", System.currentTimeMillis()).apply();
+                    if (status != 200) return;
+
+                    String body = readStream(connection.getInputStream());
+                    JSONObject release = new JSONObject(body);
+                    String tag = release.optString("tag_name", "");
+                    int[] remoteParts = parseVersion(tag);
+                    if (remoteParts == null || compareVersions(remoteParts, currentParts) <= 0) return;
+
+                    String remoteVersion = tag.trim();
+                    if (remoteVersion.startsWith("v") || remoteVersion.startsWith("V")) {
+                        remoteVersion = remoteVersion.substring(1);
+                    }
+                    if (
+                        remoteVersion.equals(dismissedVersion)
+                            && System.currentTimeMillis() - dismissedAt < UPDATE_REMIND_INTERVAL_MS
+                    ) {
+                        return;
+                    }
+
+                    // Passende APK (Mobil oder TV) bevorzugen, sonst zur Release-Seite führen.
+                    String downloadUrl = RELEASES_URL;
+                    JSONArray assets = release.optJSONArray("assets");
+                    if (assets != null) {
+                        String expectedName =
+                            (tvMode ? "band-und-bummel-android-tv-" : "band-und-bummel-android-")
+                                + remoteVersion
+                                + ".apk";
+                        for (int i = 0; i < assets.length(); i++) {
+                            JSONObject asset = assets.optJSONObject(i);
+                            if (asset == null) continue;
+                            String name = asset.optString("name", "");
+                            String assetUrl = asset.optString("browser_download_url", "");
+                            if (
+                                name.equals(expectedName)
+                                    && assetUrl.startsWith(DOWNLOAD_URL_PREFIX)
+                            ) {
+                                downloadUrl = assetUrl;
+                                break;
+                            }
+                        }
+                    }
+
+                    final String targetUrl = downloadUrl;
+                    final String finalRemoteVersion = remoteVersion;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (isFinishing()) return;
+                            if (Build.VERSION.SDK_INT >= 17 && isDestroyed()) return;
+                            showUpdateDialog(finalRemoteVersion, currentVersion, targetUrl);
+                        }
+                    });
+                } catch (Exception ignored) {
+                    // Kein Netz oder API nicht erreichbar: still ignorieren.
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+            }
+        }).start();
+    }
+
+    private void showUpdateDialog(
+        final String remoteVersion,
+        String currentVersion,
+        final String downloadUrl
+    ) {
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle("Update verfügbar")
+            .setMessage(
+                "Version "
+                    + remoteVersion
+                    + " von Band & Bummel ist verfügbar. Installiert ist Version "
+                    + currentVersion
+                    + ".\n\nZum Aktualisieren die neue APK herunterladen und installieren."
+            )
+            .setPositiveButton(
+                "Herunterladen",
+                new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int which) {
+                        openExternal(Uri.parse(downloadUrl));
+                    }
+                }
+            )
+            .setNeutralButton(
+                "Alle Versionen",
+                new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int which) {
+                        openExternal(Uri.parse(RELEASES_URL));
+                    }
+                }
+            )
+            .setNegativeButton(
+                "Später",
+                new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int which) {
+                        getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE)
+                            .edit()
+                            .putString("dismissed_version", remoteVersion)
+                            .putLong("dismissed_at", System.currentTimeMillis())
+                            .apply();
+                    }
+                }
+            )
+            .create();
+        dialog.setOnShowListener(
+            new DialogInterface.OnShowListener() {
+                @Override
+                public void onShow(DialogInterface d) {
+                    if (d instanceof AlertDialog) {
+                        // Auf Android TV liegt der Fokus direkt auf "Herunterladen".
+                        ((AlertDialog) d)
+                            .getButton(AlertDialog.BUTTON_POSITIVE)
+                            .requestFocus();
+                    }
+                }
+            }
+        );
+        dialog.show();
     }
 
     private void showOfflinePage(WebView view) {

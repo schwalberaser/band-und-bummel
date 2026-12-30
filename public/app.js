@@ -3391,11 +3391,55 @@ window.addEventListener("appinstalled", () => {
   }
 });
 
+function showUpdateNotice() {
+  if (document.getElementById("update-notice")) return;
+  const notice = document.createElement("div");
+  notice.id = "update-notice";
+  notice.className = "update-notice";
+  notice.setAttribute("role", "status");
+  notice.setAttribute("aria-live", "polite");
+  const text = document.createElement("span");
+  text.textContent = "Neue Version verfügbar.";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "btn-reload-update";
+  button.className = "btn-primary update-notice-btn";
+  button.textContent = "Jetzt neu laden";
+  button.addEventListener("click", () => {
+    window.location.reload();
+  });
+  notice.append(text, button);
+  document.body.appendChild(notice);
+}
+
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {
-      // PWA-Offline-Cache ist optional; das Spiel funktioniert auch ohne Service Worker.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // Nur bei einem echten Update melden, nicht bei der ersten Installation.
+      if (hadController) showUpdateNotice();
     });
+    navigator.serviceWorker.register("/sw.js")
+      .then((registration) => {
+        registration.addEventListener("updatefound", () => {
+          const installing = registration.installing;
+          if (!installing) return;
+          installing.addEventListener("statechange", () => {
+            if (
+              installing.state === "installed" &&
+              navigator.serviceWorker.controller
+            ) {
+              showUpdateNotice();
+            }
+          });
+        });
+        window.setInterval(() => {
+          registration.update().catch(() => {});
+        }, 60 * 60 * 1000);
+      })
+      .catch(() => {
+        // PWA-Offline-Cache ist optional; das Spiel funktioniert auch ohne Service Worker.
+      });
   });
 }
 

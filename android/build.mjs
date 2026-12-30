@@ -38,11 +38,11 @@ function readKeyPassword() {
   return null;
 }
 
-const VERSION_NAME = process.env.ANDROID_VERSION_NAME || "1.0.3";
+const VERSION_NAME = process.env.ANDROID_VERSION_NAME || "1.0.4";
 if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(VERSION_NAME)) {
   fail(`Ungültiger ANDROID_VERSION_NAME: ${VERSION_NAME}`);
 }
-const VERSION_CODE = parseVersionCode(process.env.ANDROID_VERSION_CODE || "10003");
+const VERSION_CODE = parseVersionCode(process.env.ANDROID_VERSION_CODE || "10004");
 const VARIANT = String(process.env.ANDROID_VARIANT || "mobile").toLowerCase();
 if (VARIANT !== "mobile" && VARIANT !== "tv") {
   fail(`Unbekannte ANDROID_VARIANT: ${VARIANT} (erlaubt: mobile, tv)`);

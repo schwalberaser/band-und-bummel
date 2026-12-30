@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.27 - Dezember 2026
+
+- **Update-Benachrichtigung in der Android-App:** Mobil- und TV-App prüfen beim Start (höchstens alle 6 Stunden) die neueste GitHub-Release. Ist eine neuere Version verfügbar, öffnet sich ein Dialog mit „Herunterladen“ (lädt automatisch die passende Mobil- oder TV-APK), „Alle Versionen“ und „Später“ (Erinnerung nach 24 Stunden). Auf Android TV liegt der Fokus direkt auf „Herunterladen“. Version 1.0.4 (Code 10004).
+- **Update-Hinweis für die PWA:** Meldet der Service Worker eine neue Version, erscheint ein kleiner Hinweis „Neue Version verfügbar“ mit „Jetzt neu laden“. Asset-Version 20261238.
+
 ## 1.0.26 - Dezember 2026
 
 - **Mobile Fußzeile kompakt:** Auf schmalen Bildschirmen (bis 720 px) ist die Fußzeile mit den Verlinkungen jetzt eine flache, horizontal scrollbare Zeile statt eines mehrzeiligen Blocks. Dadurch bleibt deutlich mehr Höhe für Karte und Spielbereich; alle Links (Quellen, Rechtliches, App installieren, Vorschlag, GitHub, Feedback-Hub, Updates/APK, QR-Aufkleber) bleiben erreichbar. Kein APK-Update nötig, die mobile App lädt die Website.

@@ -115,6 +115,27 @@ test("Android-TV-Variante: Manifest, Banner, D-Pad-Navigation und Build-Variante
   assert.match(readRepo("package.json"), /tv-banner:generate/);
 });
 
+test("Update-Benachrichtigung: Android-Release-Prüfung und PWA-Hinweis", () => {
+  const activity = readRepo("android/src/de/bandundbummel/app/MainActivity.java");
+  assert.match(activity, /releases\/latest/);
+  assert.match(activity, /checkForUpdates\(\);/);
+  assert.match(activity, /Update verfügbar/);
+  assert.match(activity, /Herunterladen/);
+  assert.match(activity, /Alle Versionen/);
+  assert.match(activity, /dismissed_version/);
+  assert.match(activity, /band-und-bummel-android-tv-/);
+  assert.match(activity, /HttpURLConnection/);
+  assert.match(activity, /AlertDialog\.BUTTON_POSITIVE/);
+  const app = readRepo("public/app.js");
+  assert.match(app, /function showUpdateNotice/);
+  assert.match(app, /controllerchange/);
+  assert.match(app, /updatefound/);
+  assert.match(app, /Neue Version verfügbar/);
+  assert.match(app, /btn-reload-update/);
+  const css = readRepo("public/styles.css");
+  assert.match(css, /\.update-notice\s*\{/);
+});
+
 test("PWA-Asset-Version in index.html und sw.js bleibt synchron", () => {
   const html = readRepo("public/index.html");
   const sw = readRepo("public/sw.js");
