@@ -148,6 +148,13 @@ test("Browser-Installation ist auf Landingpage, README und im Spiel verlinkt", (
   assert.match(readRepo("public/index.html"), /<h3>Firefox<\/h3>/);
   assert.match(landing, /<strong>Firefox:<\/strong>/);
   assert.match(readme, /\*\*Firefox:\*\*/);
+  // Safari/Apple: macOS "Zum Dock hinzufügen" und iOS "Zum Home-Bildschirm".
+  assert.match(readRepo("public/index.html"), /<h3>Mac \(Safari\)<\/h3>/);
+  assert.match(readRepo("public/index.html"), /Zum Dock hinzufügen/);
+  assert.match(landing, /Mac \(Safari 17 \/ macOS Sonoma oder neuer\)/);
+  assert.match(readme, /\*\*Mac \(Safari 17 \/ macOS Sonoma oder neuer\):\*\*/);
+  assert.match(app, /\/Macintosh\//);
+  assert.match(app, /Zum Dock hinzufügen/);
 });
 
 test("Kartenleiste enthält keine Datenbestand-Umschaltung mehr", () => {

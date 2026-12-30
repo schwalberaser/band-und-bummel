@@ -2874,6 +2874,14 @@ function initInstallDialog() {
       setMessage(
         "In Firefox gibt es keinen Ein-Klick-Installationsbutton: Windows → „Tab an Taskleiste anheften“ in der Adressleiste, Android → Menü „Installieren“, macOS/Linux → Chrome/Edge oder Lesezeichen nutzen."
       );
+    } else if (
+      /Macintosh/.test(navigator.userAgent) &&
+      /Safari\//.test(navigator.userAgent) &&
+      !/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent)
+    ) {
+      setMessage(
+        "Auf dem Mac: In Safari ab macOS Sonoma über „Datei“ → „Zum Dock hinzufügen“ installieren; auf iPhone/iPad über „Teilen“ → „Zum Home-Bildschirm“ → „Hinzufügen“."
+      );
     } else {
       setMessage("Wähle die passende Anleitung für dein Gerät.");
     }
