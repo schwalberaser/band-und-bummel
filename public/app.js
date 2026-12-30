@@ -2334,6 +2334,7 @@ function initMap() {
 
   state.routeLayer = L.layerGroup().addTo(state.map);
   state.markersLayer = L.layerGroup().addTo(state.map);
+  exposeMapActions();
 }
 
 function fitMapToCity() {
@@ -2375,6 +2376,20 @@ function focusMapOnHouse(house) {
   state.map.setView([house.lat, house.lng], Math.max(state.map.getZoom(), 15), {
     animate: true,
   });
+}
+
+// Fernbedienungs-/TV-Steuerung: wird vom Android-TV-Wrapper (android/assets/tv-nav.js) genutzt.
+function exposeMapActions() {
+  const panStep = 140;
+  window.__bbMapActions = {
+    zoomIn: () => state.map?.zoomIn(),
+    zoomOut: () => state.map?.zoomOut(),
+    panUp: () => state.map?.panBy([0, -panStep], { animate: true }),
+    panDown: () => state.map?.panBy([0, panStep], { animate: true }),
+    panLeft: () => state.map?.panBy([-panStep, 0], { animate: true }),
+    panRight: () => state.map?.panBy([panStep, 0], { animate: true }),
+    fit: () => fitMapToHouses(),
+  };
 }
 
 function renderSvgFallback() {

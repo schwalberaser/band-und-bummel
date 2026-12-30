@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setUserAgentString(
             settings.getUserAgentString()
-                + (tvMode ? " BandUndBummelTV/1.0.2" : " BandUndBummelAndroid/1.0.2")
+                + (tvMode ? " BandUndBummelTV/1.0.3" : " BandUndBummelAndroid/1.0.3")
         );
         if (tvMode) {
             // Fernbedienung: WebView bekommt den Fokus und nimmt D-Pad-/OK-Tasten entgegen.

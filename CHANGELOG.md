@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.25 - Dezember 2026
+
+- **Android-TV-Kartensteuerung:** Die TV-Variante zeigt jetzt ein großes, per D-Pad bedienbares Kartenfeld mit „−“ (verkleinern), „+“ (vergrößern), vier Verschiebe-Pfeilen und „⤢“ (Ausschnitt an alle Häuser anpassen). Die kleinen Leaflet-Zoomknöpfe werden auf TV ausgeblendet; zusätzlich reagieren `+`/`-`/`0` und Bild auf/ab. Nach „Karte öffnen“ liegt der Fokus direkt auf „Karte verkleinern“. Version 1.0.3 (Code 10003).
+
 ## 1.0.24 - Dezember 2026
 
 - **Android-TV-Variante:** Zusätzliche TV-optimierte APK `band-und-bummel-android-tv-<version>.apk` mit Leanback-Launcher, TV-Banner (160×90 bis 480×270 px, aus dem Logo generiert), Landscape-Vollbild, Fokus auf dem WebView und eingebetteter D-Pad-/OK-Steuerung für Fernbedienungen (`android/assets/tv-nav.js`). Der Android-Workflow baut und veröffentlicht Mobil- und TV-APK; Versionsstand 1.0.2 (Code 10002).

@@ -87,6 +87,21 @@ test("Android-TV-Variante: Manifest, Banner, D-Pad-Navigation und Build-Variante
   assert.match(nav, /DPAD|code === 23|code === 20/);
   assert.match(nav, /bb-tv-focus/);
   assert.match(nav, /btn-enter-map/);
+  // TV-Kartensteuerung: große Zoom-/Pan-/Fit-Buttons und Tastenkürzel.
+  assert.match(nav, /bb-tv-map-controls/);
+  assert.match(nav, /bb-tv-map-out/);
+  assert.match(nav, /Karte verkleinern/);
+  assert.match(nav, /runMapAction\("zoomOut"\)/);
+  assert.match(nav, /action: "panUp"/);
+  assert.match(nav, /action: "fit"/);
+  assert.match(nav, /PageDown/);
+  assert.match(nav, /leaflet-control-zoom/);
+  const app = readRepo("public/app.js");
+  assert.match(app, /window\.__bbMapActions\s*=/);
+  assert.match(app, /zoomOut:\s*\(\)\s*=>\s*state\.map\?\.zoomOut\(\)/);
+  assert.match(app, /panBy\(\[-panStep, 0\]/);
+  assert.match(app, /fit:\s*\(\)\s*=>\s*fitMapToHouses\(\)/);
+  assert.match(app, /exposeMapActions\(\);/);
   for (const density of ["mdpi", "hdpi", "xhdpi", "xxhdpi"]) {
     const banner = new URL(
       `../../android/res/drawable-${density}/tv_banner.png`,
