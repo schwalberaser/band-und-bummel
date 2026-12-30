@@ -119,3 +119,11 @@ test("öffentliche Seite enthält keine internen Betriebs- oder Platzhalterhinwe
     assert.doesNotMatch(content, /\[Vor- und Nachname\]|\[Anschrift\]|\[E-Mail-Adresse\]/, `${file}: Platzhalter gefunden`);
   }
 });
+
+test("Städteliste in der Auswahl wird alphabetisch sortiert", () => {
+  const app = readRepo("public/app.js");
+  const fn = app.match(/function populateCitySelectors\(\) \{[\s\S]*?\n\}/);
+  assert.ok(fn, "populateCitySelectors fehlt");
+  assert.match(fn[0], /\[\.\.\.\(state\.cityRegistry\?\.cities \?\? \[\]\)\]\.sort/);
+  assert.match(fn[0], /localeCompare\(b\.name, "de"\)/);
+});

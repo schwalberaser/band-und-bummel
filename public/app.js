@@ -2955,7 +2955,9 @@ function initSuggestDialog() {
   const cityList = document.getElementById("suggest-city-list");
 
   if (cityList && !cityList.children.length) {
-    const names = (state.cityRegistry?.cities ?? []).map((city) => city.name);
+    const names = (state.cityRegistry?.cities ?? [])
+      .map((city) => city.name)
+      .sort((a, b) => a.localeCompare(b, "de"));
     if (names.length === 0) names.push("Göttingen");
     cityList.innerHTML = names
       .map((name) => `<option value="${escapeHtml(name)}"></option>`)
@@ -3048,7 +3050,10 @@ function initSuggestDialog() {
 }
 
 function populateCitySelectors() {
-  const cities = state.cityRegistry?.cities ?? [];
+  // Städte in der Auswahl alphabetisch sortieren (deutsche Sortierung, z. B. Ö/Ü korrekt).
+  const cities = [...(state.cityRegistry?.cities ?? [])].sort((a, b) =>
+    a.name.localeCompare(b.name, "de")
+  );
   for (const selectId of ["city-select", "start-city-select"]) {
     const select = document.getElementById(selectId);
     if (!select) continue;

@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.17 - Dezember 2026
+
+- **Städte alphabetisch:** Die Stadtauswahl in der Kartenansicht und im Startmenü (sowie die Vorschlagsliste) sortiert die Städte jetzt deutsch-alphabetisch nach Namen, statt in der Reihenfolge der Registry-Datei.
+- **Cache-Version:** Asset-Version auf `20261231` aktualisiert, damit die Änderung sofort geladen wird.
+
 ## 1.0.16 - Dezember 2026
 
 - **QR-Aufkleber zum Ausdrucken:** Neue Druckvorlage `/qr-sticker.html` mit 8 Aufklebern (2 × 4, je 90 × 60 mm) auf A4, Druckbutton und Download des QR-Codes als SVG/PNG. Der QR-Code führt zur Spielseite `https://band-und-bummel.pages.dev/`, trägt das Band-&-Bummel-Logo in der Mitte (Fehlerkorrekturstufe H) und wird lokal per `npm run qr:generate` erzeugt (`public/qr/`); kein externer Dienst.
