@@ -53,6 +53,7 @@ test("index.html: Meta-Angaben, Favicon, Manifest und robots.txt", () => {
   assert.match(html, /src="\/tw-designs-logo\.png"/);
   assert.match(html, /alt="Logo von TW-Designs"/);
   assert.ok(fs.existsSync(new URL("../../public/tw-designs-logo.png", import.meta.url)));
+  assert.match(html, /legal-operator-credit[\s\S]*?legal-operator-intro[\s\S]*?kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt[\s\S]*?legal-operator-greeting/);
   assert.ok(fs.existsSync(new URL("../../public/robots.txt", import.meta.url)));
 });
 
