@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. 
 
 ## 1.0.31 - Dezember 2026
 
-- **GitHub-Feedback-Hub auf Deutsch:** Die leere Issue-Vorlage („Blank issue“) ist deaktiviert, sodass im Issue-Formular nur noch die deutschen Vorlagen erscheinen. Die Sicherheitsanleitung liegt jetzt als `SICHERHEIT.md` bei (statt `SECURITY.md`), damit GitHub nicht mehr den englischen Link „View security reporting instructions“ einblendet; die vertrauliche Meldung ist weiterhin über den deutschen Kontaktlink „Sicherheitslücke vertraulich melden“ erreichbar. Auch die Diskussionskategorien tragen deutsche Namen (Allgemein, Ideen, Fragen & Antworten, Umfragen, Zeigen & Teilen, Ankündigungen).
+- **GitHub-Feedback-Hub auf Deutsch:** Die leere Issue-Vorlage („Blank issue“) ist deaktiviert und damit nur noch für Mitwirkende mit Schreibrechten sichtbar; alle anderen sehen im Issue-Formular ausschließlich die deutschen Vorlagen. Die Sicherheitsanleitung liegt jetzt als `SICHERHEIT.md` bei (statt `SECURITY.md`), damit GitHub nicht mehr den englischen Link „View security reporting instructions“ einblendet; die vertrauliche Meldung ist weiterhin über den deutschen Kontaktlink „Sicherheitslücke vertraulich melden“ erreichbar. Auch die Diskussionskategorien tragen deutsche Namen (Allgemein, Ideen, Fragen & Antworten, Umfragen, Zeigen & Teilen, Ankündigungen).
 
 ## 1.0.30 - Dezember 2026
 

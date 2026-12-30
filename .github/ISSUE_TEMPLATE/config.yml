@@ -1,3 +1,5 @@
+# false = "Blank issue" erscheint nur für Mitwirkende mit Schreibrechten (Write/Maintain/Admin),
+# alle anderen sehen ausschließlich die deutschen Vorlagen.
 blank_issues_enabled: false
 contact_links:
   - name: Feedback-Hub – Diskussionen & Austausch
