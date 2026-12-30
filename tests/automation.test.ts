@@ -142,6 +142,9 @@ test("Querformat-Ansicht für Smartphones: Karte und Spielecke nebeneinander", (
   assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(280px, 38%\)/);
   assert.match(css, /\.workspace\.mobile-map-collapsed \.map-pane[\s\S]*?visibility: visible/);
   assert.match(css, /\.mobile-map-toggle,\s*\n\s*\.pane-resizer \{\s*\n\s*display: none;/);
+  // Status-Pills (Besuche, Ruf, Konto) werden im Querformat nicht gestaucht/abgeschnitten.
+  assert.match(css, /\.topbar-meta \{\s*\n\s*flex: 0 0 auto;[\s\S]*?overflow: visible;/);
+  assert.match(css, /@media \(orientation: landscape\) and \(max-height: 540px\) and \(max-width: 860px\)/);
   const app = readRepo("public/app.js");
   assert.match(app, /matchMedia\("\(max-width: 920px\) and \(orientation: portrait\)"\)/);
   assert.ok(

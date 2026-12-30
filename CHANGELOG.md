@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.29 - Dezember 2026
+
+- **Querformat-Kopfzeile:** Besuche, Ruf und Kontoart werden in der kompakten Queransicht nicht mehr abgeschnitten. Die Status-Pills behalten immer ihre volle Breite; stattdessen wird bei Platzmangel die Steuerleiste (Stadt/Startmenü/Links) horizontal scrollbar. Auf schmalen Querformat-Displays (bis 860 px Breite) bleibt nur das Logo statt des Schriftzugs. Asset-Version 20261241.
+
 ## 1.0.28 - Dezember 2026
 
 - **Optimierte Querformat-Ansicht für Smartphones:** Auf der mobilen Website und in der App liegen Karte und Spielecke im Querformat jetzt nebeneinander (Karte links, Tabs/Spielbereich rechts) statt untereinander. Die Kopfzeile wird einzeilig und kompakt, Untertitel sowie Spieler-Pills werden ausgeblendet, die Fußzeile bleibt eine flache wischbare Zeile, der Unterstützen-Button rückt kompakt über die Fußzeile. Gilt für Website und Android-App ohne APK-Update (Asset-Version 20261240).

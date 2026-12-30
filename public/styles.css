@@ -2939,7 +2939,7 @@ body.pane-resizing .map-pane {
 
   .topbar-controls {
     width: auto;
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
     margin-left: auto;
     gap: 4px;
@@ -2977,17 +2977,18 @@ body.pane-resizing .map-pane {
   }
 
   .topbar-meta {
-    flex: 0 1 auto;
-    min-width: 0;
-    flex-basis: auto;
+    flex: 0 0 auto;
     flex-wrap: nowrap;
     justify-content: flex-end;
     padding-top: 0;
     border-top: 0;
     gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
+  }
+
+  .topbar-meta .stat-pill,
+  .topbar-meta .account-pill {
+    white-space: nowrap;
   }
 
   .topbar-meta > * {
@@ -3167,7 +3168,7 @@ body.pane-resizing .map-pane {
   }
 }
 
-@media (orientation: landscape) and (max-height: 540px) and (max-width: 700px) {
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 860px) {
   .brand h1 {
     display: none;
   }
