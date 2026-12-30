@@ -1,0 +1,249 @@
+/* public/qr-sticker.css
+   Druckvorlage für QR-Aufkleber (A4, 8 Aufkleber: 2 × 4, je 90 × 60 mm). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #eef0f3;
+  color: #0f1620;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sticker-toolbar {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 18px 16px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.sticker-toolbar h1 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.sticker-toolbar p {
+  margin: 0;
+  max-width: 120mm;
+  color: #475467;
+  font-size: 0.9rem;
+}
+
+.sticker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sticker-actions a,
+.sticker-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #cfd4dc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f1620;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sticker-actions button {
+  border-color: #0f1620;
+  background: #0f1620;
+  color: #ffffff;
+}
+
+.sticker-actions .emoji {
+  display: inline-block;
+  margin-right: 0.35em;
+  font-size: 0.95em;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.sticker-actions a:hover,
+.sticker-actions button:hover {
+  filter: brightness(0.95);
+}
+
+.sticker-actions a:focus-visible,
+.sticker-actions button:focus-visible {
+  outline: 2px solid #b07a2a;
+  outline-offset: 2px;
+}
+
+.sticker-hint {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 8px 16px 20px;
+  color: #475467;
+  font-size: 0.8rem;
+}
+
+.sticker-sheet {
+  width: 186mm;
+  margin: 8px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 90mm);
+  grid-auto-rows: 60mm;
+  gap: 4mm 6mm;
+  padding: 0;
+  background: transparent;
+}
+
+.sticker {
+  width: 90mm;
+  height: 60mm;
+  padding: 4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+  background: #ffffff;
+  border: 0.35mm dashed #98a2b3;
+  border-radius: 3mm;
+  overflow: hidden;
+}
+
+.sticker-brand {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  min-height: 0;
+}
+
+.sticker-logo {
+  width: 9mm;
+  height: 9mm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sticker-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sticker-title {
+  font-size: 4.4mm;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #0f1620;
+}
+
+.sticker-subtitle {
+  font-size: 2.5mm;
+  color: #7a5a24;
+  line-height: 1.2;
+}
+
+.sticker-body {
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+  flex: 1;
+  min-height: 0;
+}
+
+.sticker-qr {
+  width: 36mm;
+  height: 36mm;
+  flex-shrink: 0;
+  padding: 1mm;
+  background: #ffffff;
+  border: 0.3mm solid #d0d5dd;
+  border-radius: 1.5mm;
+}
+
+.sticker-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sticker-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  min-width: 0;
+}
+
+.sticker-copy p {
+  margin: 0;
+}
+
+.sticker-cta {
+  font-size: 4.2mm;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0f1620;
+}
+
+.sticker-url {
+  font-size: 2.6mm;
+  color: #344054;
+  overflow-wrap: anywhere;
+}
+
+.sticker-note {
+  font-size: 2.4mm;
+  color: #667085;
+}
+
+@media (max-width: 760px) {
+  .sticker-sheet {
+    width: 186mm;
+    transform-origin: top left;
+    transform: scale(0.5);
+    margin-bottom: -130mm;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .sticker-toolbar,
+  .sticker-hint {
+    display: none !important;
+  }
+
+  .sticker-sheet {
+    width: 186mm;
+    margin: 0;
+    transform: none;
+    gap: 4mm 6mm;
+  }
+
+  .sticker {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

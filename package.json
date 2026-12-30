@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "qr:generate": "node scripts/generate-qr.mjs",
     "test": "npm run build && node --test \"dist/tests/**/*.test.js\"",
     "start": "npm run build && node scripts/serve.mjs",
     "build:site": "npm run build && node scripts/build-site.mjs",
@@ -16,8 +17,11 @@
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
   },
   "devDependencies": {
-    "typescript": "^5.6.0",
     "@types/node": "^22.0.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.6.0",
     "wrangler": "^4.0.0"
   }
 }
