@@ -46,5 +46,5 @@ body:
     attributes:
       label: Bestätigung
       options:
-        - label: Es handelt sich nicht um einen vertraulichen Sicherheitsbericht (dafür siehe SECURITY.md).
+        - label: Es handelt sich nicht um einen vertraulichen Sicherheitsbericht (dafür siehe SICHERHEIT.md).
           required: true

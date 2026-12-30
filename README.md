@@ -17,7 +17,7 @@
 | **Fehler, Ideen & Datenhinweise** | [Issues → Neue Meldung](../../issues/new/choose) |
 | **Updates, Android-APK & iOS** | [Releases](../../releases) · [CHANGELOG](CHANGELOG.md) · [iOS/Apple-Anleitung](ios/README.md) |
 | **Mitwirken / Entwickeln** | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| **Sicherheitslücke melden** | [SECURITY.md](SECURITY.md) |
+| **Sicherheitslücke melden** | [SICHERHEIT.md](SICHERHEIT.md) · [vertraulich auf GitHub melden](https://github.com/schwalberaser/band-und-bummel/security/advisories/new) |
 
 **Kurzbeschreibung:** Band & Bummel ist ein kostenloses, nicht-kommerzielles Lern- und Demonstrationsprojekt: eine kartenbasierte Spielrunde durch Studentenstädte mit Etikette-Entscheidungen, Glossar, Bummelbuch und Highscores – als Website, installierbare PWA (u. a. iPhone/iPad), Android-App und native iOS-App-Quelle. Online-Konten sind optional; ohne Anmeldung bleibt alles lokal im Browser. Namen, Adressen, Farben und Wappen realer Verbindungen werden nicht erfunden, sondern nur mit belastbarer öffentlicher Quelle übernommen.
 

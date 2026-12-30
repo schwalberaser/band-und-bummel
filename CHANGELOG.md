@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.31 - Dezember 2026
+
+- **GitHub-Feedback-Hub auf Deutsch:** Die leere Issue-Vorlage („Blank issue“) ist deaktiviert, sodass im Issue-Formular nur noch die deutschen Vorlagen erscheinen. Die Sicherheitsanleitung liegt jetzt als `SICHERHEIT.md` bei (statt `SECURITY.md`), damit GitHub nicht mehr den englischen Link „View security reporting instructions“ einblendet; die vertrauliche Meldung ist weiterhin über den deutschen Kontaktlink „Sicherheitslücke vertraulich melden“ erreichbar. Auch die Diskussionskategorien tragen deutsche Namen (Allgemein, Ideen, Fragen & Antworten, Umfragen, Zeigen & Teilen, Ankündigungen).
+
 ## 1.0.30 - Dezember 2026
 
 - **Karte im Querformat ausblendbar:** In der optimierten Querformat-Ansicht (mobile Website und App) erscheint jetzt ebenfalls der Button „Karte ausblenden“ / „Karte einblenden“. Beim Ausblenden nutzt die Spielecke mit Tabs die volle Breite; beim Einblenden stehen Karte und Spielecke wieder nebeneinander. Tab-Wechsel lassen die Karte im Querformat bewusst offen. Asset-Version 20261242.

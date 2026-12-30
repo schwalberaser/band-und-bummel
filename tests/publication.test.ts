@@ -115,6 +115,31 @@ test("Vorschlagsfunktion für nicht vertretene Häuser und Bünde ist eingebunde
   );
 });
 
+test("Feedback-Hub: Issue-Auswahl durchgehend deutsch, ohne englische GitHub-Zusatzlinks", () => {
+  const config = fs.readFileSync(
+    new URL("../../.github/ISSUE_TEMPLATE/config.yml", import.meta.url),
+    "utf8"
+  );
+  assert.match(config, /^blank_issues_enabled: false\s*$/m);
+  assert.match(config, /Sicherheitslücke vertraulich melden/);
+  // SECURITY.md würde GitHubs englischen Link "View security reporting instructions" einblenden.
+  assert.ok(fs.existsSync(new URL("../../SICHERHEIT.md", import.meta.url)));
+  assert.ok(
+    !fs.existsSync(new URL("../../SECURITY.md", import.meta.url)),
+    "SECURITY.md bitte nicht anlegen – sonst erscheint der englische GitHub-Hinweis."
+  );
+  const dir = new URL("../../.github/ISSUE_TEMPLATE/", import.meta.url);
+  const templates = fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".yml") && file !== "config.yml");
+  assert.ok(templates.length >= 5, "Alle deutschen Issue-Vorlagen müssen vorhanden sein");
+  for (const file of templates) {
+    const content = fs.readFileSync(new URL(file, dir), "utf8");
+    assert.match(content, /^name: [A-ZÄÖÜ]/m, `${file} braucht einen deutschen Namen`);
+    assert.doesNotMatch(content, /SECURITY\.md/, `${file} darf nicht auf SECURITY.md verweisen`);
+  }
+});
+
 test("Apple-Geräte: PWA-Manifest, Service Worker und iOS-Projekt sind vorhanden", () => {
   const html = readPublic("index.html");
   assert.match(html, /name="apple-mobile-web-app-capable" content="yes"/);
