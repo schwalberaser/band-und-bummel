@@ -1,4 +1,8 @@
-# Band & Bummel – Tradition, Route & Comment
+<p align="center">
+  <img src="public/logo.png" alt="Logo von Band &amp; Bummel" width="160" />
+</p>
+
+# Band & Bummel - Tradition, Route & Comment
 
 ## Projekt-Hub
 

@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.20 - Dezember 2026
+
+- **README:** Das Band-&-Bummel-Logo wird auch auf der Repository-Startseite (GitHub-Repo) zentriert über der Überschrift angezeigt.
+
 ## 1.0.19 - Dezember 2026
 
 - **GitHub-Pages-Landingpage:** Bindet das Band-&-Bummel-Logo (`logo.png`) zentriert über dem Titel sowie das Favicon ein; der Pages-Workflow kopiert beide Dateien mit in `_site/`.

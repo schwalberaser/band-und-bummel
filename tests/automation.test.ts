@@ -120,7 +120,9 @@ test("öffentliche Seite enthält keine internen Betriebs- oder Platzhalterhinwe
   }
 });
 
-test("GitHub-Pages-Landingpage bindet Logo und Favicon ein", () => {
+test("GitHub-Pages-Landingpage und README binden das Logo ein", () => {
+  const readme = readRepo("README.md");
+  assert.match(readme, /<img src="public\/logo\.png" alt="Logo von Band &amp; Bummel"/);
   const html = readRepo("index.html");
   assert.match(html, /<img class="logo" src="logo\.png" alt="Logo von Band &amp; Bummel"/);
   assert.match(html, /rel="icon"[^>]*href="favicon-32\.png"/);
