@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.26 - Dezember 2026
+
+- **Mobile Fußzeile kompakt:** Auf schmalen Bildschirmen (bis 720 px) ist die Fußzeile mit den Verlinkungen jetzt eine flache, horizontal scrollbare Zeile statt eines mehrzeiligen Blocks. Dadurch bleibt deutlich mehr Höhe für Karte und Spielbereich; alle Links (Quellen, Rechtliches, App installieren, Vorschlag, GitHub, Feedback-Hub, Updates/APK, QR-Aufkleber) bleiben erreichbar. Kein APK-Update nötig, die mobile App lädt die Website.
+
 ## 1.0.25 - Dezember 2026
 
 - **Android-TV-Kartensteuerung:** Die TV-Variante zeigt jetzt ein großes, per D-Pad bedienbares Kartenfeld mit „−“ (verkleinern), „+“ (vergrößern), vier Verschiebe-Pfeilen und „⤢“ (Ausschnitt an alle Häuser anpassen). Die kleinen Leaflet-Zoomknöpfe werden auf TV ausgeblendet; zusätzlich reagieren `+`/`-`/`0` und Bild auf/ab. Nach „Karte öffnen“ liegt der Fokus direkt auf „Karte verkleinern“. Version 1.0.3 (Code 10003).

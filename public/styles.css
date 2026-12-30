@@ -2834,8 +2834,40 @@ body.pane-resizing .map-pane {
 }
 
 @media (max-width: 720px) {
+  /* Mobil: Fußzeile bleibt eine flache, horizontal scrollbare Zeile statt vieler Zeilen. */
   .site-footer {
-    padding-right: 84px;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 88px max(4px, env(safe-area-inset-bottom)) 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-footer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-footer > span {
+    flex: 0 0 auto;
+    order: 2;
+    white-space: nowrap;
+  }
+
+  .site-footer nav {
+    flex: 0 0 auto;
+    order: 1;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .site-footer .footer-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 28px;
+    padding: 2px 0;
   }
 
   .start-menu {
