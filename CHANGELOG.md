@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. 
 
 ## 1.0.16 - Dezember 2026
 
-- **QR-Aufkleber zum Ausdrucken:** Neue Druckvorlage `/qr-sticker.html` mit 8 Aufklebern (2 × 4, je 90 × 60 mm) auf A4, Druckbutton und Download des QR-Codes als SVG/PNG. Der QR-Code führt zur Spielseite `https://band-und-bummel.pages.dev/` und wird lokal per `npm run qr:generate` erzeugt (`public/qr/`); kein externer Dienst.
+- **QR-Aufkleber zum Ausdrucken:** Neue Druckvorlage `/qr-sticker.html` mit 8 Aufklebern (2 × 4, je 90 × 60 mm) auf A4, Druckbutton und Download des QR-Codes als SVG/PNG. Der QR-Code führt zur Spielseite `https://band-und-bummel.pages.dev/`, trägt das Band-&-Bummel-Logo in der Mitte (Fehlerkorrekturstufe H) und wird lokal per `npm run qr:generate` erzeugt (`public/qr/`); kein externer Dienst.
 - **Verlinkung:** Die Fußzeile der Spielseite verlinkt den Aufkleber-Bogen mit Emoji-Icon („QR-Aufkleber“).
 - **Tests erweitert:** 47 Tests prüfen zusätzlich das Dekodieren des QR-Codes (Ziel-URL), den Aufbau der Druckvorlage und die Verlinkung.
 

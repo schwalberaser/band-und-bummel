@@ -35,6 +35,22 @@ test("QR-Code (PNG) ist lesbar und führt zur Spielseite", () => {
   const svg = readPublic("qr/band-und-bummel-qr.svg").toString("utf8");
   assert.match(svg, /<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
   assert.ok(svg.length > 200, "SVG wirkt unvollständig");
+  // Logo ist als eingebettetes PNG in der Mitte hinterlegt (kein externer Abruf).
+  assert.match(svg, /<image[^>]*href="data:image\/png;base64,/);
+
+  // Auch das PNG trägt das farbige Logo in der Mitte (nicht nur Schwarz/Weiß).
+  const center = (png.width >> 1);
+  let colored = 0;
+  for (let y = center - 60; y <= center + 60; y += 1) {
+    for (let x = center - 60; x <= center + 60; x += 1) {
+      const i = (png.width * y + x) << 2;
+      const r = png.data[i];
+      const g = png.data[i + 1];
+      const b = png.data[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) > 30) colored += 1;
+    }
+  }
+  assert.ok(colored > 500, "Logo in der Mitte des QR-Codes fehlt");
 });
 
 test("Druckvorlage: 8 Aufkleber, Druckbutton, Downloads und kein externes Skript", () => {
