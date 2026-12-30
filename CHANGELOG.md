@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.33 - Dezember 2026
+
+- **Impressum:** Das TW-Designs-Logo steht jetzt beim Vermerk „Grafik & Gestaltung: TW-Studios & TW-Designs“ im Impressum. Asset-Version 20261244.
+
 ## 1.0.32 - Dezember 2026
 
 - **Impressum:** Unter „Verantwortlich für dieses Angebot“ ist jetzt der Vermerk „Grafik & Gestaltung: TW-Studios & TW-Designs“ eingetragen. Asset-Version 20261243.

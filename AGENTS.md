@@ -43,7 +43,7 @@ Bei lokalem Deploy über PowerShell kann Wrangler trotz Erfolgsmeldung einen Exi
 - **Strikte Datentrennung:** `CityConfig`, `VerifiedHouse[]` und `HouseGameplayOverlay[]` (`data/gameplay/`) bleiben getrennt.
 - **Online-Konto minimal:** Bierspitz, Passwort (nur Hash), optional Bund, Highscores. Das Bummelbuch bleibt lokal, der Gastmodus funktioniert ohne Konto. Keine E-Mail, keine Verifizierung, kein Passwort-Reset.
 - **Website statisch:** Keine externen Skript-CDNs; Leaflet liegt lokal unter `public/vendor/leaflet/`.
-- **Impressum:** Grußtext, Concordia-Spruch inklusive absichtlichem Zusatz „1:50“, Original-TVC-Zirkel und Vermerk „Grafik & Gestaltung: TW-Studios & TW-Designs“. Keine formalen Kontaktdaten erfinden.
+- **Impressum:** Grußtext, Concordia-Spruch inklusive absichtlichem Zusatz „1:50“, Original-TVC-Zirkel und Vermerk „Grafik & Gestaltung: TW-Studios & TW-Designs“ samt TW-Designs-Logo (`public/tw-designs-logo.png`). Keine formalen Kontaktdaten erfinden.
 - **Unterstützen:** Nur der schwebende goldene Herz-Button unten rechts (`#support-fab`) verlinkt auf GoFundMe. Keine Textlinks zum Spenden; Spenden sind freiwillig und ohne Gegenleistung.
 - **Link-Icons:** Verlinkungen außer „Unterstützen“ erhalten ein kleines Emoji-Icon mit `aria-hidden="true"`.
 - **Header-Logo:** Ein Klick auf das Logo oben links öffnet das Startmenü, ohne die Seite neu zu laden.

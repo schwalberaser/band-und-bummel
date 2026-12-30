@@ -2453,6 +2453,21 @@ body.pane-resizing .map-pane {
   margin-top: 4px;
 }
 
+.legal-dialog-body .legal-operator-credit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tw-designs-logo {
+  flex: none;
+  display: block;
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
 .legal-dialog-body .legal-operator-text {
   flex: 1;
   min-width: 0;
