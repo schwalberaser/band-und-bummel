@@ -226,6 +226,7 @@ Band & Bummel lässt sich ohne App Store direkt über den Browser als App instal
 - **Windows, macOS, Linux (Chrome / Edge):** Installationssymbol in der Adressleiste oder Browser-Menü → **"App installieren"**. Danach startet Band & Bummel mit eigenem Icon im Startmenü bzw. in der App-Liste.
 - **Android (Chrome):** Browser-Menü → **"App installieren"** bzw. **"Zum Startbildschirm hinzufügen"**; alternativ die Android-APK von den Releases.
 - **iPhone / iPad (Safari):** **Teilen** → **"Zum Home-Bildschirm"** → **"Hinzufügen"**.
+- **Firefox:** Firefox feuert kein `beforeinstallprompt`; der Ein-Klick-Button „Jetzt installieren“ erscheint daher nur in Chrome/Edge. Unter Windows kann die Seite über die Adressleiste als **„Tab an Taskleiste anheften“** in einem eigenen Fenster laufen, unter Android über das Menü **„Installieren“** bzw. **„Zum Startbildschirm hinzufügen“** (Browser-Verknüpfung); unter macOS/Linux Chrome/Edge oder ein Lesezeichen nutzen.
 
 Die GitHub-Pages-Projektseite (`index.html`) enthält ebenfalls einen Installationsbereich mit diesen Hinweisen und einem Button, der den Installationsdialog in Band & Bummel öffnet.
 

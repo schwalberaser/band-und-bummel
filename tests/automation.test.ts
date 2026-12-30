@@ -143,6 +143,11 @@ test("Browser-Installation ist auf Landingpage, README und im Spiel verlinkt", (
   assert.match(app, /function openInstallFromQuery\(\)/);
   assert.match(app, /params\.get\("install"\) !== "1"/);
   assert.match(app, /initInstallDialog\(\);\s*\n\s*openInstallFromQuery\(\);/);
+  // Firefox-Sonderfall: kein beforeinstallprompt, eigene Hinweise in Dialog, Landingpage und README.
+  assert.match(app, /\/Firefox\\\/\//);
+  assert.match(readRepo("public/index.html"), /<h3>Firefox<\/h3>/);
+  assert.match(landing, /<strong>Firefox:<\/strong>/);
+  assert.match(readme, /\*\*Firefox:\*\*/);
 });
 
 test("Kartenleiste enthält keine Datenbestand-Umschaltung mehr", () => {

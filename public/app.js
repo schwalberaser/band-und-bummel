@@ -2870,6 +2870,10 @@ function initInstallDialog() {
       setMessage(
         "Auf iPhone/iPad: In Safari auf „Teilen“ → „Zum Home-Bildschirm“ → „Hinzufügen“."
       );
+    } else if (/Firefox\//.test(navigator.userAgent)) {
+      setMessage(
+        "In Firefox gibt es keinen Ein-Klick-Installationsbutton: Windows → „Tab an Taskleiste anheften“ in der Adressleiste, Android → Menü „Installieren“, macOS/Linux → Chrome/Edge oder Lesezeichen nutzen."
+      );
     } else {
       setMessage("Wähle die passende Anleitung für dein Gerät.");
     }

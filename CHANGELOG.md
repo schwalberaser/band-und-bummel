@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.22 - Dezember 2026
+
+- **Firefox-Hinweise:** Der Installationsdialog, die GitHub-Pages-Seite und die README erklären jetzt, dass Firefox kein `beforeinstallprompt` unterstützt: Unter Windows „Tab an Taskleiste anheften“, unter Android „Installieren“/„Zum Startbildschirm hinzufügen“, unter macOS/Linux Chrome/Edge oder Lesezeichen. Der „Jetzt installieren“-Button bleibt in Firefox ausgeblendet; Edge wird wie Chrome voll unterstützt.
+
 ## 1.0.21 - Dezember 2026
 
 - **Browser-Installation (PWA):** Die GitHub-Pages-Projektseite zeigt jetzt einen eigenen Bereich „Im Browser als App installieren“ mit Anleitung für Desktop (Chrome/Edge), Android (Chrome) und iPhone/iPad (Safari); der Button öffnet `https://band-und-bummel.pages.dev/?install=1` und damit automatisch den Installationsdialog im Spiel. Die README beschreibt den Weg ebenfalls.
