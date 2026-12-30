@@ -5,7 +5,7 @@
 // /api/ wird nie gecacht.
 
 const CACHE_NAME = "band-und-bummel-pwa-v2";
-const ASSET_VERSION = "20261242";
+const ASSET_VERSION = "20261243";
 const CORE_ASSETS = [
   "/",
   `/styles.css?v=${ASSET_VERSION}`,

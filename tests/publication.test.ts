@@ -49,6 +49,7 @@ test("index.html: Meta-Angaben, Favicon, Manifest und robots.txt", () => {
   }
   assert.match(html, /src="\/tvc-zirkel\.png"/);
   assert.match(html, /alt="Zirkel der T\.V\.C\. zu Bremen"/);
+  assert.match(html, /Verantwortlich für dieses Angebot:[\s\S]*?Grafik &amp; Gestaltung: TW-Studios &amp; TW-Designs/);
   assert.ok(fs.existsSync(new URL("../../public/robots.txt", import.meta.url)));
 });
 

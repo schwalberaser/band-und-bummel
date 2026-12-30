@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.32 - Dezember 2026
+
+- **Impressum:** Unter „Verantwortlich für dieses Angebot“ ist jetzt der Vermerk „Grafik & Gestaltung: TW-Studios & TW-Designs“ eingetragen. Asset-Version 20261243.
+
 ## 1.0.31 - Dezember 2026
 
 - **GitHub-Feedback-Hub auf Deutsch:** Die leere Issue-Vorlage („Blank issue“) ist deaktiviert und damit nur noch für Mitwirkende mit Schreibrechten sichtbar; alle anderen sehen im Issue-Formular ausschließlich die deutschen Vorlagen. Die Sicherheitsanleitung liegt jetzt als `SICHERHEIT.md` bei (statt `SECURITY.md`), damit GitHub nicht mehr den englischen Link „View security reporting instructions“ einblendet; die vertrauliche Meldung ist weiterhin über den deutschen Kontaktlink „Sicherheitslücke vertraulich melden“ erreichbar. Auch die Diskussionskategorien tragen deutsche Namen (Allgemein, Ideen, Fragen & Antworten, Umfragen, Zeigen & Teilen, Ankündigungen).
