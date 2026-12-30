@@ -120,6 +120,16 @@ test("öffentliche Seite enthält keine internen Betriebs- oder Platzhalterhinwe
   }
 });
 
+test("Kartenleiste enthält keine Datenbestand-Umschaltung mehr", () => {
+  const html = readRepo("public/index.html");
+  const controls = html.match(/<div class="topbar-controls">[\s\S]*?<\/header>/);
+  assert.ok(controls, "topbar-controls fehlt");
+  assert.doesNotMatch(controls[0], /data-mode=|seg-btn|Datenbestand/);
+  assert.match(controls[0], /id="city-select"/);
+  // Die Auswahl im Startmenü bleibt erhalten.
+  assert.match(html, /id="start-mode-select"/);
+});
+
 test("Städteliste in der Auswahl wird alphabetisch sortiert", () => {
   const app = readRepo("public/app.js");
   const fn = app.match(/function populateCitySelectors\(\) \{[\s\S]*?\n\}/);

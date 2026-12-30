@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an **Band & Bummel – Tradition, Route & Comment**. Neueste Einträge stehen oben. Die Veröffentlichung größerer Stände und der Android-APK erfolgt über GitHub-Releases.
 
+## 1.0.18 - Dezember 2026
+
+- **Kartenleiste aufgeräumt:** Die Vorschau/Lokal-Umschaltung („Datenbestand“) in der Kopfleiste der Kartenansicht ist entfernt; Spieler sehen dort nur noch die Stadtauswahl und die Menü-Links. Die Datenbestand-Auswahl im Startmenü bleibt bestehen.
+- **Cache-Version:** Asset-Version auf `20261232` aktualisiert.
+
 ## 1.0.17 - Dezember 2026
 
 - **Städte alphabetisch:** Die Stadtauswahl in der Kartenansicht und im Startmenü (sowie die Vorschlagsliste) sortiert die Städte jetzt deutsch-alphabetisch nach Namen, statt in der Reihenfolge der Registry-Datei.

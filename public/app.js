@@ -1770,19 +1770,8 @@ function updateHeader() {
   const topVisits = document.getElementById("top-visits");
   const topRep = document.getElementById("top-rep");
   const citySelect = document.getElementById("city-select");
-  const candBtn = document.querySelector('.seg-btn[data-mode="candidates"]');
-  const verBtn = document.querySelector('.seg-btn[data-mode="verified_example"]');
 
   if (citySelect && state.cityConfig) citySelect.value = state.cityConfig.id;
-  if (candBtn) candBtn.textContent = `${state.rawCandidates.length} Kandidaten`;
-  if (verBtn) {
-    const verifiedCount = state.cityConfig
-      ? filterVerifiedCityHouses(state.rawVerifiedExample, state.cityConfig.id)
-          .valid.length
-      : 0;
-    verBtn.textContent =
-      verifiedCount > 0 ? `${verifiedCount} Test-Häuser` : "0 verifiziert";
-  }
 
   if (state.houses.length === 0) {
     modeLabel.textContent = "Keine Hausdaten";
@@ -1797,10 +1786,6 @@ function updateHeader() {
     badge.innerHTML = `Verifiziert · <code>verified: true</code>`;
     badge.classList.add("verified-mode");
   }
-
-  document.querySelectorAll(".seg-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.mode === state.mode);
-  });
 
   topVisits.textContent = String(state.bookLog.length);
   setTabBadge("tab-book-count", state.bookLog.length);
@@ -2550,10 +2535,6 @@ function bindEvents() {
   const mobileQuery = window.matchMedia("(max-width: 920px)");
   mobileQuery.addEventListener?.("change", () => {
     setMobileMapCollapsed(mobileQuery.matches && state.activeTab !== "route");
-  });
-
-  document.querySelectorAll(".seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => activateMode(btn.dataset.mode));
   });
 
   document.getElementById("city-select")?.addEventListener("change", (e) => {
